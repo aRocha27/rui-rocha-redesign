@@ -87,8 +87,15 @@ for (const t of targets) {
     }
     return list;
   }, t.sels);
-  // Keep the header scrim (pseudo element) but hide every glyph.
-  await page.addStyleTag({ content: '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}' });
+  // Keep the header scrim (pseudo element) but hide every glyph. CSSOM writes are
+  // not blocked by `style-src 'self'` (addStyleTag would be).
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('*')) {
+      el.style.setProperty('color', 'transparent', 'important');
+      el.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+      el.style.setProperty('text-shadow', 'none', 'important');
+    }
+  });
   const png = await page.screenshot();
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
@@ -112,7 +119,13 @@ for (const t of targets) {
     const large = item.size >= 24 || (item.size >= 18.66 && Number(item.weight) >= 700);
     results.push({ section: t.name, sel: item.sel, text: item.text, size: item.size, large, color: item.color, worstRatio: Number(worst.toFixed(2)), threshold: large ? 3 : 4.5, pass: worst >= (large ? 3 : 4.5), worstBg });
   }
-  await page.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('text-fill-color')) s.remove(); }));
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('*')) {
+      el.style.removeProperty('color');
+      el.style.removeProperty('-webkit-text-fill-color');
+      el.style.removeProperty('text-shadow');
+    }
+  });
 }
 
 await browser.close();
