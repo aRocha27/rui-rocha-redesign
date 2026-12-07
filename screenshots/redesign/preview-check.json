@@ -1,6 +1,6 @@
 {
   "url": "https://arocha27.github.io/rui-rocha-redesign/",
-  "measuredAt": "2026-12-07T08:44:05.338Z",
+  "measuredAt": "2026-12-07T08:58:34.606Z",
   "viewports": {
     "1920x1080": {
       "overflow": 0,
@@ -13,7 +13,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.b91ea7f6bb.css"
       ]
     },
     "1440x900": {
@@ -27,7 +27,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.b91ea7f6bb.css"
       ]
     },
     "390x844": {
@@ -41,7 +41,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.b91ea7f6bb.css"
       ]
     },
     "320x568": {
@@ -55,7 +55,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.b91ea7f6bb.css"
       ]
     }
   },
