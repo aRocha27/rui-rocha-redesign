@@ -1,0 +1,27 @@
+{
+  "name": "rui-rocha-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site pessoal de Rui Rocha — estático, sem dependências de runtime.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "standalone": "node scripts/build.mjs --standalone",
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "test:install": "playwright install chromium webkit firefox",
+    "axe": "playwright test tests/a11y.spec.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "validate:hero": "node scripts/validate-hero.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "deploy:preview": "node scripts/deploy-preview.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "lighthouse": "13.7.0",
+    "sharp": "0.35.6"
+  }
+}
