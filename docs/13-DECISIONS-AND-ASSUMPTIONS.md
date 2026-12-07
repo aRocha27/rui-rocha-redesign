@@ -151,11 +151,23 @@ conforme a regra 10 do AGENTS.md.
     45% e fica legível a ~59%. Não foi inventado um final «só oceano»: esse frame pertence ao
     vídeo final, ainda pendente.
 
+52. **Staging público desligado (2026-12-07, pedido do dono).** O GitHub Pages estava a servir
+    `https://arocha27.github.io/rui-rocha-redesign/` **aberto na internet**, em repo público, sem
+    palavra-passe. O dono pediu para parar de imediato. Ações tomadas: branch `gh-pages`
+    eliminada (era a origem do site), site do Pages removido (`/repos/.../pages` → 404), workflow
+    `ci` desativado manualmente, e `deploy-preview` alterado para **só** correr por
+    `workflow_dispatch` com `deploy_preview: yes` (nunca por push). Verificado: o URL responde
+    **404**; produção `https://www.ruirocha.net/` continua **200** e não foi tocada.
+    **Não existe preview público desde esta decisão.** Para ver o site: `npm run serve` local, ou
+    um host privado com autenticação (Cloudflare Pages + Access, ou Netlify com password) quando o
+    dono decidir. A hipótese anterior (staging público + `noindex`) está revogada: `noindex` não
+    esconde nada de quem tem o link.
+
 ## Perguntas da secção 9 — estado
 
 | # | Pergunta | Fallback aplicado |
 |---|---|---|
-| 1 | Dono do hosting/DNS, quem aprova cutover | Nada alterado; staging GitHub Pages; produção pendente |
+| 1 | Dono do hosting/DNS, quem aprova cutover | Nada alterado em produção; staging público **desligado** (decisão 52); produção pendente |
 | 2 | Email a publicar | Não publicado; só LinkedIn |
 | 3 | Ano da direção na Bruker | Omitido da copy |
 | 4 | Direitos de imagem / fotos melhores | Usadas provisoriamente; direitos por confirmar |

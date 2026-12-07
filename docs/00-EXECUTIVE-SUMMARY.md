@@ -7,9 +7,10 @@
 73 fotogramas) é declarado não final pelo produtor; foi inventariado, validado e mostrado no
 harness, mas **não integrado nem publicado**.
 
-- Preview/staging: **https://arocha27.github.io/rui-rocha-redesign/**
+- Preview/staging: **desligado em 2026-12-07** (URL público removido; decisão 52 em `13`).
+  Revisão local com `npm run serve`.
 - Fonte: `prototype/`; artefacto de deploy: `dist/` (gerado); offline: `exports/standalone.html`.
-- Repositório: https://github.com/aRocha27/rui-rocha-redesign (staging público, `noindex`).
+- Repositório: https://github.com/aRocha27/rui-rocha-redesign (público, código apenas — sem site publicado).
 - Produção/DNS: **não tocados**.
 
 ## O que foi feito

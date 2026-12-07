@@ -7,7 +7,7 @@
 | 0 | Estrutura, split do v0, paridade | concluído |
 | 1 | Ativos locais, AVIF/WebP/JPEG, fontes, favicons, OG | concluído |
 | 2 | QA, correções, medições | concluído (sem leitor de ecrã real nem frame timing; ver 14) |
-| 3 | SEO, headers, CI, staging, runbook | concluído para staging, **exceto headers personalizados** (GitHub Pages ignora `_headers`; verificados localmente) |
+| 3 | SEO, headers, CI, staging, runbook | concluído; staging público **desligado** a pedido do dono; headers verificados localmente |
 | Hero | Módulo, validador, harness, contrato | concluído; **media final pendente** |
 | Docs | 00–14 + brief | concluído |
 | Produção | DNS/cutover | **não iniciado** — exige aprovação do dono |
@@ -26,8 +26,9 @@
 
 Pré-condições: preview verde, aprovações escritas, acesso ao registo/DNS e ao hosting.
 
-1. **Confirmar o preview** (não só local):
-   `node scripts/check-preview.mjs https://arocha27.github.io/rui-rocha-redesign/` → zero falhas.
+1. **Confirmar o preview** (não só local). O staging público do GitHub Pages foi desligado
+   (decisão 52): usar `npm run serve` local e, quando existir, um preview **privado** com
+   autenticação; ou republicar deliberadamente com `deploy-preview` (manual).
 2. **Aprovação do dono** (copy, imagens, contactos, preview) registada em `13`.
 3. **Baixar o TTL do DNS** para 300 s ≥ 24 h antes do cutover.
 4. **Preservar o WordPress**: snapshot do site e da base de dados; confirmar que o origin

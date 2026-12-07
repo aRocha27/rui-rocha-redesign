@@ -100,11 +100,15 @@ há necessidade medida. Sem sourcemaps em produção (JS pequeno e legível).
 os headers do original; inferência). Suporta `_headers`, previews por branch/PR, rollback e
 deploy atómico. Alternativas equivalentes: Netlify, Vercel, GitHub Pages.
 
-**Staging efetivo desta entrega: GitHub Pages** (`gh-pages`), porque foi o único host com
-credenciais disponíveis na sessão (conta `gh` autenticada). O deploy de preview tem uma guarda que
-recusa origens que não sejam o repositório de staging; em CI autentica o push com `GITHUB_TOKEN`
-(o `actions/checkout` guarda o token no repositório de trabalho, não no repositório temporário).
-Limitações aceites e documentadas:
+**O staging público foi desligado em 2026-12-07** (decisão 52 em `13`): o URL do GitHub Pages
+estava acessível a qualquer pessoa e o dono pediu para o remover. A branch `gh-pages` foi apagada,
+o site do Pages removido e o job de deploy passou a ser manual (`workflow_dispatch`). **Não há
+preview público.** Para revisão: `npm run serve` local, ou um host privado com autenticação
+(Cloudflare Pages + Access, Netlify password) quando aprovado.
+
+O deploy de preview (quando usado) tem uma guarda que recusa origens que não sejam o repositório
+de staging; em CI autentica o push com `GITHUB_TOKEN` (o `actions/checkout` guarda o token no
+repositório de trabalho, não no repositório temporário). Limitações do GitHub Pages:
 - ignora `_headers` (sem CSP/permisões na URL de preview; verificados localmente);
 - sem previews por PR (o staging é atualizado a partir de `main`);
 - cache de HTML ~10 min.
@@ -117,10 +121,10 @@ Custos: GitHub Pages 0 € (repo público, 1 GB); Cloudflare Pages 0 € no plan
 `.github/workflows/ci.yml`: em PR e push para `main` — `npm ci`, build, links, validador do
 hero (pending + preview), Playwright nos 3 motores **com os headers CSP reais**, Lighthouse mobile
 3×, contraste (falha se houver pares abaixo do limiar e publica o JSON), artefactos (incluindo
-`contrast-ci.json`, `.lighthouseci/`). O script de INP também falha acima de 200 ms. Job
-`deploy-preview` em `main` publica `gh-pages` com `SITE_ENV=preview` (noindex). Produção fica fora
-do CI até haver conta de hosting e aprovação; a política prevista é deploy manual a partir de tag
-protegida.
+`contrast-ci.json`, `.lighthouseci/`). O script de INP também falha acima de 200 ms. O job
+`deploy-preview` **não corre em push**: só por `workflow_dispatch` com `deploy_preview: yes`, e
+publica `gh-pages` com `SITE_ENV=preview`. Produção fica fora do CI até haver conta de hosting e
+aprovação; a política prevista é deploy manual a partir de tag protegida.
 
 ## Rollback
 

@@ -3,7 +3,8 @@
 Site estático de uma página para Rui Rocha. Substitui o protótipo v0 de ficheiro único por uma
 fonte dividida (`prototype/`), um build reproduzível e QA automatizado.
 
-- **Preview/staging:** https://arocha27.github.io/rui-rocha-redesign/ (`noindex`)
+- **Preview/staging:** **desligado em 2026-12-07** — o URL público foi removido (decisão 52 em
+  `docs/13`). Ver o site localmente com `npm run serve`.
 - **Produção:** https://www.ruirocha.net/ — **não alterada**; o WordPress original continua intacto.
 - **Estado:** pronto para lançamento **sem vídeo**; hero em `mode:'photo'`. QA medido em 2026-12-07.
 - **Hero:** `pending` — o vídeo final é produzido externamente. Ver `docs/08-MOTION-AND-HERO.md`.
@@ -79,16 +80,18 @@ docs/               00–14 + brief reconstruído
 - Contraste **42/42** (1440) e **41/41** (390), incluindo limites de secção.
 - Lighthouse mobile ×3: LCP **0,905 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
 - INP lab (proxy): **24 ms**. Sem dados de campo.
-- Preview: 0 overflow, 0 erros, 0 terceiros, 404 simples e aninhado; rollback ensaiado.
+- QA de staging (antes de ser desligado): 0 overflow, 0 erros, 0 terceiros, 404 simples e
+  aninhado; rollback ensaiado.
 - Motion: header auto-hide, indicador de nav, entrada da foto, revelações e transições; estado em
   repouso igual ao anterior (MAE 0,010/0,027); entrada tipográfica do hero cortada por LCP.
 
 ## Deploy
 
-- **Staging:** `npm run deploy:preview` publica `gh-pages` no repositório
-  `aRocha27/rui-rocha-redesign`; GitHub Pages serve a URL acima. Custom headers não são
-  aplicáveis no GitHub Pages. O build de preview usa a base `/rui-rocha-redesign/` (o 404 e os
-  seus links funcionam em caminhos aninhados) e `noindex`; o deploy tem guarda de origem.
+- **Staging: desligado.** O URL público do GitHub Pages deixou de existir (branch `gh-pages`
+  apagada, site do Pages removido). `npm run deploy:preview` continua disponível, mas é uma ação
+  manual e consciente: publica na internet aberta. O job de CI só corre por `workflow_dispatch`.
+  Custom headers não são aplicáveis no GitHub Pages. O build de preview usa a base
+  `/rui-rocha-redesign/` e `noindex`; `noindex` não torna o site privado.
 - **Produção recomendada:** Cloudflare Pages (ou Netlify), com `_headers` aplicado, deploy a
   partir de tag protegida e aprovação manual. Runbook e rollback em
   `docs/12-DEVELOPMENT-ROADMAP.md`.

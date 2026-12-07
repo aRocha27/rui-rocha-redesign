@@ -4,6 +4,13 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_preview:
+        description: 'Publish the public staging preview (leaves the internet)'
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
 
 permissions:
   contents: read
@@ -48,8 +55,11 @@ jobs:
             screenshots/redesign/contrast-ci.json
           retention-days: 14
 
+  # Staging deploy is manual and opt-in only: the preview URL is public on the
+  # open internet, so it must never be published by a push (owner decision,
+  # docs/13 decision 52). Dispatch it deliberately from the Actions tab.
   deploy-preview:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_preview == 'yes'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -64,3 +74,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run deploy:preview
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALLOW_PREVIEW_DEPLOY: '1'

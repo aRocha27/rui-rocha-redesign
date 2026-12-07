@@ -7,13 +7,14 @@ ficou persistido como artefacto. Números de laboratório não são dados de cam
 
 | Item | Valor |
 |---|---|
+| Estado do staging | público desligado em 2026-12-07; QA abaixo correu localmente em `dist` |
 | OS | EndeavourOS (Linux x86_64) |
 | Node / npm | 24.19.0 / 11.17.0 |
 | Playwright | 1.65.2 — Chromium 159.0.8154.6, Firefox 159.0, WebKit build 2388 |
 | Lighthouse | 13.7.0 (Chromium do Playwright) |
 | sharp / ffmpeg | 0.35.6 / 9.1 |
 | Servidor local | `scripts/serve.mjs --root dist --headers` (CSP e cache aplicados) |
-| URLs | local `http://127.0.0.1:4173/`; preview `https://arocha27.github.io/rui-rocha-redesign/` |
+| URLs | local `http://127.0.0.1:4173/` (é a única URL; o preview público foi desligado) |
 | Nota de host | WebKit local precisou de `libicu74` + `libxml2.so.2` extraídos; é ambiente de QA, não dependência do site |
 
 ## Comandos e resultados desta execução
@@ -192,7 +193,14 @@ Preview (GitHub Pages, `curl -I`): `HTTP/2 200`, `server: GitHub.com`, HSTS
 O GitHub Pages ignora `_headers`. É um limite do host de staging; a recomendação de produção
 continua a ser Cloudflare Pages (ou Netlify), onde o ficheiro é aplicado.
 
-## Preview (staging)
+## Preview (staging) — **desligado**
+
+O staging público do GitHub Pages foi **removido em 2026-12-07** a pedido do dono (decisão 52 em
+`13`): branch `gh-pages` apagada, site do Pages removido, deploy passou a manual por
+`workflow_dispatch`. Verificado: `https://arocha27.github.io/rui-rocha-redesign/` → **404**;
+produção `https://www.ruirocha.net/` → **200**. Os resultados abaixo são o registo da última
+verificação **enquanto o preview existia** (2026-12-07T08:35Z e o último run da camada de motion);
+não há preview público desde então.
 
 `node scripts/check-preview.mjs https://arocha27.github.io/rui-rocha-redesign/` → **PASS**
 (2026-12-07T08:35Z):
