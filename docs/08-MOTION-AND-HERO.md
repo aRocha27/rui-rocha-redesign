@@ -11,7 +11,7 @@ revelação discreta. Sem autoplay, sem vídeo a tocar sozinho, sem movimento de
 window.HERO_CONFIG = {
   mode: 'photo',            // 'photo' | 'video' | 'sequence'
   manifest: null,           // caminho opcional para assets/hero/manifest.json
-  scrollLength: 260,        // vh de scroll depois do primeiro viewport (track total 360vh)
+  scrollLength: 160,        // vh de scroll depois do primeiro viewport (track total 260vh)
   smoothing: 0.12,          // easing do progresso (0–1)
   video: { desktop: 'assets/hero/hero-desktop.mp4', mobile: 'assets/hero/hero-mobile.mp4' },
   sequence: { count: 450, pattern: 'assets/hero/frames/f_%04d.webp' }
@@ -34,8 +34,8 @@ window.HERO_CONFIG = {
   estado antigo. Em modo vídeo só há seek quando o tempo muda mais de 1/60 s.
 - O progresso divide pelo afastamento real do palco (`hero.offsetHeight - stage.offsetHeight`),
   não por `innerHeight`, que no iOS muda com a barra de URL.
-- A citação final começa a 55% do progresso (legível a ~69%), para não haver um terço de scroll
-  sem conteúdo.
+- A citação final começa a 45% do progresso (legível a ~59%), para não haver um terço de scroll
+  sem conteúdo. O hero não tem CTA: o primeiro estado é tipografia e o segundo é a citação.
 
 ## Manifesto previsto (contrato)
 
@@ -46,7 +46,7 @@ window.HERO_CONFIG = {
   "version": 1,
   "mode": "video",
   "duration": 15,
-  "scrollLength": 260,
+  "scrollLength": 160,
   "poster": "poster.webp",
   "video": { "desktop": "hero-desktop.mp4", "mobile": "hero-mobile.mp4", "frames": 450 },
   "sequence": { "count": 450, "pattern": "frames/f_%04d.webp", "width": 1920, "height": 1080 },
@@ -137,5 +137,5 @@ sequência começa numa fotografia em vez de a remar, a identidade não foi cond
 
 A dívida anterior (loop `rAF` sempre ativo, seek do vídeo em todos os frames, progresso por
 `innerHeight`) foi fechada nesta execução: ver «Interface do módulo». Continua por medir o jank a
-60 fps num perfil móvel mid-range com frame timing real; o INP laboratorial é 48 ms, mas não
+60 fps num perfil móvel mid-range com frame timing real; o INP laboratorial é 32 ms, mas não
 substitui essa medição (registado em `14` como não medido).

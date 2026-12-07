@@ -54,17 +54,15 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await goTo(page, 0.5);
     state = await page.evaluate(() => {
       const copy = document.querySelector('.hero__copy');
-      const cta = document.querySelector('.cta');
-      cta.focus();
       return {
         inert: copy.hasAttribute('inert'),
         visibility: getComputedStyle(copy).visibility,
-        ctaFocused: document.activeElement === cta,
+        focusable: copy.querySelectorAll('a, button, input, select, textarea, [tabindex]').length,
       };
     });
     expect(state.inert).toBe(true);
     expect(state.visibility).toBe('hidden');
-    expect(state.ctaFocused).toBe(false);
+    expect(state.focusable, 'no focusable control inside the hidden copy').toBe(0);
   });
 }
 

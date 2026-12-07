@@ -54,7 +54,7 @@ html:not(.js) .hdr{background:var(--midnight)}
 .js .hero__copy{opacity:calc(1 - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-6vh))}
 .js .hero__copy[inert]{visibility:hidden}
 .js .hero__out{position:absolute;left:var(--gutter);top:50%;z-index:2;max-width:22ch;font-family:var(--f-display);font-weight:300;
-  font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .55)*7),1)}
+  font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .45)*7),1)}
 .hero__out{display:none}.js .hero__out{display:block}
 .js .bar{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:3}
 

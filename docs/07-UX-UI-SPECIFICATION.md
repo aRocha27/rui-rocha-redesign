@@ -3,10 +3,10 @@
 ## Jornada
 
 1. **Chegada.** Hero full-bleed com fotografia, nome monumental e uma frase. O header é
-   discreto; a única ação é «Saber mais».
+   discreto; não há ação no hero (a navegação do header continua disponível).
 2. **Scroll no hero.** O palco fica fixo; a fotografia faz um push-in lento e deriva; a copy
-   fica `inert` a partir de 35% e a citação aparece a partir de **55%**, legível por volta dos
-   69%. A barra azul no fundo mostra o progresso.
+   fica `inert` a partir de 35% e a citação aparece a partir de **45%**, legível por volta dos
+   59%. A barra azul no fundo mostra o progresso.
 3. **Sobre mim.** Fundo atlantic, grelha 5/7, texto longo com medida de 62ch e citação com
    barra azul.
 4. **Para além do trabalho.** Fundo ice, quatro linhas alternadas; imagens com revelação única.
@@ -29,9 +29,9 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 
 | Progresso | Copy | Citação | Ações |
 |---:|---|---|---|
-| 0–0,35 | visível, fade + subida | oculta | CTA focável |
-| > 0,35 | `inert` + `visibility:hidden` | oculta | CTA não focável/clicável |
-| ~0,55–1 | oculta | fade-in (legível a partir de ~0,69) | nenhuma |
+| 0–0,35 | visível, fade + subida | oculta | sem ação no hero |
+| > 0,35 | `inert` + `visibility:hidden` | oculta | nada focável |
+| ~0,45–1 | oculta | fade-in (legível a partir de ~0,59) | nenhuma |
 | reduced motion | sempre visível | oculta | CTA normal; sem pinning |
 
 ## Navegação e foco
@@ -70,7 +70,7 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 
 ## Responsive e input
 
-- Alvos de toque ≥ 44 px em CTA/links de navegação/link de contacto (medido a 390 px).
+- Alvos de toque ≥ 44 px em links de navegação e link de contacto (medido a 390 px); o CTA do 404 tem 58 px.
 - Sem dependência de hover; sem `position:fixed` bloqueante para o scroll.
 - Zoom do browser a 200%: **não testado** com ferramenta dedicada; a 320 px não há overflow nem
   clipping de texto medido. Fica registado como limitação em `14`.

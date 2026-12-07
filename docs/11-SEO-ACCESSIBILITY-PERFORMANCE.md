@@ -24,11 +24,11 @@ aparece foi medido (salvo onde marcado «interpretação»).
 | Verificação | Resultado (medido) |
 |---|---|
 | axe-core, WCAG 2.0/2.1/2.2 A+AA, 6 viewports + 404, 3 motores | **0 violações de qualquer impacto** (21 análises) |
-| Contraste medido no browser, 1440×900 | **43/43 pares** ≥ limiar (3:1 grande, 4,5:1 normal) |
-| Contraste medido no browser, 390×844 | **42/42 pares** |
+| Contraste medido no browser, 1440×900 | **42/42 pares** ≥ limiar (3:1 grande, 4,5:1 normal) |
+| Contraste medido no browser, 390×844 | **41/41 pares** |
 | Mínimo do header | **5,22:1** (1440) / **7,30:1** (390); nos limites de secção 14,71–17,76:1 |
-| Texto do hero sobre fotografia | h1 **5,33:1** (1440) / **7,62:1** (390); lede 7,80 / 6,68; CTA 16,26 / 11,95; citação 4,94 / 8,13 |
-| Alvos de toque | ≥44 px em nav, CTA e link de contacto (390) |
+| Texto do hero sobre fotografia | h1 **6,92:1** (1440) / **10,48:1** (390); lede 8,16 / 6,37; citação 4,94 / 8,13 |
+| Alvos de toque | ≥44 px em nav e link de contacto (390); o CTA do 404 mede 58 px |
 | Teclado | skip link 1.º no tab order, foco visível em todos os links, sem paragens ocultas |
 | Estrutura | 1 `main`, 1 `h1`, hierarquia h2/h3 sem saltos, `nav` com `aria-label`, imagens com `alt` |
 | Reduced motion | hero estático, sem pinning, copy sempre disponível, sem erros |
@@ -51,9 +51,9 @@ iOS/macOS físico.
 | Poster do hero (mobile) | < 200 KB | **27 KB** AVIF / 44 KB WebP / 49 KB JPEG |
 | Pedidos de terceiros que bloqueiam render | 0 | **0** |
 | Peso total da visita (Lighthouse) | — | **263 975 B (258 KiB)** |
-| LCP (mobile, lab) | < 2,5 s | **0,903 s** (mediana de 3) |
+| LCP (mobile, lab) | < 2,5 s | **0,902 s** (mediana de 3) |
 | CLS | < 0,1 | **0,000** |
-| INP (lab proxy) | < 200 ms | **48 ms** (mediana dos máximos de 3 runs) |
+| INP (lab proxy) | < 200 ms | **32 ms** (mediana dos máximos de 3 runs) |
 
 ### Lighthouse (mobile, simulado, 3 runs, mediana)
 
@@ -61,18 +61,18 @@ Comando: `npm run lighthouse` (build de produção, servidor local com `_headers
 
 | Métrica | Run 1 | Run 2 | Run 3 | Mediana |
 |---|---:|---:|---:|---:|
-| LCP | 0,904 s | 0,902 s | 0,903 s | **0,903 s** |
+| LCP | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
 | CLS | 0 | 0 | 0 | **0,000** |
 | TBT | 0 ms | 0 ms | 0 ms | **0 ms** |
-| FCP | 0,904 s | 0,902 s | 0,903 s | **0,903 s** |
-| SI | 0,904 s | 0,902 s | 0,903 s | **0,903 s** |
+| FCP | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
+| SI | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
 | Performance | 1,00 | 1,00 | 1,00 | **1,00** |
 | Acessibilidade | 1,00 | 1,00 | 1,00 | **1,00** |
 | Best practices | 1,00 | 1,00 | 1,00 | **1,00** |
 | SEO | 1,00 | 1,00 | 1,00 | **1,00** |
 
 > **Laboratório, não campo.** Não há dados CrUX/RUM deste site. O TBT é um proxy de laboratório
-> para INP; o INP foi medido separadamente com Event Timing em interações sintéticas (48 ms).
+> para INP; o INP foi medido separadamente com Event Timing em interações sintéticas (32 ms).
 
 ### Original (contexto)
 

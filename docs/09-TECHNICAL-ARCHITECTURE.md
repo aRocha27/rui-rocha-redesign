@@ -4,7 +4,7 @@
 
 **HTML + CSS + JavaScript estático, sem framework, com um script de build em Node (ESM).**
 Isto satisfaz o conteúdo (uma página, quatro secções, sem dados dinâmicos) com a menor
-superfície possível; o desempenho medido está em `14` (LCP 0,903 s, CLS 0, TBT 0).
+superfície possível; o desempenho medido está em `14` (LCP 0,902 s, CLS 0, TBT 0).
 
 ## Comparação de opções
 

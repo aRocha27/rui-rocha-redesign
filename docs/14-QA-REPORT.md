@@ -22,9 +22,9 @@ ficou persistido como artefacto. Números de laboratório não são dados de cam
 |---|---|
 | `npm run build` | `dist/` 4,8 MB; `exports/standalone.html` **769,4 KB**; HTML+CSS+JS **10,7 KB gzip** (10 977 B) |
 | `npx playwright test` (3 motores) | **96 passed, 0 failed** — 32 testes × 3 motores, 2,9 min |
-| `node scripts/measure-contrast.mjs` | **43/43** pares conformes a 1440×900; **42/42** a 390×844 |
-| `npm run lighthouse` | LCP **0,903 s** (mediana de 3), CLS **0,000**, TBT **0 ms**, scores 1,00 |
-| `npm run measure:inp` | proxy laboratorial INP: **48 ms** (mediana dos máximos; runs 32/48/88) |
+| `node scripts/measure-contrast.mjs` | **42/42** pares conformes a 1440×900; **41/41** a 390×844 |
+| `npm run lighthouse` | LCP **0,902 s** (mediana de 3), CLS **0,000**, TBT **0 ms**, scores 1,00 |
+| `npm run measure:inp` | proxy laboratorial INP: **32 ms** (mediana dos máximos; runs 32/32/32) |
 | `npm run validate:hero` | **PENDING** (sem ativos finais), exit **0** |
 | `npm run validate:hero:preview` | **PASS**, exit **0** (pacote recebido; lacunas listadas) |
 | `npm run check:links` | 13 links, 2 externos, 4 âncoras; `ruirocha.net` 200; LinkedIn 999 (não verificável por bots) |
@@ -68,7 +68,7 @@ medido nesta execução.
 | # | Defeito | Antes (observação) | Correção | Estado |
 |---:|---|---|---|---|
 | 1 | Contraste do header | header sobre a secção clara ~1,00:1; nav sobre o hero 2,2:1 | fundo plano igual ao da secção + scrim funcional; **regressão encontrada nesta execução** (header de duas linhas a 390: 1,00:1) e corrigida | **corrigido** — mínimo **5,22:1** (1440) / **7,30:1** (390); limite de secção **14,71:1** (beyond) / **17,76:1** (contacto) |
-| 2 | Copy invisível mas interativa | CTA focável a p=0,5 | `inert` + `visibility:hidden` > 0,35 | **corrigido** — teste em 3 motores |
+| 2 | Copy invisível mas interativa | CTA do v0 focável a p=0,5 | `inert` + `visibility:hidden` > 0,35 | **corrigido** — teste em 3 motores (a copy não tem controlos) |
 | 3 | Âncoras atravessam o hero | salto suave atravessava ~360vh | `scroll-behavior` removido; `scroll-margin-top` | **corrigido** — teste `scrollY > 1500` imediatamente após o clique |
 | 4 | Sticky + overflow | não reproduzido em Chromium/Firefox/WebKit | `overflow-x:hidden` removido; `clip` onde suportado; teste de caixas | **corrigido preventivamente**; sem overflow medido |
 | 5 | `aria-current` confuso | lógica com acumulação | handler único, linha de leitura a 40% | **corrigido** — exatamente 1 link ativo por secção |
@@ -89,7 +89,8 @@ medido nesta execução.
 2. **Alvos de toque <44 px.** `.nav a` inline media 40 px e `.contact a` 41,2 px apesar de o doc 04
    prometer 44 px. `display:inline-block` + padding; teste novo garante ≥44 px nos três motores.
 3. **Hero com 33% de scroll morto.** A copy desaparecia a 0,385 e a citação só aparecia a 0,72;
-   a citação começava em 0,55 e é legível a partir de ~0,69. Copy do hero redistribuída (ver 06).
+   passou a 0,45 (legível a ~0,59) e o track encurtou de 360vh para 260vh. Copy do hero
+   redistribuída (ver 06).
 4. **404 frágil.** URLs relativas davam 404 sem estilo em caminhos aninhados; links `/` saíam do
    staging; sem `h1`/skip link. Corrigido com base injetada no build, `h1`, skip link e testes de
    404 aninhado (preview e local).
@@ -107,7 +108,11 @@ medido nesta execução.
    e o JSON de contraste é artefacto de CI.
 9. **Deploy de staging sem guarda nem token em CI.** O script passou a recusar origens que não
    sejam o repositório de staging e a autenticar o push em CI com `GITHUB_TOKEN`.
-10. **Artefactos de screenshot enganadores.** As capturas full-page mostravam ~260vh de vazio do
+10. **Pedido do dono (2026-12-07): CTA do hero e duração do scrub.** O botão «Saber mais» foi
+    removido do hero (o primeiro estado é tipografia; o segundo é a citação); o track passou de
+    360vh para 260vh (`scrollLength` 160); a citação começa a 45%. O 404 mantém «Voltar ao início».
+    Não foi inventado um frame final «só oceano»: isso pertence ao vídeo, ainda pendente.
+11. **Artefactos de screenshot enganadores.** As capturas full-page mostravam ~260vh de vazio do
     track do hero e as capturas de secção incluíam o header fixo a meio. O harness colapsa o track
     e esconde o header só durante a captura de secção; o estado interativo continua nas capturas
     `hero-p*`.
@@ -117,14 +122,12 @@ medido nesta execução.
 - **axe-core** (WCAG 2.0/2.1/2.2 A+AA), 6 viewports + 404, nos 3 motores: **0 violações de qualquer
   impacto** (21 análises). Evidência: `screenshots/redesign/axe-inventory-{chromium,firefox,webkit}.json`.
 - **Contraste medido no browser** (fundo real, incluindo alfa e fotografia):
-  - 1440×900: **43/43** pares; mínimo do header **5,22:1**; h1 **5,33:1**; lede 7,80; CTA 16,26;
-    citação 4,94.
-  - 390×844: **42/42** pares; mínimo do header **7,30:1**; h1 **7,62:1**; lede 6,68; CTA 11,95;
-    citação 8,13.
+  - 1440×900: **42/42** pares; mínimo do header **5,22:1**; h1 **6,92:1**; lede 8,16; citação 4,94.
+  - 390×844: **41/41** pares; mínimo do header **7,30:1**; h1 **10,48:1**; lede 6,37; citação 8,13.
   - Limites de secção: 14,71:1 (sobre `.beyond`) e 17,76:1 (sobre `.contacto`).
 - **Teclado:** skip link primeiro, foco visível em todos os links, sem paragens ocultas.
 - **Estrutura:** 1 `main`, 1 `h1`, hierarquia h2/h3 sem saltos, `nav` rotulada, imagens com `alt`.
-- **Alvos de toque:** ≥44 px em nav, CTA e link de contacto (testado a 390).
+- **Alvos de toque:** ≥44 px em nav e link de contacto (testado a 390); o CTA do 404 mede 58 px.
 - **Reduced motion:** hero estático de 100svh, sem pinning, sem `--p`, copy visível, poster carregado.
 - **Sem JS:** conteúdo e navegação funcionam; header sólido midnight.
 - **Zoom 200%:** não testado com ferramenta dedicada; a ausência de overflow foi medida em 320 px.
@@ -135,16 +138,16 @@ Lighthouse mobile, 3 runs, mediana — build de produção local:
 
 | Métrica | Runs | Mediana | Alvo |
 |---|---|---:|---:|
-| LCP | 0,904 / 0,902 / 0,903 s | **0,903 s** | < 2,5 s |
+| LCP | 0,902 / 0,902 / 0,903 s | **0,902 s** | < 2,5 s |
 | CLS | 0 / 0 / 0 | **0,000** | < 0,1 |
 | TBT | 0 / 0 / 0 ms | **0 ms** | < 200 ms (proxy de INP) |
-| FCP | 0,904 / 0,902 / 0,903 s | **0,903 s** | — |
-| SI | 0,904 / 0,902 / 0,903 s | **0,903 s** | — |
+| FCP | 0,902 / 0,902 / 0,903 s | **0,902 s** | — |
+| SI | 0,902 / 0,902 / 0,903 s | **0,902 s** | — |
 | Scores | perf/a11y/BP/SEO 1,00 | **1,00 / 1,00 / 1,00 / 1,00** | — |
 
 - Peso total da visita no Lighthouse: **263 975 B (258 KiB)**; CSS não usado: 0.
-- INP laboratorial (Event Timing, interações sintéticas, 3 runs): máximos **32 / 48 / 88 ms**,
-  mediana dos máximos **48 ms**. Não é INP de campo.
+- INP laboratorial (Event Timing, interações sintéticas, 3 runs): máximos **32 / 32 / 32 ms**,
+  mediana dos máximos **32 ms**. Não é INP de campo.
 - Evidência: `screenshots/redesign/lighthouse-summary.json`, `screenshots/redesign/inp.json`.
 - Original (1 run, mobile, 2026-12-07): performance **0,91**, acessibilidade 0,94, best-practices
   0,81, SEO 0,92; LCP **2,818 s**, CLS 0, TBT **226 ms**. Evidência em
@@ -232,7 +235,7 @@ o origin WordPress — procedimento em `12`.
 ## Não medido / limitações
 
 - **60 fps / jank num perfil móvel mid-range:** não medido com frame timing real; o loop do hero
-  pára quando estável/fora do ecrã e o INP lab ficou em 48 ms, mas isso não substitui uma medição
+  pára quando estável/fora do ecrã e o INP lab ficou em 32 ms, mas isso não substitui uma medição
   de frames.
 - Sem leitor de ecrã real (VoiceOver/NVDA); teclado + semântica + axe não o substituem.
 - Sem dispositivo iOS/macOS físico; WebKit do Playwright é um proxy.

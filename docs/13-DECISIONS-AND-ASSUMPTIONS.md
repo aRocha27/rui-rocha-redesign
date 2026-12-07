@@ -13,7 +13,7 @@ conforme a regra 10 do AGENTS.md.
 ## Defeitos e design
 
 2. **Âncoras internas: salto instantâneo.** Removido `scroll-behavior:smooth`; `scroll-margin-top`
-   impede que o título fique sob o header. Motivo: 360svh de hero tornavam o scroll suave
+   impede que o título fique sob o header. Motivo: o hero fixo de várias viewports tornava o scroll suave
    desorientador (medido: em Chromium ainda estava em 9 px aos 60 ms, destino 3240 px).
 3. **Header por secção** (`data-theme`) com scrim funcional apenas sobre a fotografia. O scrim é
    um controlo de contraste (WCAG 1.4.3), não um «gradient wash» decorativo; foi medido.
@@ -100,7 +100,7 @@ conforme a regra 10 do AGENTS.md.
     fundo plano copiado da secção sob o header (transparente + scrim só sobre a foto), scrim móvel
     mais forte e sem transição de cor. Medido: 43/42 pares, mínimos 5,22:1 e 7,30:1, limites
     14,71–17,76:1.
-36. **Hero com scroll morto:** a citação passa a começar a 55% (antes 72%). O parágrafo original
+36. **Hero com scroll morto:** a citação passou a começar mais cedo (55%, depois 45% na decisão 50; antes 72%). O parágrafo original
     do hero foi distribuído por lede (frase 2), citação (frase 3) e rodapé (frase 1), sem texto
     inventado; é proposta sujeita a aprovação (06).
 37. **Hover de escala na imagem removido.** O guarda-corpo 1.8 só admite scrub, uma revelação e
@@ -136,6 +136,12 @@ conforme a regra 10 do AGENTS.md.
     para 44 px medidos (antes 40/41 px, apesar da promessa em 04).
 49. **404 acessível:** `h1`, skip link e `axe` no 404; o teste Playwright antigo procurava `h2` e
     foi atualizado.
+50. **Hero sem CTA e scrub curto (pedido do dono, 2026-12-07).** O botão «Saber mais» saiu do
+    hero: o primeiro estado é tipografia, o segundo é a citação com fade-in, e o percurso é um
+    scrub curto (`scrollLength` 160; track total 260vh, antes 360svh). A navegação do header
+    continua a dar acesso às secções; o 404 mantém um CTA «Voltar ao início». A citação aparece a
+    45% e fica legível a ~59%. Não foi inventado um final «só oceano»: esse frame pertence ao
+    vídeo final, ainda pendente.
 
 ## Perguntas da secção 9 — estado
 

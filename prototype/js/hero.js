@@ -11,7 +11,7 @@
   var defaults = {
     mode: 'photo',
     manifest: null,
-    scrollLength: 260, // vh of scroll after the first viewport
+    scrollLength: 160, // vh of scroll after the first viewport (short scrub)
     smoothing: 0.12,
     video: { desktop: 'assets/hero/hero-desktop.mp4', mobile: 'assets/hero/hero-mobile.mp4' },
     sequence: { count: 450, pattern: 'assets/hero/frames/f_%04d.webp' }

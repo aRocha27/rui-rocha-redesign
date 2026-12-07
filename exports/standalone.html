@@ -94,7 +94,7 @@ html:not(.js) .hdr{background:var(--midnight)}
 .js .hero__copy{opacity:calc(1 - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-6vh))}
 .js .hero__copy[inert]{visibility:hidden}
 .js .hero__out{position:absolute;left:var(--gutter);top:50%;z-index:2;max-width:22ch;font-family:var(--f-display);font-weight:300;
-  font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .55)*7),1)}
+  font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .45)*7),1)}
 .hero__out{display:none}.js .hero__out{display:block}
 .js .bar{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:3}
 
@@ -179,7 +179,6 @@ footer{background:var(--midnight);border-top:1px solid var(--line-dark);padding:
       <p class="hero__pre">Olá, eu sou</p>
       <h1 id="h1">Rui Rocha</h1>
       <p class="hero__lede">Apaixonado por tecnologia, ciência e desafios.</p>
-      <a class="cta" href="#sobre">Saber mais</a>
     </div>
     <p class="hero__out" aria-hidden="true">Sempre com vontade de aprender e construir algo novo.</p>
     <div class="bar" aria-hidden="true"></div>
@@ -245,7 +244,7 @@ footer{background:var(--midnight);border-top:1px solid var(--line-dark);padding:
   var defaults = {
     mode: 'photo',
     manifest: null,
-    scrollLength: 260, // vh of scroll after the first viewport
+    scrollLength: 160, // vh of scroll after the first viewport (short scrub)
     smoothing: 0.12,
     video: { desktop: 'assets/hero/hero-desktop.mp4', mobile: 'assets/hero/hero-mobile.mp4' },
     sequence: { count: 450, pattern: 'assets/hero/frames/f_%04d.webp' }

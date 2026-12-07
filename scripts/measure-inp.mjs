@@ -28,7 +28,7 @@ for (let run = 0; run < 3; run++) {
   await page.waitForTimeout(600);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(400);
-  await page.click('.cta', { timeout: 5_000 });
+  await page.click('.nav a[href="#sobre"]', { timeout: 5_000 });
   await page.waitForTimeout(600);
   const durations = await page.evaluate(() => window.__events.map((e) => e.duration));
   const sorted = durations.slice().sort((a, b) => a - b);

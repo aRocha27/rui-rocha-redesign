@@ -76,9 +76,9 @@ docs/               00–14 + brief reconstruído
 
 - 32 testes Playwright × 3 motores = **96 execuções verdes** (com CSP real).
 - axe: **0** violações de qualquer impacto (6 viewports + 404, 3 motores).
-- Contraste **43/43** (1440) e **42/42** (390), incluindo limites de secção.
-- Lighthouse mobile ×3: LCP **0,903 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
-- INP lab (proxy): **48 ms**. Sem dados de campo.
+- Contraste **42/42** (1440) e **41/41** (390), incluindo limites de secção.
+- Lighthouse mobile ×3: LCP **0,902 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
+- INP lab (proxy): **32 ms**. Sem dados de campo.
 - Preview: 0 overflow, 0 erros, 0 terceiros, 404 simples e aninhado; rollback ensaiado.
 
 ## Deploy

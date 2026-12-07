@@ -42,9 +42,10 @@ foram medidos; não são «washes» de decoração.
   secções, com um fundo plano igual ao da secção que está sob ele (`data-theme` =
   `media|dark|light`). Esse fundo é o que garante contraste quando um limite de secção atravessa
   o header; não há blur nem fundo frost. Com JS desligado, barra sólida midnight.
-- **Hero** 100svh sticky dentro de um track de 360svh (config `--hero-scroll`); copy, CTA e
-  citação; barra de progresso de 2 px.
-- **CTA** retangular, 1 px de borda, hover inverte; sem border-radius.
+- **Hero** 100svh sticky dentro de um track de 260svh (config `--hero-scroll` = 160vh); copy e
+  citação, sem CTA; barra de progresso de 2 px.
+- **CTA** retangular, 1 px de borda, hover inverte; sem border-radius. No site principal só o
+  404 usa CTA («Voltar ao início»).
 - **Linhas de interesse**: figura 3:2 com `clip-path` de revelação, texto à direita/esquerda,
   régua superior de 1 px.
 - **Contacto**: título gigante, lista de links com sublinhado azul.
@@ -62,7 +63,7 @@ foram medidos; não são «washes» de decoração.
 
 ## Acessibilidade do sistema
 
-- Contraste medido no browser: **43/43** pares a 1440×900 e **42/42** a 390×844 (ver `14`).
+- Contraste medido no browser: **42/42** pares a 1440×900 e **41/41** a 390×844 (ver `14`).
 - Header: mínimo **5,22:1** (1440) / **7,30:1** (390), incluindo o limite entre secções.
 - Texto do hero sobre fotografia: h1 3,67:1 (limiar 3:1 para texto grande), restantes ≥ 4,9:1.
 - Reduced motion: sem pinning, sem scrub, sem revelações; hero estático e copy sempre visível.

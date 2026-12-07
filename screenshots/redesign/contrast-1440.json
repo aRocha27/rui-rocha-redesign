@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:4180/",
+  "base": "http://127.0.0.1:4173/",
   "viewport": [
     1440,
     900
   ],
-  "measuredAt": "2026-12-07T08:24:13.429Z",
+  "measuredAt": "2026-12-07T08:53:54.389Z",
   "results": [
     {
       "section": "header",
@@ -77,13 +77,13 @@
       "size": 22.4,
       "large": false,
       "color": "rgba(244, 247, 252, 0.72)",
-      "worstRatio": 8.5,
+      "worstRatio": 9,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 18,
-        "g": 32,
-        "b": 48
+        "r": 9,
+        "g": 24,
+        "b": 41
       }
     },
     {
@@ -93,13 +93,13 @@
       "size": 240,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 5.33,
+      "worstRatio": 6.92,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 88,
-        "g": 104,
-        "b": 120
+        "r": 70,
+        "g": 87,
+        "b": 105
       }
     },
     {
@@ -109,29 +109,13 @@
       "size": 22.4,
       "large": false,
       "color": "rgba(244, 247, 252, 0.72)",
-      "worstRatio": 7.8,
+      "worstRatio": 8.16,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 23,
-        "g": 41,
-        "b": 63
-      }
-    },
-    {
-      "section": "hero",
-      "sel": ".cta",
-      "text": "Saber mais",
-      "size": 17,
-      "large": false,
-      "color": "rgb(244, 247, 252)",
-      "worstRatio": 16.26,
-      "threshold": 4.5,
-      "pass": true,
-      "worstBg": {
-        "r": 12,
-        "g": 26,
-        "b": 46
+        "r": 19,
+        "g": 36,
+        "b": 59
       }
     },
     {

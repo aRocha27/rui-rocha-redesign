@@ -3,33 +3,33 @@
   "formFactor": "mobile",
   "runs": [
     {
-      "lcp": 903.9628,
+      "lcp": 902.4156,
       "cls": 0,
       "tbt": 0,
-      "fcp": 903.9628,
-      "si": 903.9628,
+      "fcp": 902.4156,
+      "si": 902.4156,
       "performance": 1,
       "accessibility": 1,
       "bestPractices": 1,
       "seo": 1
     },
     {
-      "lcp": 901.8499999999999,
+      "lcp": 902.1749,
       "cls": 0,
       "tbt": 0,
-      "fcp": 901.8499999999999,
-      "si": 901.8499999999999,
+      "fcp": 902.1749,
+      "si": 902.1749,
       "performance": 1,
       "accessibility": 1,
       "bestPractices": 1,
       "seo": 1
     },
     {
-      "lcp": 902.9315999999999,
+      "lcp": 902.935,
       "cls": 0,
       "tbt": 0,
-      "fcp": 902.9315999999999,
-      "si": 902.9315999999999,
+      "fcp": 902.935,
+      "si": 902.935,
       "performance": 1,
       "accessibility": 1,
       "bestPractices": 1,
@@ -37,16 +37,16 @@
     }
   ],
   "median": {
-    "lcp": 902.9315999999999,
+    "lcp": 902.4156,
     "cls": 0,
     "tbt": 0,
-    "fcp": 902.9315999999999,
-    "si": 902.9315999999999,
+    "fcp": 902.4156,
+    "si": 902.4156,
     "performance": 1,
     "accessibility": 1,
     "bestPractices": 1,
     "seo": 1
   },
-  "measuredAt": "2026-12-07T08:29:52.230Z",
+  "measuredAt": "2026-12-07T08:54:14.614Z",
   "note": "Lab simulation (Lighthouse), not field data."
 }

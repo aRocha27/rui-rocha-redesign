@@ -24,7 +24,7 @@ Página única, âncoras estáveis, sem router nem CMS. Uma URL canónica: `http
 
 ## Comportamento de âncoras
 
-Decisão: **salto instantâneo**, não scroll suave. Com o hero fixo de 360svh, um scroll suave
+Decisão: **salto instantâneo**, não scroll suave. Com o hero fixo de 260svh, um scroll suave
 atravessaria ~2,6 ecrãs de filme antes de chegar ao destino — desorientador e lento. O CSS
 `scroll-behavior:smooth` foi removido; `scroll-margin-top` garante que o título não fica sob o
 header. Documentado em `13-DECISIONS-AND-ASSUMPTIONS.md`.

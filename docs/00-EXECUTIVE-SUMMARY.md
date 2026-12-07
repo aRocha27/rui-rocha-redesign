@@ -31,11 +31,13 @@ harness, mas **não integrado nem publicado**.
    orçamentos de poster e do MP4 mobile, não só do desktop.
 6. Harness `prototype/hero-test.html` (fora do build) com quadros sintéticos; prova sequência,
    vídeo e fallback nos 3 motores.
-7. QA: **96 execuções Playwright** (32 testes × Chromium/Firefox/WebKit); axe **0 violações de
-   qualquer impacto** (6 viewports + 404 × 3 motores); contraste **43/43** (1440) e **42/42** (390);
-   Lighthouse mobile 3× mediana **LCP 0,903 s, CLS 0,000, TBT 0 ms**, scores 1,00; INP lab
-   (proxy) **48 ms**; preview verde, 404 aninhado, 0 terceiros.
-8. SEO completo, CSP e headers em `_headers`, CI com CSP real, exit codes que falham, evidência
+7. Hero sem CTA (a pedido do dono): o primeiro estado é só tipografia; o segundo é a citação com
+   fade-in a partir de 45%, num scrub curto (260vh totais).
+8. QA: **96 execuções Playwright** (32 testes × Chromium/Firefox/WebKit); axe **0 violações de
+   qualquer impacto** (6 viewports + 404 × 3 motores); contraste **42/42** (1440) e **41/41** (390);
+   Lighthouse mobile 3× mediana **LCP 0,902 s, CLS 0,000, TBT 0 ms**, scores 1,00; INP lab
+   (proxy) **32 ms**; preview verde, 404 aninhado, 0 terceiros.
+9. SEO completo, CSP e headers em `_headers`, CI com CSP real, exit codes que falham, evidência
    commitada, deploy de staging com guarda e rollback ensaiado.
 
 ## Riscos e pendências do dono
