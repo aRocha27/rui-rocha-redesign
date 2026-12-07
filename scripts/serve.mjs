@@ -60,8 +60,27 @@ const server = createServer(async (req, res) => {
       res.end(await readFile(join(root, '404.html'), 'utf8').catch(() => 'Not found'));
       return;
     }
-    const h = { 'content-type': mime[extname(filePath).toLowerCase()] || 'application/octet-stream' };
+    const h = {
+      'content-type': mime[extname(filePath).toLowerCase()] || 'application/octet-stream',
+      'accept-ranges': 'bytes',
+    };
     for (const b of headers) if (matches(b.pattern, pathname)) for (const [k, v] of b.headers) h[k.toLowerCase()] = v;
+    // Range support is required for video seeking (hero scrub) and for fair
+    // Lighthouse/media checks against the local build.
+    const range = req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+    if (range) {
+      const total = body.length;
+      const start = range[1] ? Number(range[1]) : 0;
+      const end = range[2] ? Math.min(Number(range[2]), total - 1) : total - 1;
+      if (start > end || start >= total) { res.writeHead(416, { 'content-range': `bytes */${total}` }).end(); return; }
+      const chunk = body.subarray(start, end + 1);
+      h['content-range'] = `bytes ${start}-${end}/${total}`;
+      h['content-length'] = chunk.length;
+      res.writeHead(206, h);
+      res.end(req.method === 'HEAD' ? undefined : chunk);
+      return;
+    }
+    h['content-length'] = body.length;
     res.writeHead(200, h);
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch (e) {

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero test harness — quadros sintéticos</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<style>
+  .harness{padding:2rem var(--gutter);max-width:70ch}
+  .harness h1{font-family:var(--f-display);font-weight:300;font-size:clamp(2rem,5vw,3.5rem);line-height:1.05}
+  .harness p{margin-top:1rem;color:var(--ice-70)}
+  .harness nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+  .harness nav a{border:1px solid var(--ice);padding:.5rem .9rem;text-decoration:none;font-size:.95rem}
+  .harness nav a[aria-current="true"]{background:var(--ice);color:var(--midnight)}
+  .status{position:fixed;right:1rem;bottom:1rem;z-index:60;background:var(--ice);color:var(--midnight);padding:.75rem 1rem;font:13px/1.5 ui-monospace,monospace;max-width:44ch;white-space:pre-wrap}
+  .preview{background:var(--ice);color:var(--atlantic);padding:2rem var(--gutter)}
+  .preview video{max-width:100%;height:auto;margin-top:1rem;border:1px solid var(--line-light)}
+  .preview p{max-width:70ch;margin-top:.5rem}
+  .spacer{height:60vh;display:grid;place-items:center;color:var(--ice-70)}
+</style>
+</head>
+<body>
+<header class="harness">
+  <h1>Hero test harness</h1>
+  <p><strong>Everything on the pinned stage below is synthetic</strong>: generated gradients with a moving marker. It proves that <code>hero.js</code> scrubs video and image-sequence modes in both directions and falls back to the poster when assets are missing. It is not the surfing animation and must never be presented as one.</p>
+  <nav aria-label="Modos de teste">
+    <a href="?mode=photo">photo</a>
+    <a href="?mode=sequence">sequence</a>
+    <a href="?mode=video">video</a>
+    <a href="?mode=missing-sequence">missing sequence</a>
+    <a href="?mode=missing-video">missing video</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero" aria-label="Palco de teste sintético">
+  <div class="stage">
+    <div class="media" id="media">
+      <img id="poster" src="assets/hero-test/poster.webp" width="640" height="360" alt="Quadro sintético de teste: gradiente azul com marcador" decoding="async">
+    </div>
+    <div class="hero__copy">
+      <p class="hero__pre">Teste</p>
+      <h1>Quadros sintéticos</h1>
+      <p class="hero__lede">Faça scroll para percorrer a sequência. Este palco não contém a animação de surf.</p>
+    </div>
+  </div>
+</section>
+
+<section class="spacer"><p>fim do percurso de scroll</p></section>
+
+<section class="preview">
+  <h2>Pré-visualização recebida — não é o hero final</h2>
+  <p>3,04 s, 832×480, 24 fps, 73 fotogramas. O próprio pacote de produção declara que o surfista nunca sai do enquadramento, que a sequência começa numa fotografia e não a remar, e que a identidade não foi condicionada. Fica aqui apenas para revisão; o site continua em <code>mode:'photo'</code>.</p>
+  <video controls preload="metadata" src="assets/hero/preview/video/hero-preview-3s.mp4" poster="assets/hero/preview/images/poster.webp"></video>
+</section>
+
+<div class="status" id="status" role="status" aria-live="polite">loading…</div>
+
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var mode = params.get('mode') || 'photo';
+    var N = 48;
+    var frames = [];
+    for (var i = 0; i < N; i++) frames.push('assets/hero-test/frames/frame-' + String(i).padStart(4, '0') + '.webp');
+    var missing = frames.map(function (f) { return f.replace('assets/hero-test/frames/', 'assets/hero-test/missing/'); });
+    var cfg = {
+      mode: 'photo',
+      scrollLength: 200,
+      smoothing: 0.2,
+      sequence: { count: N, pattern: 'assets/hero-test/frames/frame-%04d.webp', frames: frames },
+      video: { desktop: 'assets/hero-test/synthetic.mp4', mobile: 'assets/hero-test/synthetic.mp4' }
+    };
+    if (mode === 'sequence' || mode === 'missing-sequence') cfg.mode = 'sequence';
+    if (mode === 'video' || mode === 'missing-video') cfg.mode = 'video';
+    if (mode === 'missing-sequence') cfg.sequence.frames = missing;
+    if (mode === 'missing-video') cfg.video = { desktop: 'assets/hero-test/missing.mp4', mobile: 'assets/hero-test/missing.mp4' };
+    window.HERO_CONFIG = cfg;
+
+    var errors = [];
+    addEventListener('error', function (e) { errors.push(e.message || 'error'); });
+    var status = document.getElementById('status');
+    setInterval(function () {
+      var hero = document.getElementById('hero');
+      var media = document.getElementById('media');
+      var p = hero ? getComputedStyle(hero).getPropertyValue('--p').trim() : '-';
+      var video = media && media.querySelector('video');
+      var canvas = media && media.querySelector('canvas');
+      status.textContent =
+        'mode: ' + cfg.mode + '\n' +
+        'progress: ' + (p || '0') + '\n' +
+        'driver: ' + (video ? 'video ' + video.currentTime.toFixed(2) + 's / ' + (video.duration || 0).toFixed(2) + 's' : canvas ? 'canvas ' + canvas.width + 'x' + canvas.height : 'poster') + '\n' +
+        'poster loaded: ' + (document.getElementById('poster').naturalWidth > 0) + '\n' +
+        'errors: ' + (errors.length ? errors.join(' | ') : 'none');
+    }, 250);
+  })();
+</script>
+<script src="js/hero.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

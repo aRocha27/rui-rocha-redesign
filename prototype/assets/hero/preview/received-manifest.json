@@ -1,0 +1,60 @@
+{
+  "status": "preview-only; does not satisfy full production brief",
+  "selected_iteration": 2,
+  "video": {
+    "path": "video/hero-preview-3s.mp4",
+    "width": 832,
+    "height": 480,
+    "frame_rate": "24/1",
+    "frame_count": 73,
+    "duration_seconds": 3.041667,
+    "size_bytes": 2960308,
+    "codec": "H.264",
+    "pix_fmt": "yuv420p",
+    "audio": "none"
+  },
+  "frames": {
+    "directory": "frames/",
+    "pattern": "frame-%04d.webp",
+    "first_index": 0,
+    "last_index": 72,
+    "count": 73,
+    "dimensions": "832x480"
+  },
+  "poster": "images/poster.webp",
+  "preview_final_frame": "images/preview-final-frame.webp",
+  "iterations": [
+    {
+      "number": 0,
+      "video_path": "video/iterations/iteration-00/iteration-00.mp4",
+      "review_path": "video/iterations/iteration-00/review.md"
+    },
+    {
+      "number": 1,
+      "video_path": "video/iterations/iteration-01/iteration-01.mp4",
+      "review_path": "video/iterations/iteration-01/review.md"
+    },
+    {
+      "number": 2,
+      "video_path": "video/iterations/iteration-02/iteration-02.mp4",
+      "review_path": "video/iterations/iteration-02/review.md"
+    },
+    {
+      "number": 3,
+      "video_path": "video/iterations/iteration-03/iteration-03.mp4",
+      "review_path": "video/iterations/iteration-03/review.md"
+    }
+  ],
+  "review_cycles_completed": 3,
+  "prompt_only_changes_between_candidates": true,
+  "reference_files": [
+    "references/rui-rocha-portrait.jpg",
+    "references/surf-reference.png"
+  ],
+  "limitations": [
+    "Only a 3.04-second, 832x480, 24-fps preview was generated, not the requested ~15-second 450-frame sequence.",
+    "All candidates retain the surfer at the end; none passes the ocean-only ending criterion.",
+    "The video model received the surfing image as its start frame; the portrait was not directly used for identity conditioning. Exact likeness is not established.",
+    "No 4K, 1080p or 720p deliverables, 11 brief keyframes, or full 450-frame sequence were created."
+  ]
+}
