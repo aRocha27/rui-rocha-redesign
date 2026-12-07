@@ -1,0 +1,571 @@
+{
+  "base": "http://127.0.0.1:4174/",
+  "viewport": [
+    1440,
+    900
+  ],
+  "measuredAt": "2026-12-07T07:14:48.100Z",
+  "results": [
+    {
+      "section": "header",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 15.76,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 17,
+        "g": 29,
+        "b": 47
+      }
+    },
+    {
+      "section": "header",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 5.14,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 89,
+        "g": 106,
+        "b": 129
+      }
+    },
+    {
+      "section": "header",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 5.45,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 85,
+        "g": 102,
+        "b": 126
+      }
+    },
+    {
+      "section": "header",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 5.73,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 81,
+        "g": 99,
+        "b": 121
+      }
+    },
+    {
+      "section": "hero",
+      "sel": ".hero__pre",
+      "text": "Olá, eu sou",
+      "size": 22.4,
+      "large": false,
+      "color": "rgba(244, 247, 252, 0.72)",
+      "worstRatio": 7.72,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 28,
+        "g": 42,
+        "b": 61
+      }
+    },
+    {
+      "section": "hero",
+      "sel": ".hero h1",
+      "text": "Rui Rocha",
+      "size": 240,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 3.67,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 111,
+        "g": 130,
+        "b": 153
+      }
+    },
+    {
+      "section": "hero",
+      "sel": ".hero__lede",
+      "text": "Amante do desporto de natureza. Apaixona",
+      "size": 22.4,
+      "large": false,
+      "color": "rgba(244, 247, 252, 0.72)",
+      "worstRatio": 8.17,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 19,
+        "g": 36,
+        "b": 58
+      }
+    },
+    {
+      "section": "hero",
+      "sel": ".cta",
+      "text": "Saber mais",
+      "size": 17,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 16.26,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 12,
+        "g": 26,
+        "b": 46
+      }
+    },
+    {
+      "section": "hero-out",
+      "sel": ".hero__out",
+      "text": "Sempre com vontade de aprender e constru",
+      "size": 67.2,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 4.94,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 93,
+        "g": 109,
+        "b": 127
+      }
+    },
+    {
+      "section": "header-about",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 17.32,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 6,
+        "g": 19,
+        "b": 38
+      }
+    },
+    {
+      "section": "header-about",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.25,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 19,
+        "g": 38,
+        "b": 61
+      }
+    },
+    {
+      "section": "header-about",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.58,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 17,
+        "g": 36,
+        "b": 60
+      }
+    },
+    {
+      "section": "header-about",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.58,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 17,
+        "g": 36,
+        "b": 60
+      }
+    },
+    {
+      "section": "about",
+      "sel": ".about h2",
+      "text": "Sobre mim",
+      "size": 67.2,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "about",
+      "sel": ".about h2 + p",
+      "text": "Liderança, ciência, tecnologia e paixão ",
+      "size": 22.4,
+      "large": false,
+      "color": "rgba(244, 247, 252, 0.72)",
+      "worstRatio": 8.2,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "about",
+      "sel": ".about .txt p",
+      "text": "Licenciado em Química pela Universidade ",
+      "size": 17,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "about",
+      "sel": ".about .txt p",
+      "text": "Procuro ligar a ciência às suas aplicaçõ",
+      "size": 17,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "about",
+      "sel": ".about .txt em",
+      "text": "Entre a ciência, a tecnologia, o desport",
+      "size": 38.4,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "header-beyond",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "header-beyond",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "header-beyond",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "header-beyond",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 10,
+        "g": 35,
+        "b": 65
+      }
+    },
+    {
+      "section": "beyond",
+      "sel": ".beyond h2",
+      "text": "Para além do trabalho",
+      "size": 67.2,
+      "large": true,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "beyond",
+      "sel": ".beyond__head p",
+      "text": "Desafio, superação e equilíbrio.",
+      "size": 22.4,
+      "large": false,
+      "color": "rgb(22, 74, 128)",
+      "worstRatio": 8.41,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "beyond",
+      "sel": ".row small",
+      "text": "Desporto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(22, 74, 128)",
+      "worstRatio": 8.41,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "beyond",
+      "sel": ".row h3",
+      "text": "Surf e outras modalidades",
+      "size": 38.4,
+      "large": true,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "beyond",
+      "sel": ".row p",
+      "text": "Apaixonado por surf, com ligação ativa a",
+      "size": 17,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "contact",
+      "sel": ".contact h2",
+      "text": "Vamos falar.",
+      "size": 144,
+      "large": true,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 17.76,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 4,
+        "g": 16,
+        "b": 33
+      }
+    },
+    {
+      "section": "contact",
+      "sel": ".contact a",
+      "text": "LinkedIn",
+      "size": 22.4,
+      "large": false,
+      "color": "rgb(244, 247, 252)",
+      "worstRatio": 17.76,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 4,
+        "g": 16,
+        "b": 33
+      }
+    },
+    {
+      "section": "footer",
+      "sel": "footer p",
+      "text": "Curioso por natureza. Apaixonado por tec",
+      "size": 15.2,
+      "large": false,
+      "color": "rgba(244, 247, 252, 0.72)",
+      "worstRatio": 9.38,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 4,
+        "g": 16,
+        "b": 33
+      }
+    },
+    {
+      "section": "footer",
+      "sel": "footer p",
+      "text": "© 2026 Rui Rocha",
+      "size": 15.2,
+      "large": false,
+      "color": "rgba(244, 247, 252, 0.72)",
+      "worstRatio": 9.38,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 4,
+        "g": 16,
+        "b": 33
+      }
+    }
+  ],
+  "failures": []
+}
