@@ -183,8 +183,8 @@ continua a ser Cloudflare Pages (ou Netlify), onde o ficheiro é aplicado.
 - `noindex,nofollow` + `robots.txt` com `Disallow: /`; canonical e JSON-LD `Person` presentes.
 - 404 simples e **404 aninhado** (`/a/b/c`) devolvem 404, com estilo e sem links fora do site.
 - 0 erros/warnings de consola, 0 pedidos falhados, 0 terceiros.
-- Build stamp servido: `<!-- build a0fd237 ... -->` (commit da correção). O deploy final é
-  verificado por `curl` depois da publicação.
+- Build stamp verificado: o preview foi validado com `<!-- build a0fd237 ... -->` e o deploy final
+  é verificado por `curl` depois da publicação (o commit seguinte é só documentação/evidência).
 
 ## Links
 
@@ -195,13 +195,17 @@ continua a ser Cloudflare Pages (ou Netlify), onde o ficheiro é aplicado.
 
 ## Rollback (staging)
 
-`bash scripts/rollback-drill.sh` — resultado desta execução:
+`bash scripts/rollback-drill.sh` — resultado desta execução (2026-12-07):
 
 ```
-ROLLBACK DRILL PASS
+A=5923ccc -> B=31e005c -> rollback 5923ccc -> restore 31e005c
+preview now serving 5923ccc (poll 5), 31e005c (poll 5), 5923ccc (poll 5), 31e005c (poll 5)
+ROLLBACK DRILL PASS: 5923ccc -> 31e005c -> 5923ccc -> 31e005c
 ```
 
-(Detalhe do drill: A → B → A → B por build stamp no preview; ver `12-DEVELOPMENT-ROADMAP.md`.)
+Prova que o staging é reconstruível a partir de um commit anterior e que o build stamp é
+verificável. Produção (Cloudflare Pages) usaria *promote previous deployment*; DNS revertido para
+o origin WordPress — procedimento em `12`.
 
 ## Hero
 
