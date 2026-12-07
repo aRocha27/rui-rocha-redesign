@@ -1,7 +1,12 @@
+/* Self-hosted, Latin subset (covers pt-PT diacritics). OFL 1.1: see assets/fonts. */
+@font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-var.woff2") format("woff2");font-weight:300 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("../assets/fonts/instrument-sans-latin-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;background:var(--midnight)}
+html{background:var(--midnight)}
 body{font-family:var(--f-body);font-size:var(--t-body);line-height:1.6;color:var(--ice);background:var(--midnight);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}} /* clip, unlike hidden, does not create a scroll container and keeps position:sticky working */
 img{display:block;max-width:100%}
+picture{display:contents}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--ice);color:var(--midnight);padding:.75rem 1rem;z-index:100}
@@ -9,7 +14,17 @@ a{color:inherit}
 
 /* ===== HEADER ===== */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:calc(env(safe-area-inset-top,0px) + 1rem) var(--gutter) 1rem;mix-blend-mode:normal}
+  padding:calc(env(safe-area-inset-top,0px) + 1rem) var(--gutter) 1rem;color:var(--ice);transition:color var(--dur) var(--ease)}
+.hdr>*{position:relative;z-index:1}
+/* Functional scrim, only while the transparent header sits over the hero photo:
+   keeps the navigation legible (WCAG 1.4.3). No blur, no frosted backdrop. */
+.hdr::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 3rem);z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,16,33,.66),rgba(4,16,33,0));opacity:0;transition:opacity var(--dur) var(--ease)}
+.hdr[data-theme="media"]::before{opacity:1}
+.hdr[data-theme="light"]{color:var(--atlantic)}
+/* Without JavaScript the header cannot switch per section: use a solid bar so
+   the text keeps its contrast over both dark and light sections. */
+html:not(.js) .hdr{background:var(--midnight)}
 .mark{font-family:var(--f-display);font-weight:500;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
 .nav{display:flex;gap:clamp(1rem,3vw,2.25rem);list-style:none;padding:0}
 .nav a{text-decoration:none;font-size:.95rem;padding:.4rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--dur) var(--ease)}
@@ -24,8 +39,10 @@ a{color:inherit}
 .media img,.media video,.media canvas{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
 .media canvas,.media video{position:absolute;inset:0}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  /* Left scrim keeps the type readable over the photo; the bottom scrim is the
+     text-protection layer and the hand-off into .about (same atlantic base). */
   background:linear-gradient(90deg,rgba(4,16,33,.9) 0%,rgba(4,16,33,.55) 38%,rgba(4,16,33,0) 70%),
-             linear-gradient(0deg,var(--atlantic) 0%,rgba(10,35,65,0) 26%)}
+             linear-gradient(0deg,rgba(10,35,65,.92) 0%,rgba(10,35,65,.6) 35%,rgba(10,35,65,0) 70%)}
 .hero__copy{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(3rem,12vh,7rem);z-index:2}
 .hero__pre{font-size:var(--t-lead);color:var(--ice-70);margin-bottom:var(--s-1)}
 .hero h1{font-family:var(--f-display);font-weight:300;font-size:var(--t-mega);line-height:.86;letter-spacing:-.045em;margin-left:-.04em}
@@ -33,16 +50,16 @@ a{color:inherit}
 .cta{display:inline-block;margin-top:var(--s-3);padding:.9rem 1.6rem;border:1px solid var(--ice);text-decoration:none;
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
 .cta:hover{background:var(--ice);color:var(--midnight)}
-.temp{position:absolute;right:var(--gutter);bottom:1rem;z-index:2;font-size:.78rem;color:var(--ice-70);max-width:30ch;text-align:right}
 .js .hero__copy{opacity:calc(1 - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-6vh))}
+.js .hero__copy[inert]{visibility:hidden}
 .js .hero__out{position:absolute;left:var(--gutter);top:50%;z-index:2;max-width:22ch;font-family:var(--f-display);font-weight:300;
   font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .72)*6),1)}
 .hero__out{display:none}.js .hero__out{display:block}
-.scrollhint{position:absolute;left:var(--gutter);top:calc(100svh - 3rem);font-size:.85rem;color:var(--ice-70);z-index:2}
 .js .bar{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:3}
 
 /* ===== SECTIONS ===== */
-.sec{padding:var(--s-6) var(--gutter)}
+.sec{padding:var(--s-6) var(--gutter);scroll-margin-top:5rem}
+section[tabindex="-1"]:focus{outline:none}
 .about{background:var(--atlantic)}
 .grid{display:grid;gap:var(--s-4) var(--s-5);max-width:1400px;margin-inline:auto}
 @media(min-width:900px){.about .grid{grid-template-columns:5fr 7fr}}
@@ -64,6 +81,7 @@ h2{font-family:var(--f-display);font-weight:300;font-size:var(--t-h2);line-heigh
 .row p{max-width:40ch}
 @media(min-width:800px){.row{grid-template-columns:7fr 5fr}.row:nth-child(even){grid-template-columns:5fr 7fr}.row:nth-child(even) figure{order:2}}
 
+.notfound{min-height:100svh;display:flex;align-items:center}
 .contact{background:var(--midnight);min-height:70svh;display:flex;flex-direction:column;justify-content:center}
 .contact .in{max-width:1400px;margin:0 auto;width:100%}
 .contact h2{font-size:clamp(3rem,10vw,9rem);line-height:.95}
@@ -77,14 +95,18 @@ footer{background:var(--midnight);border-top:1px solid var(--line-dark);padding:
 .js .row.in figure{clip-path:inset(0)}
 
 @media(max-width:600px){
-  .nav a[href="#sobre"]{display:none}
+  /* Two-row header: every section stays reachable, nothing is truncated. */
+  .hdr{flex-wrap:wrap;row-gap:.4rem;padding-bottom:.7rem}
+  .hdr > nav{flex:0 0 100%}
+  .nav{justify-content:space-between;gap:.5rem}
+  .nav a{font-size:.85rem}
+  .sec{scroll-margin-top:7.5rem}
   .media img,.media video,.media canvas{object-position:62% 50%}
-  .stage::after{background:linear-gradient(0deg,rgba(4,16,33,.92) 0%,rgba(4,16,33,.45) 45%,rgba(4,16,33,0) 75%),linear-gradient(0deg,var(--atlantic) 0%,rgba(10,35,65,0) 20%)}
-  .temp{display:none}
+  .stage::after{background:linear-gradient(0deg,rgba(10,35,65,.94) 0%,rgba(10,35,65,.66) 45%,rgba(10,35,65,0) 78%),linear-gradient(90deg,rgba(4,16,33,.55) 0%,rgba(4,16,33,0) 60%)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .hero{height:100svh}.js .stage{position:relative}
-  .js .hero__copy{opacity:1;transform:none}.hero__out,.js .hero__out,.bar,.scrollhint{display:none!important}
+  .js .hero__copy{opacity:1;transform:none}.hero__out,.js .hero__out,.bar{display:none!important}
   .js .row figure{clip-path:none}.row img{transition:none}
 }

@@ -27,8 +27,8 @@
   var cfg = merge(defaults, window.HERO_CONFIG || {});
   window.HERO_CONFIG = cfg;
 
-  var hero = null, media = null, poster = null;
-  var target = 0, cur = 0, driver = null, mounted = false;
+  var hero = null, media = null, poster = null, copy = null;
+  var target = 0, cur = 0, driver = null, mounted = false, copyHidden = false;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function mountVideo() {
@@ -71,10 +71,20 @@
     target = max > 0 ? Math.min(1, Math.max(0, -r.top / max)) : 0;
   }
 
+  // The hero copy fades out; past this point it must also stop being focusable
+  // and clickable (inert + visibility:hidden), not just transparent.
+  function setCopyHidden(hidden) {
+    if (hidden === copyHidden || !copy) return;
+    copyHidden = hidden;
+    if (hidden) { copy.setAttribute('inert', ''); copy.style.visibility = 'hidden'; }
+    else { copy.removeAttribute('inert'); copy.style.visibility = ''; }
+  }
+
   function frame() {
     cur += (target - cur) * cfg.smoothing;
     if (Math.abs(target - cur) < 0.0005) cur = target;
     hero.style.setProperty('--p', cur.toFixed(4));
+    setCopyHidden(cur > 0.35);
     // Photo mode: slow push-in and drift, so the still reads as movement without
     // pretending to be the final animation.
     if (cfg.mode === 'photo' && media) {
@@ -102,6 +112,7 @@
     hero = document.getElementById('hero');
     media = document.getElementById('media');
     poster = document.getElementById('poster');
+    copy = document.querySelector('.hero__copy');
     if (!hero || !media) return;
     reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (poster) {

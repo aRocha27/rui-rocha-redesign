@@ -1,0 +1,364 @@
+{
+  "generated": "2026-12-07T07:05:08.041Z",
+  "images": {
+    "banner-surf-ruirocha": {
+      "source": "banner-surf-ruirocha.jpg",
+      "width": 1920,
+      "height": 1280,
+      "variants": {
+        "480.avif": {
+          "file": "banner-surf-ruirocha-480.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 10459
+        },
+        "480.webp": {
+          "file": "banner-surf-ruirocha-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 16972
+        },
+        "480.jpg": {
+          "file": "banner-surf-ruirocha-480.jpg",
+          "width": 480,
+          "height": 320,
+          "bytes": 18871
+        },
+        "800.avif": {
+          "file": "banner-surf-ruirocha-800.avif",
+          "width": 800,
+          "height": 533,
+          "bytes": 27015
+        },
+        "800.webp": {
+          "file": "banner-surf-ruirocha-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 43784
+        },
+        "800.jpg": {
+          "file": "banner-surf-ruirocha-800.jpg",
+          "width": 800,
+          "height": 533,
+          "bytes": 49124
+        },
+        "1200.avif": {
+          "file": "banner-surf-ruirocha-1200.avif",
+          "width": 1200,
+          "height": 800,
+          "bytes": 52394
+        },
+        "1200.webp": {
+          "file": "banner-surf-ruirocha-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 84788
+        },
+        "1200.jpg": {
+          "file": "banner-surf-ruirocha-1200.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 100444
+        },
+        "1600.avif": {
+          "file": "banner-surf-ruirocha-1600.avif",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 81312
+        },
+        "1600.webp": {
+          "file": "banner-surf-ruirocha-1600.webp",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 128168
+        },
+        "1600.jpg": {
+          "file": "banner-surf-ruirocha-1600.jpg",
+          "width": 1600,
+          "height": 1067,
+          "bytes": 162100
+        },
+        "1920.avif": {
+          "file": "banner-surf-ruirocha-1920.avif",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 109007
+        },
+        "1920.webp": {
+          "file": "banner-surf-ruirocha-1920.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 168778
+        },
+        "1920.jpg": {
+          "file": "banner-surf-ruirocha-1920.jpg",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 224479
+        }
+      }
+    },
+    "surf-desporto": {
+      "source": "surf-desporto-scaled.jpg",
+      "width": 2560,
+      "height": 1706,
+      "variants": {
+        "480.avif": {
+          "file": "surf-desporto-480.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 8515
+        },
+        "480.webp": {
+          "file": "surf-desporto-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 14920
+        },
+        "480.jpg": {
+          "file": "surf-desporto-480.jpg",
+          "width": 480,
+          "height": 320,
+          "bytes": 17939
+        },
+        "800.avif": {
+          "file": "surf-desporto-800.avif",
+          "width": 800,
+          "height": 533,
+          "bytes": 21645
+        },
+        "800.webp": {
+          "file": "surf-desporto-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 38972
+        },
+        "800.jpg": {
+          "file": "surf-desporto-800.jpg",
+          "width": 800,
+          "height": 533,
+          "bytes": 47323
+        },
+        "1200.avif": {
+          "file": "surf-desporto-1200.avif",
+          "width": 1200,
+          "height": 800,
+          "bytes": 45340
+        },
+        "1200.webp": {
+          "file": "surf-desporto-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 78390
+        },
+        "1200.jpg": {
+          "file": "surf-desporto-1200.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 97822
+        },
+        "1600.avif": {
+          "file": "surf-desporto-1600.avif",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 74719
+        },
+        "1600.webp": {
+          "file": "surf-desporto-1600.webp",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 126492
+        },
+        "1600.jpg": {
+          "file": "surf-desporto-1600.jpg",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 163185
+        },
+        "2400.avif": {
+          "file": "surf-desporto-2400.avif",
+          "width": 2400,
+          "height": 1599,
+          "bytes": 140294
+        },
+        "2400.webp": {
+          "file": "surf-desporto-2400.webp",
+          "width": 2400,
+          "height": 1599,
+          "bytes": 232598
+        },
+        "2400.jpg": {
+          "file": "surf-desporto-2400.jpg",
+          "width": 2400,
+          "height": 1599,
+          "bytes": 319366
+        }
+      }
+    },
+    "redes-linux": {
+      "source": "redes-linux.jpg",
+      "width": 1024,
+      "height": 768,
+      "variants": {
+        "480.avif": {
+          "file": "redes-linux-480.avif",
+          "width": 480,
+          "height": 360,
+          "bytes": 12381
+        },
+        "480.webp": {
+          "file": "redes-linux-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 21470
+        },
+        "480.jpg": {
+          "file": "redes-linux-480.jpg",
+          "width": 480,
+          "height": 360,
+          "bytes": 26901
+        },
+        "800.avif": {
+          "file": "redes-linux-800.avif",
+          "width": 800,
+          "height": 600,
+          "bytes": 25405
+        },
+        "800.webp": {
+          "file": "redes-linux-800.webp",
+          "width": 800,
+          "height": 600,
+          "bytes": 43882
+        },
+        "800.jpg": {
+          "file": "redes-linux-800.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 60376
+        },
+        "1024.avif": {
+          "file": "redes-linux-1024.avif",
+          "width": 1024,
+          "height": 768,
+          "bytes": 38055
+        },
+        "1024.webp": {
+          "file": "redes-linux-1024.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 60086
+        },
+        "1024.jpg": {
+          "file": "redes-linux-1024.jpg",
+          "width": 1024,
+          "height": 768,
+          "bytes": 80619
+        }
+      }
+    },
+    "bricolage": {
+      "source": "bricolage.jpg",
+      "width": 1688,
+      "height": 1125,
+      "variants": {
+        "480.avif": {
+          "file": "bricolage-480.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 14208
+        },
+        "480.webp": {
+          "file": "bricolage-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 29236
+        },
+        "480.jpg": {
+          "file": "bricolage-480.jpg",
+          "width": 480,
+          "height": 320,
+          "bytes": 30691
+        },
+        "800.avif": {
+          "file": "bricolage-800.avif",
+          "width": 800,
+          "height": 533,
+          "bytes": 36283
+        },
+        "800.webp": {
+          "file": "bricolage-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 73938
+        },
+        "800.jpg": {
+          "file": "bricolage-800.jpg",
+          "width": 800,
+          "height": 533,
+          "bytes": 80673
+        },
+        "1200.avif": {
+          "file": "bricolage-1200.avif",
+          "width": 1200,
+          "height": 800,
+          "bytes": 78690
+        },
+        "1200.webp": {
+          "file": "bricolage-1200.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 158858
+        },
+        "1200.jpg": {
+          "file": "bricolage-1200.jpg",
+          "width": 1200,
+          "height": 800,
+          "bytes": 172282
+        },
+        "1600.avif": {
+          "file": "bricolage-1600.avif",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 135204
+        },
+        "1600.webp": {
+          "file": "bricolage-1600.webp",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 263414
+        },
+        "1600.jpg": {
+          "file": "bricolage-1600.jpg",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 293256
+        }
+      }
+    },
+    "quimica-instrumentacao": {
+      "source": "quimica-instrumentacao.jpg",
+      "width": 480,
+      "height": 270,
+      "variants": {
+        "480.avif": {
+          "file": "quimica-instrumentacao-480.avif",
+          "width": 480,
+          "height": 270,
+          "bytes": 15439
+        },
+        "480.webp": {
+          "file": "quimica-instrumentacao-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 25070
+        },
+        "480.jpg": {
+          "file": "quimica-instrumentacao-480.jpg",
+          "width": 480,
+          "height": 270,
+          "bytes": 22740
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Host-level redirects belong at the edge: apex <-> www canonicalisation and
+# HTTP -> HTTPS are DNS/CDN rules, not application redirects (see docs/12).
+# Static hosts serve 404.html automatically for unknown paths; no catch-all rule
+# is declared here because a "/* 404" rule would also shadow real files.

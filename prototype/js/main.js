@@ -14,16 +14,43 @@
   }, { threshold: 0.25 });
   document.querySelectorAll('.row').forEach(function (row) { io.observe(row); });
 
-  // Scroll-spy for aria-current on the main navigation.
-  var links = document.querySelectorAll('.nav a');
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      links.forEach(function (link) {
-        if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
+  // Header colour and aria-current are both derived from whichever section sits
+  // under a reading line. One rAF-throttled scroll handler, no hidden state.
+  var header = document.querySelector('.hdr');
+  var themed = Array.prototype.slice.call(document.querySelectorAll('[data-header-theme]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var queued = false;
+
+  function sync() {
+    if (header && themed.length) {
+      var edge = header.getBoundingClientRect().height;
+      var theme = 'dark';
+      themed.forEach(function (section) {
+        var r = section.getBoundingClientRect();
+        if (r.top <= edge && r.bottom > edge) theme = section.getAttribute('data-header-theme');
       });
+      if (header.getAttribute('data-theme') !== theme) header.setAttribute('data-theme', theme);
+    }
+    var line = innerHeight * 0.4, active = null;
+    sections.forEach(function (section) {
+      var r = section.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) active = section.id;
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('#sobre,#alem,#contacto').forEach(function (section) { spy.observe(section); });
+    links.forEach(function (link) {
+      if (active && link.getAttribute('href') === '#' + active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; sync(); });
+  }
+
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  addEventListener('load', schedule);
+  schedule();
 })();
