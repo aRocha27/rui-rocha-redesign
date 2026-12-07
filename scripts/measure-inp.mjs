@@ -2,6 +2,7 @@
 // This is not field INP (no real-user data); it is a synthetic lab measurement.
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
+import { writeFile, mkdir } from 'node:fs/promises';
 
 const PORT = 4193;
 const server = spawn(process.execPath, ['scripts/serve.mjs', '--root', 'dist', '--port', String(PORT), '--headers'], { stdio: 'ignore' });
@@ -38,5 +39,8 @@ for (let run = 0; run < 3; run++) {
 await browser.close();
 try { server.kill(); } catch {}
 const median = (v) => { const s = [...v].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
-console.log(JSON.stringify({ runs: results, medianMax: Math.round(median(results.map((r) => r.max))), note: 'Lab Event Timing proxy on synthetic interactions; not field INP.' }, null, 2));
-process.exit(0);
+const report = { runs: results, medianMax: Math.round(median(results.map((r) => r.max))), measuredAt: new Date().toISOString(), note: 'Lab Event Timing proxy on synthetic interactions; not field INP.' };
+await mkdir('screenshots/redesign', { recursive: true });
+await writeFile('screenshots/redesign/inp.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify(report, null, 2));
+process.exit(report.medianMax > 200 ? 1 : 0);

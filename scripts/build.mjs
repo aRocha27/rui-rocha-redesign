@@ -1,7 +1,7 @@
 // Build: prototype/ -> dist/ (deployable) and exports/standalone.html (offline).
 // No framework, no bundler. Fingerprints CSS/JS/images, strips dev-only pages,
 // and fails loudly if an asset referenced by the HTML is missing.
-import { readFile, writeFile, mkdir, rm, copyFile, readdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, copyFile, cp, readdir, stat } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -11,6 +11,8 @@ const SRC = 'prototype';
 const DIST = 'dist';
 const EXPORT = 'exports/standalone.html';
 const isPreview = process.env.SITE_ENV === 'preview';
+// Deployed preview lives under a project subpath; production is the domain root.
+const base = process.env.SITE_BASE || (isPreview ? '/rui-rocha-redesign/' : '/');
 const hash = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 10);
 const read = (p) => readFile(p);
 
@@ -39,8 +41,14 @@ for (const file of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'ic
 for (const file of await readdir(join(SRC, 'assets/fonts'))) {
   await copy(join(SRC, 'assets/fonts', file), join(DIST, 'assets/fonts', file));
 }
-if (existsSync(join(SRC, 'assets/hero/manifest.json'))) {
-  await copy(join(SRC, 'assets/hero/manifest.json'), join(DIST, 'assets/hero/manifest.json'));
+// Hero media ships only when it is final: the received preview/ and any 4K
+// master never reach dist (docs/08 contract).
+const heroSrc = join(SRC, 'assets/hero');
+if (existsSync(heroSrc)) {
+  await cp(heroSrc, join(DIST, 'assets/hero'), {
+    recursive: true,
+    filter: (src) => !/(^|\/)preview(\/|$)/.test(src) && !/master|4k/i.test(src),
+  });
 }
 
 // ---- css / js -----------------------------------------------------------
@@ -61,6 +69,7 @@ for (const page of htmlPages) {
   let html = await read(join(SRC, page)).then(String);
   for (const [original, hashed] of assetNames) html = html.split(original).join(hashed);
   for (const [original, hashed] of imageMap) html = html.split(original).join(hashed);
+  html = html.split('{{BASE}}').join(base);
   html = html.replace(
     '<link rel="stylesheet" href="css/tokens.css">',
     `<link rel="stylesheet" href="${assetNames.get('css/tokens.css')}">`,
@@ -87,12 +96,14 @@ if (isPreview) {
 }
 
 // ---- fingerprint and cache policy sanity -------------------------------
-const html = await read(join(DIST, 'index.html')).then(String);
-for (const m of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
-  for (const candidate of m[1].split(',').map((x) => x.trim().split(' ')[0])) {
-    if (!candidate || /^(https?:|#|data:|\/)/.test(candidate)) continue;
-    const file = join(DIST, candidate);
-    if (!existsSync(file)) throw new Error(`referenced asset missing from dist: ${candidate}`);
+for (const page of htmlPages) {
+  const html = await read(join(DIST, page)).then(String);
+  for (const m of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
+    for (const candidate of m[1].split(',').map((x) => x.trim().split(' ')[0])) {
+      if (!candidate || /^(https?:|#|data:|\/)/.test(candidate)) continue;
+      const file = join(DIST, candidate);
+      if (!existsSync(file)) throw new Error(`referenced asset missing from dist (${page}): ${candidate}`);
+    }
   }
 }
 

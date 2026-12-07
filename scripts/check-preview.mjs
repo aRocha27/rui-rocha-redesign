@@ -71,8 +71,17 @@ const network = { errors: [...errors], warnings: [...warnings], failed: [...fail
 const notFound = await page.goto(new URL(`${basePath}pagina-inexistente`, origin).href, { waitUntil: 'load' });
 result.notFound = {
   status: notFound.status(),
-  heading: await page.locator('h2').first().textContent().catch(() => null),
+  heading: await page.locator('h1').first().textContent().catch(() => null),
   lang: await page.evaluate(() => document.documentElement.lang),
+};
+// A multi-segment miss must still load the styled 404 and stay under this site.
+const deepNotFound = await page.goto(new URL(`${basePath}a/b/c`, origin).href, { waitUntil: 'load' });
+result.deepNotFound = {
+  status: deepNotFound.status(),
+  styled: await page.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(4, 16, 33)'),
+  offSite: await page.evaluate(() => [...document.querySelectorAll('.hdr a, .cta')]
+    .map((a) => a.getAttribute('href')).filter((h) => !h.startsWith('/'))),
+  basePath,
 };
 
 result.network = network;
@@ -91,6 +100,8 @@ for (const [vp, r] of Object.entries(result.viewports)) {
 }
 for (const [vp, a] of Object.entries(result.axe)) if (a.seriousCritical) failedChecks.push(`axe serious/critical at ${vp}`);
 if (result.notFound.status !== 404 || !String(result.notFound.heading).includes('Página não encontrada')) failedChecks.push('custom 404 not served');
+if (result.deepNotFound.status !== 404 || !result.deepNotFound.styled) failedChecks.push('nested 404 is not styled');
+if (result.deepNotFound.offSite.length) failedChecks.push(`nested 404 links leave the site: ${result.deepNotFound.offSite.join(', ')}`);
 if (network.errors.length || network.failed.length || network.thirdParty.length) failedChecks.push("console/network errors");
 result.failedChecks = failedChecks;
 

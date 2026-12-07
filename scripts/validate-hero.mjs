@@ -133,6 +133,7 @@ const M = preview ? {
   poster: manifest.poster,
   video: manifest.video?.desktop,
   videoFrameCount: manifest.video?.frames,
+  mobile: manifest.video?.mobile,
 };
 
 const required = preview
@@ -155,6 +156,14 @@ if (!preview && manifest.video?.mobile) {
   if (existsSync(file)) ok(`mobile video exists: ${manifest.video.mobile} (${bytes(statSync(file).size)})`);
   else fail(`mobile video missing on disk: ${manifest.video.mobile}`);
 } else if (!preview) fail('manifest missing required field: video.mobile');
+
+// Poster budget applies in every mode (the poster is what mobile loads first).
+const posterFile = join(dir, M.poster);
+if (existsSync(posterFile)) {
+  const size = statSync(posterFile).size;
+  if (size > BUDGET.poster) fail(`poster ${bytes(size)} exceeds budget ${bytes(BUDGET.poster)}`);
+  else ok(`poster within budget: ${bytes(size)} / ${bytes(BUDGET.poster)}`);
+}
 
 // Frame sequence: contiguous indices, dimensions, per-frame and total budgets.
 const { files, missing } = frameFiles(M.pattern, M.frameCount);
@@ -192,6 +201,24 @@ else {
     if (probe.width >= 1920 && probe.height >= 1080) ok(`desktop dimensions meet 1920x1080 floor: ${probe.width}x${probe.height}`);
     else fail(`desktop video too small: ${probe.width}x${probe.height} (needs >= 1920x1080)`);
   } else if (M.dims && `${probe.width}x${probe.height}` !== M.dims) fail(`video is ${probe.width}x${probe.height}, manifest says ${M.dims}`);
+}
+
+// Mobile derivative: same story as the desktop encode, with its own budget.
+if (!preview && manifest.video?.mobile) {
+  const mobileFile = join(dir, manifest.video.mobile);
+  if (existsSync(mobileFile)) {
+    const mp = ffprobe(mobileFile);
+    if (mp.error) fail(`ffprobe failed for mobile video: ${mp.error}`);
+    else {
+      info(`mobile video ${mp.width}x${mp.height} ${mp.codec} ${mp.frames} frames ${mp.duration.toFixed(3)} s ${bytes(mp.size)}`);
+      if (mp.size > BUDGET.mobileMp4) fail(`mobile video ${bytes(mp.size)} exceeds budget ${bytes(BUDGET.mobileMp4)}`);
+      else ok(`mobile video within budget: ${bytes(mp.size)} / ${bytes(BUDGET.mobileMp4)}`);
+      if (Math.min(mp.width, mp.height) > 720) fail(`mobile video short side ${Math.min(mp.width, mp.height)} > 720`);
+      else ok(`mobile video within 720p short side: ${mp.width}x${mp.height}`);
+      if (mp.duration < FINAL_DURATION.min || mp.duration > FINAL_DURATION.max) fail(`mobile video duration ${mp.duration.toFixed(3)} s outside ${FINAL_DURATION.min}–${FINAL_DURATION.max} s`);
+      else ok('mobile video duration matches the contract');
+    }
+  }
 }
 
 // Poster must be the first frame (within tolerance).

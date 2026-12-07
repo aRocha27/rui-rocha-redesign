@@ -50,6 +50,22 @@ async function prepare() {
   await page.waitForTimeout(settle);
 }
 
+// A pinned hero cannot be captured as one tall image: the sticky stage paints once
+// and the rest of its 360vh track is empty. For full-page and section shots the hero
+// track is collapsed to one viewport (CSSOM, so no CSP concerns); the interactive
+// state is what the hero-progress shots below capture.
+async function flatten() {
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--hero-scroll', '0vh');
+    const hero = document.getElementById('hero');
+    if (hero) hero.style.height = '100svh';
+    const stage = document.querySelector('.stage');
+    if (stage) stage.style.position = 'relative';
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+  await page.waitForTimeout(400);
+}
+
 for (const [w, h] of views) {
   await page.setViewportSize({ width: w, height: h });
   await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 }).catch(async () => {
@@ -57,6 +73,7 @@ for (const [w, h] of views) {
   });
   await prepare();
   if (fullPage) {
+    await flatten();
     const file = join(out, `${prefix}-${w}x${h}-full.png`);
     await page.screenshot({ path: file, fullPage: true });
     console.log('shot', file);
@@ -90,6 +107,13 @@ if (sections.length) {
   for (const [w, h] of views) {
     if (w !== 1440) continue;
     await page.setViewportSize({ width: w, height: h });
+    await page.goto(base, { waitUntil: 'networkidle', timeout: 60_000 }).catch(async () => {
+      await page.goto(base, { waitUntil: 'load', timeout: 60_000 });
+    });
+    await prepare();
+    await flatten();
+    await page.evaluate(() => { document.querySelector('.hdr').style.visibility = 'hidden'; });
+    await page.waitForTimeout(300);
     for (const sel of sections) {
       const el = page.locator(sel).first();
       if (!(await el.count())) continue;

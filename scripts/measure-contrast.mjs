@@ -30,8 +30,10 @@ const targets = [
   { name: 'header-about', scroll: '#sobre', sels: ['.hdr .mark', '.nav a'] },
   { name: 'about', scroll: '#sobre', sels: ['.about h2', '.about h2 + p', '.about .txt p', '.about .txt em'] },
   { name: 'header-beyond', scroll: '#alem', sels: ['.hdr .mark', '.nav a'] },
+  { name: 'header-beyond-edge', scroll: '#alem', edge: 0.5, sels: ['.hdr .mark', '.nav a'] },
   { name: 'beyond', scroll: '#alem', sels: ['.beyond h2', '.beyond__head p', '.row small', '.row h3', '.row p'] },
   { name: 'header-contact', scroll: '#contacto', sels: ['.hdr .mark', '.nav a'] },
+  { name: 'header-contact-edge', scroll: '#contacto', edge: 0.5, sels: ['.hdr .mark', '.nav a'] },
   { name: 'contact', scroll: '#contacto', sels: ['.contact h2', '.contact a'] },
   { name: 'footer', scroll: 'footer', sels: ['footer p'] },
 ];
@@ -44,7 +46,7 @@ await page.waitForTimeout(400);
 
 const results = [];
 for (const t of targets) {
-  await page.evaluate(({ sel, p }) => {
+  await page.evaluate(({ sel, p, edge }) => {
     const el = document.querySelector(sel);
     if (p !== undefined) {
       const hero = document.getElementById('hero');
@@ -52,9 +54,10 @@ for (const t of targets) {
       scrollTo({ top: top + (hero.offsetHeight - innerHeight) * p, behavior: 'instant' });
     } else if (sel) {
       const top = el.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: Math.max(0, top - 80), behavior: 'instant' });
+      const offset = edge !== undefined ? document.querySelector('.hdr').getBoundingClientRect().height * edge : 80;
+      scrollTo({ top: Math.max(0, top - offset), behavior: 'instant' });
     }
-  }, { sel: t.scroll, p: t.p });
+  }, { sel: t.scroll, p: t.p, edge: t.edge });
   await page.waitForTimeout(t.p !== undefined ? 1700 : 700);
 
   // Capture colours and boxes first: hiding the glyphs also changes computed colours.
@@ -134,3 +137,4 @@ console.log(JSON.stringify(results, null, 2));
 await writeFile(out, JSON.stringify({ base, viewport: [VW, VH], measuredAt: new Date().toISOString(), results, failures }, null, 2) + '\n');
 console.log(`\n${results.length} pairs measured, ${failures.length} below threshold`);
 for (const f of failures) console.log('FAIL', f.section, f.sel, f.worstRatio, '<', f.threshold, JSON.stringify(f.worstBg));
+process.exit(failures.length ? 1 : 0);

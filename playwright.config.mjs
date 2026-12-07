@@ -16,7 +16,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: [
-    { command: 'node scripts/serve.mjs --root dist --port 4173', url: 'http://127.0.0.1:4173/', reuseExistingServer: true },
+    { command: 'node scripts/serve.mjs --root dist --port 4173 --headers', url: 'http://127.0.0.1:4173/', reuseExistingServer: true },
     { command: 'node scripts/serve.mjs --root prototype --port 4174', url: 'http://127.0.0.1:4174/', reuseExistingServer: true },
   ],
   projects: [

@@ -45,6 +45,7 @@ jobs:
             .lighthouseci/
             playwright-report/
             test-results/
+            screenshots/redesign/contrast-ci.json
           retention-days: 14
 
   deploy-preview:

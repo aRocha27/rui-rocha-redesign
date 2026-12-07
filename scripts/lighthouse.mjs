@@ -77,7 +77,11 @@ const summary = {};
 for (const key of ['lcp', 'cls', 'tbt', 'fcp', 'si', 'performance', 'accessibility', 'bestPractices', 'seo']) {
   summary[key] = median(runs.map((r) => r[key]));
 }
-await writeFile('.lighthouseci/summary.json', JSON.stringify({ url: URL_TO_TEST, formFactor: 'mobile', runs, median: summary, measuredAt: new Date().toISOString(), note: 'Lab simulation (Lighthouse), not field data.' }, null, 2));
+const report = { url: URL_TO_TEST, formFactor: 'mobile', runs, median: summary, measuredAt: new Date().toISOString(), note: 'Lab simulation (Lighthouse), not field data.' };
+await writeFile('.lighthouseci/summary.json', JSON.stringify(report, null, 2));
+// Committed evidence (the .lighthouseci/ directory itself is gitignored).
+await mkdir('screenshots/redesign', { recursive: true });
+await writeFile('screenshots/redesign/lighthouse-summary.json', JSON.stringify(report, null, 2) + '\n');
 
 console.log('\nmedian of 3 runs (mobile, simulated):');
 console.log(`  LCP  ${(summary.lcp / 1000).toFixed(2)} s   (target < 2.50 s)`);
