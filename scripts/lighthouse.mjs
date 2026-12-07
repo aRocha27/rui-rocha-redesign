@@ -4,7 +4,7 @@ import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PORT = 4191;
@@ -23,6 +23,9 @@ function findChrome() {
       const p = join(base, d, sub, 'chrome');
       if (existsSync(p)) return p;
     }
+  }
+  for (const p of ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium']) {
+    if (existsSync(p)) return p;
   }
   return null;
 }

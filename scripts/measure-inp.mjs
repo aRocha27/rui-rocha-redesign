@@ -3,7 +3,7 @@
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 
-const PORT = 4192;
+const PORT = 4193;
 const server = spawn(process.execPath, ['scripts/serve.mjs', '--root', 'dist', '--port', String(PORT), '--headers'], { stdio: 'ignore' });
 process.on('exit', () => { try { server.kill(); } catch {} });
 for (let i = 0; i < 40; i++) { try { const r = await fetch(`http://127.0.0.1:${PORT}/`); if (r.ok) break; } catch {} await new Promise((r) => setTimeout(r, 250)); }
@@ -18,16 +18,16 @@ for (let run = 0; run < 3; run++) {
       for (const e of list.getEntries()) if (e.interactionId) window.__events.push({ name: e.name, duration: e.duration });
     }).observe({ type: 'event', buffered: true, durationThreshold: 16 });
   });
-  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 20_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.click('.nav a[href="#alem"]');
+  await page.click('.nav a[href="#alem"]', { timeout: 5_000 });
   await page.waitForTimeout(600);
-  await page.click('.nav a[href="#contacto"]');
+  await page.click('.nav a[href="#contacto"]', { timeout: 5_000 });
   await page.waitForTimeout(600);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(400);
-  await page.click('.cta');
+  await page.click('.cta', { timeout: 5_000 });
   await page.waitForTimeout(600);
   const durations = await page.evaluate(() => window.__events.map((e) => e.duration));
   const sorted = durations.slice().sort((a, b) => a - b);
@@ -36,5 +36,7 @@ for (let run = 0; run < 3; run++) {
   await page.close();
 }
 await browser.close();
+try { server.kill(); } catch {}
 const median = (v) => { const s = [...v].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 console.log(JSON.stringify({ runs: results, medianMax: Math.round(median(results.map((r) => r.max))), note: 'Lab Event Timing proxy on synthetic interactions; not field INP.' }, null, 2));
+process.exit(0);

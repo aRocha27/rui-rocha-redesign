@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, rm, copyFile, readdir, stat } from 'node:fs
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 
 const SRC = 'prototype';
 const DIST = 'dist';
@@ -65,8 +66,13 @@ for (const page of htmlPages) {
     `<link rel="stylesheet" href="${assetNames.get('css/tokens.css')}">`,
   );
   if (isPreview) {
-    html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>');
+    html = /<meta name="robots"[^>]*>/.test(html)
+      ? html.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
+      : html.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>');
   }
+  let sha = 'nogit';
+  try { sha = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(); } catch {}
+  html = html.replace('<!doctype html>', `<!doctype html>\n<!-- build ${sha} ${new Date().toISOString()} -->`);
   await writeFile(join(DIST, page), html);
 }
 

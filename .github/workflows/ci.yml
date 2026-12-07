@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:links
+      - run: npm run validate:hero
+      - run: npm run validate:hero:preview
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test
+      - name: Lighthouse budgets (mobile x3)
+        run: npm run lighthouse
+      - name: Contrast pairs (rendered)
+        run: |
+          node scripts/serve.mjs --root dist --port 4173 --headers &
+          sleep 1
+          node scripts/measure-contrast.mjs --base http://127.0.0.1:4173/ --out screenshots/redesign/contrast-ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-and-playwright
+          path: |
+            .lighthouseci/
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  deploy-preview:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run deploy:preview
