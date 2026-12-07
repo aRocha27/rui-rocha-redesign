@@ -1,6 +1,6 @@
 {
   "url": "https://arocha27.github.io/rui-rocha-redesign/",
-  "measuredAt": "2026-12-07T07:47:47.315Z",
+  "measuredAt": "2026-12-07T08:35:36.219Z",
   "viewports": {
     "1920x1080": {
       "overflow": 0,
@@ -13,7 +13,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
       ]
     },
     "1440x900": {
@@ -27,7 +27,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
       ]
     },
     "390x844": {
@@ -41,7 +41,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
       ]
     },
     "320x568": {
@@ -55,7 +55,7 @@
       "anchorsOk": true,
       "hashedCss": [
         "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
-        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.55bd895e25.css"
       ]
     }
   },
@@ -101,6 +101,12 @@
     "status": 404,
     "heading": "Página não encontrada",
     "lang": "pt-PT"
+  },
+  "deepNotFound": {
+    "status": 404,
+    "styled": true,
+    "offSite": [],
+    "basePath": "/rui-rocha-redesign/"
   },
   "network": {
     "errors": [],
