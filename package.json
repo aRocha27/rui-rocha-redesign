@@ -18,7 +18,9 @@
     "validate:hero": "node scripts/validate-hero.mjs",
     "validate:hero:preview": "node scripts/validate-hero.mjs --preview",
     "check:links": "node scripts/check-links.mjs",
-    "deploy:preview": "node scripts/deploy-preview.mjs"
+    "deploy:preview": "node scripts/deploy-preview.mjs",
+    "check:preview": "node scripts/check-preview.mjs",
+    "rollback:drill": "bash scripts/rollback-drill.sh"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

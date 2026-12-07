@@ -1,0 +1,72 @@
+# 04 — Design system
+
+Fonte única: `prototype/css/tokens.css` + `prototype/css/main.css`. Sem framework, sem CSS-in-JS.
+
+## Cor
+
+| Token | Hex | Uso |
+|---|---|---|
+| `--midnight` | `#041021` | fundo global, contacto, rodapé |
+| `--atlantic` | `#0A2341` | secção «Sobre mim», base do hero |
+| `--ocean` | `#164A80` | texto secundário em fundo claro, fundo de figura |
+| `--accent` | `#3478F6` | foco, sublinhados, barra de progresso |
+| `--ice` | `#F4F7FC` | texto principal em fundo escuro, fundo da secção clara |
+| `--ice-70` | `rgba(244,247,252,.72)` | texto secundário em fundo escuro |
+| `--line-dark` / `--line-light` | rgba | réguas de 1 px |
+
+Sem gradientes decorativos. Os dois gradientes existentes são **funcionais**: o scrim do hero
+(legibilidade da tipografia sobre a fotografia) e o scrim do header sobre a fotografia. Ambos
+foram medidos; não são «washes» de decoração.
+
+## Tipografia
+
+- **Fraunces** (serifa variável, 300–500): display, títulos, citação. Eixo ótico ativo.
+- **Instrument Sans** (variável, 400–700): corpo, navegação, legendas.
+- Self-hosted WOFF2, subset latino (cobre ã, ç, õ, á, é, í, ó, ú, â, ê, ô, à, «», —),
+  `font-display:swap`; preload apenas dos dois ficheiros usados acima da dobra.
+- Licenças: SIL Open Font License 1.1; textos em `prototype/assets/fonts/OFL-*.txt`.
+- Escala: `--t-mega` (clamp 4.2rem–15rem), `--t-h2` (2rem–4.2rem), `--t-h3`, `--t-lead`,
+  `--t-body` 1.0625rem. `h1` a 17vw com `line-height:.86` e `letter-spacing:-.045em`.
+- Sem ALL-CAPS; sem «eyebrow» decorativa.
+
+## Espaço e grelha
+
+- `--gutter: clamp(1.25rem,4vw,4rem)`; `--measure: 62ch`.
+- Espaçamento `--s-1 … --s-6`; secções com `--s-6` e `scroll-margin-top` para o header fixo.
+- Grelha «Sobre mim» 5fr/7fr a partir de 900 px; linhas de interesses alternam 7/5 e 5/7.
+- Máximo 1400 px, centrado; margens generosas.
+
+## Componentes
+
+- **Header** fixo, transparente; cor por secção (`data-theme` = `media|dark|light`), scrim só
+  sobre a fotografia; sem blur nem fundo frost. Com JS desligado, barra sólida midnight.
+- **Hero** 100svh sticky dentro de um track de 360svh (config `--hero-scroll`); copy, CTA e
+  citação; barra de progresso de 2 px.
+- **CTA** retangular, 1 px de borda, hover inverte; sem border-radius.
+- **Linhas de interesse**: figura 3:2 com `clip-path` de revelação, texto à direita/esquerda,
+  régua superior de 1 px.
+- **Contacto**: título gigante, lista de links com sublinhado azul.
+- **Foco**: `:focus-visible` com contorno de 3 px `--accent`, offset 3 px. Alvos ≥ 44 px nos
+  links de navegação/CTA.
+- **Skip link** visível ao foco, primeiro no tab order, move o foco para `#sobre`.
+
+## Estados
+
+- Hover em links: sublinhado (`background-size`); hover no CTA: inversão; hover em figura:
+  `scale(1.035)` (desativado em reduced motion).
+- `aria-current="true"` na navegação; sem estado «active» inventado.
+- 404: mesma linguagem, secção `.notfound`, CTA «Voltar ao início».
+
+## Acessibilidade do sistema
+
+- Contraste medido no browser: 35/35 pares a 1440, 34/34 a 390 (ver `14-QA-REPORT.md`).
+- Header: mínimo 5,14:1 (1440) / 5,17:1 (390) em todos os pontos medidos.
+- Texto do hero sobre fotografia: h1 3,67:1 (limiar 3:1 para texto grande), restantes ≥ 4,9:1.
+- Reduced motion: sem pinning, sem scrub, sem revelações; hero estático e copy sempre visível.
+- Sem JS: conteúdo e âncoras funcionam; header com barra sólida; hero não fixo.
+
+## Orçamentos de design
+
+- Sem ícones decorativos; sem sombras; sem blur; sem border-radius > 2 px (foco).
+- Uma ação memorável por página: o hero.
+- Profundidade vem de escala, não de cartões.

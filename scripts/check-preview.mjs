@@ -9,7 +9,8 @@ const origin = new URL(URL_UNDER_TEST).origin;
 const basePath = new URL(URL_UNDER_TEST).pathname;
 const result = { url: URL_UNDER_TEST, measuredAt: new Date().toISOString(), viewports: {}, axe: {}, errors: [] };
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const context = await browser.newContext();
+const page = await context.newPage();
 const errors = [], warnings = [], failed = [], thirdParty = [];
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); if (m.type() === 'warning') warnings.push(m.text()); });
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -90,7 +91,7 @@ for (const [vp, r] of Object.entries(result.viewports)) {
 }
 for (const [vp, a] of Object.entries(result.axe)) if (a.seriousCritical) failedChecks.push(`axe serious/critical at ${vp}`);
 if (result.notFound.status !== 404 || !String(result.notFound.heading).includes('Página não encontrada')) failedChecks.push('custom 404 not served');
-if (errors.length || failed.length || thirdParty.length) failedChecks.push('console/network errors');
+if (network.errors.length || network.failed.length || network.thirdParty.length) failedChecks.push("console/network errors");
 result.failedChecks = failedChecks;
 
 await mkdir('screenshots/redesign', { recursive: true });

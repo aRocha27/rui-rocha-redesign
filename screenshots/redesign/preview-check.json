@@ -1,0 +1,112 @@
+{
+  "url": "https://arocha27.github.io/rui-rocha-redesign/",
+  "measuredAt": "2026-12-07T07:38:04.589Z",
+  "viewports": {
+    "1920x1080": {
+      "overflow": 0,
+      "missingImages": 0,
+      "fontsLoaded": [
+        "Fraunces",
+        "Instrument Sans"
+      ],
+      "h1": 1,
+      "anchorsOk": true,
+      "hashedCss": [
+        "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+      ]
+    },
+    "1440x900": {
+      "overflow": 0,
+      "missingImages": 0,
+      "fontsLoaded": [
+        "Fraunces",
+        "Instrument Sans"
+      ],
+      "h1": 1,
+      "anchorsOk": true,
+      "hashedCss": [
+        "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+      ]
+    },
+    "390x844": {
+      "overflow": 0,
+      "missingImages": 0,
+      "fontsLoaded": [
+        "Fraunces",
+        "Instrument Sans"
+      ],
+      "h1": 1,
+      "anchorsOk": true,
+      "hashedCss": [
+        "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+      ]
+    },
+    "320x568": {
+      "overflow": 0,
+      "missingImages": 0,
+      "fontsLoaded": [
+        "Fraunces",
+        "Instrument Sans"
+      ],
+      "h1": 1,
+      "anchorsOk": true,
+      "hashedCss": [
+        "https://arocha27.github.io/rui-rocha-redesign/css/tokens.bdd6d96359.css",
+        "https://arocha27.github.io/rui-rocha-redesign/css/main.523e8cdeaa.css"
+      ]
+    }
+  },
+  "axe": {
+    "1440x900": {
+      "violations": [],
+      "seriousCritical": 0
+    },
+    "390x844": {
+      "violations": [],
+      "seriousCritical": 0
+    }
+  },
+  "errors": [],
+  "head": {
+    "title": "Rui Rocha — Ciência, tecnologia e desafios",
+    "canonical": "https://www.ruirocha.net/",
+    "robots": [
+      "noindex, nofollow"
+    ],
+    "ogImage": "https://www.ruirocha.net/assets/images/og-rui-rocha.jpg",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Rui Rocha",
+      "url": "https://www.ruirocha.net/",
+      "jobTitle": "Diretor",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Bruker Portugal"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidade da Beira Interior"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/rui-rocha-56baaa260/"
+      ]
+    },
+    "lang": "pt-PT"
+  },
+  "notFound": {
+    "status": 404,
+    "heading": "Página não encontrada",
+    "lang": "pt-PT"
+  },
+  "network": {
+    "errors": [],
+    "warnings": [],
+    "failed": [],
+    "thirdParty": []
+  },
+  "failedChecks": []
+}

@@ -1,35 +1,109 @@
-# Rui Rocha — redesenho (protótipo v0)
+# Rui Rocha — site pessoal (redesenho)
 
-Abrir `index.html` num browser moderno. Não precisa de servidor. As imagens e as fontes carregam da rede; sem ligação, aplicam-se fundos azuis e fontes de sistema.
+Site estático de uma página para Rui Rocha. Substitui o protótipo v0 de ficheiro único por uma
+fonte dividida (`prototype/`), um build reproduzível e QA automatizado.
 
-## 1. Auditoria (factos verificados em 7 dez 2026, só a homepage)
-- WordPress (meta generator declarado), tema de blocos, página única com âncoras: `#sobre`, `#contacto`. Título do site: «RMAR Website» (fraco para SEO e identidade).
-- Conteúdo: hero («Olá, eu sou Rui Rocha»), Sobre mim, 4 interesses (surf/desporto, redes e Linux, bricolage, química/instrumentação), contacto (LinkedIn + email), rodapé.
-- Imagens (todas em `/wp-content/uploads/2026/12/`): `banner-surf-ruirocha.jpg`, `surf-desporto-scaled.jpg`, `redes-linux.jpg`, `bricolage.jpg`, `quimica-instrumentacao.jpg`.
-- Não verificado: outras páginas, REST API, performance, acessibilidade, dimensões reais das imagens, direitos de uso.
+- **Preview/staging:** https://arocha27.github.io/rui-rocha-redesign/ (`noindex`)
+- **Produção:** https://www.ruirocha.net/ — **não alterada**; o WordPress original continua intacto.
+- **Estado:** pronto para lançamento **sem vídeo**; hero em `mode:'photo'`.
+- **Hero:** `pending` — o vídeo final é produzido externamente. Ver `docs/08-MOTION-AND-HERO.md`.
 
-## 2. Direção escolhida: «Atlântico editorial»
-- Azul como base (paleta sugerida no brief, sem alterações), tipografia monumental (Fraunces leve + Instrument Sans), zero cartões arredondados, sem gradientes decorativos.
-- Uma só ação memorável: o hero fixo controlado por scroll. O resto é estático e calmo.
-- As outras duas direções do brief (científica/instrumental; náutica/cartográfica) **não foram desenvolvidas**.
+## Começar
 
-## 3. Integrar o hero final
-Editar `window.HERO_CONFIG` no fim de `index.html`:
-- `mode: 'video'` + `video.desktop/mobile` → MP4 percorrido por `currentTime` (exportar com keyframes frequentes, GOP curto, para scrub fluido em reverso).
-- `mode: 'sequence'` + `sequence.pattern` → ~450 frames WebP desenhados em `<canvas>`.
-- Ativo em falta → mantém o poster. `prefers-reduced-motion` → hero estático, sem pinning.
-- Duração do scroll: `.js .hero{height:360vh}`.
-- O poster (`#poster`) deve passar a ser o primeiro fotograma da animação final.
+```bash
+npm ci                  # dependências de desenvolvimento (não há runtime)
+npm run build           # prototype/ -> dist/ + exports/standalone.html
+npm run serve           # http://127.0.0.1:4173 (dist, com _headers)
+```
 
-## 4. Decisões e pressupostos
-- Cópia em pt-PT derivada do texto original; reescrita ligeira. **Precisa de aprovação do Rui.**
-- **Inconsistência na fonte:** «Desde 2012 ligado à Bruker Portugal, assumi a direção da empresa em 2012». O protótipo omite a segunda data. Confirmar o ano da direção.
-- **Email:** protegido por Cloudflare no original, não extraído. Comentário `TODO` no HTML; só o LinkedIn (verificado) está visível.
-- Imagens em hotlink do site atual (o ambiente de build não tinha acesso ao domínio). Para produção: descarregar, converter para WebP/AVIF, gerar `srcset`, confirmar direitos. Dimensões `width/height` são estimadas (3:2).
-- Fotografia provisória no hero identificada no ecrã. Nenhuma animação final foi simulada.
-- Stack recomendada (hipótese, sem análise comparativa completa): HTML/CSS/JS estático ou Astro, com o WordPress mantido apenas se o Rui precisar de editar conteúdo sozinho.
+`dist/` é o artefacto de deploy; `exports/standalone.html` é um ficheiro único offline
+(CSS/JS/fontes/imagens inline), gerado — nunca editar à mão.
 
-## 5. Não feito nesta iteração
-- Os restantes documentos (00–14), as três direções detalhadas, o inventário completo de ativos, o roadmap.
-- Capturas de ecrã (original e redesenho), testes em 320–1920 px, Lighthouse/Web Vitals, teste de contraste automatizado, `exports/standalone.html`, arquivo ZIP, versão EN.
-- Nenhuma métrica de desempenho ou acessibilidade foi medida; nada aqui deve ser lido como conforme a WCAG 2.2 AA ou aos alvos de Web Vitals.
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm run build` | build de produção (fingerprint de CSS/JS/imagens, standalone) |
+| `npm run serve` | servidor estático local com `_headers` e HTTP Range |
+| `npm test` | build + Playwright em Chromium, Firefox e WebKit |
+| `npm run axe` | só as verificações de acessibilidade (axe) |
+| `npm run lighthouse` | Lighthouse mobile ×3, mediana, verifica orçamentos |
+| `npm run measure:inp` | proxy laboratorial de INP (Event Timing) |
+| `npm run measure:contrast` | contraste medido no browser (precisa de servidor) |
+| `npm run validate:hero` | contrato do hero; `PENDING` sem ativos finais |
+| `npm run validate:hero:preview` | valida o pacote de pré-visualização recebido |
+| `npm run check:links` | links externos e âncoras internas |
+| `npm run check:preview` | QA contra a URL de staging |
+| `npm run deploy:preview` | publica `dist/` (preview, noindex) em `gh-pages` |
+| `npm run rollback:drill` | ensaio de rollback do staging (A→B→A→B) |
+
+Para o contraste, com o build feito:
+
+```bash
+node scripts/serve.mjs --root dist --port 4173 --headers &
+node scripts/measure-contrast.mjs --base http://127.0.0.1:4173/
+```
+
+## Estrutura
+
+```
+prototype/          fonte (index.html, 404.html, robots, sitemap, _headers, _redirects, hero-test.html)
+  css/  js/  assets/{images,fonts,hero,hero-test}
+scripts/            build, ativos, validador do hero, QA, deploy
+tests/              specs Playwright
+screenshots/        original/ e redesign/
+exports/            standalone.html (gerado)
+docs/               00–14 + brief reconstruído
+.github/workflows/  CI e deploy de staging
+```
+
+## Hero (pendente)
+
+- O módulo é `prototype/js/hero.js`; configuração em `window.HERO_CONFIG`
+  (`mode`, `video`, `sequence`, `smoothing`, `scrollLength`, `manifest`).
+- Sem ativos finais, `npm run validate:hero` imprime `PENDING` e sai com 0.
+- Recebemos um pacote de **pré-visualização** (3,04 s, 832×480, 73 frames) que o produtor
+  classifica como não final. Está em `prototype/assets/hero/preview/`, validado em modo
+  `PREVIEW`, mostrado no harness e **não integrado** no site.
+- `prototype/hero-test.html` (não ligado ao site, fora do build) prova os modos vídeo/sequência
+  com quadros sintéticos e o fallback sem ativos.
+- Para integrar o vídeo final: copiar para `prototype/assets/hero/`, criar `manifest.json`,
+  `npm run validate:hero`, mudar `mode`, repetir o QA. Não baixar orçamentos.
+
+## QA (resumo; detalhe em `docs/14-QA-REPORT.md`)
+
+- 28 testes Playwright × 3 motores = **84 execuções verdes**.
+- axe: **0** violações em 6 viewports; contraste **35/35** (1440) e **34/34** (390).
+- Lighthouse mobile ×3: LCP **1,052 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
+- INP lab (proxy): **16 ms**. Sem dados de campo.
+- Preview: 0 overflow, 0 erros, 0 terceiros; 404 pt-PT; rollback ensaiado.
+
+## Deploy
+
+- **Staging:** `npm run deploy:preview` publica `gh-pages` no repositório
+  `aRocha27/rui-rocha-redesign`; GitHub Pages serve a URL acima. Custom headers não são
+  aplicáveis no GitHub Pages.
+- **Produção recomendada:** Cloudflare Pages (ou Netlify), com `_headers` aplicado, deploy a
+  partir de tag protegida e aprovação manual. Runbook e rollback em
+  `docs/12-DEVELOPMENT-ROADMAP.md`.
+- Nunca alterar produção/DNS sem aprovação registada em `docs/13-DECISIONS-AND-ASSUMPTIONS.md`.
+
+## Requisitos de ambiente
+
+- Node 24+ (ESM), npm 11+.
+- `ffmpeg`/`ffprobe` para `validate:hero` (duração/contagem de frames).
+- Playwright: `npm run test:install` descarrega Chromium/Firefox/WebKit.
+- No CI (Ubuntu) usar `npx playwright install --with-deps`. Nesta máquina de QA foi necessário
+  acrescentar `libicu74` e `libxml2.so.2` ao bundle do WebKit; é um detalhe do host, não do site.
+- Lighthouse usa o Chromium do Playwright; `CHROME_PATH` permite outro binário.
+
+## Documentação
+
+`docs/00-EXECUTIVE-SUMMARY.md` … `docs/14-QA-REPORT.md`, mais `docs/brief.md` (reconstruído — o
+brief original do site não existia no repositório). Começar por `00`, `08` (hero) e `14` (QA).
+
+## Aprovações pendentes do dono
+
+Copy reescrita, email, ano da direção na Bruker, direitos das imagens, analytics, versão EN,
+CMS, e o contrato/data do vídeo final. Lista completa em
+`docs/13-DECISIONS-AND-ASSUMPTIONS.md`.
