@@ -103,6 +103,10 @@ test('header text keeps contrast while a section edge crosses it', async ({ page
       const top = document.getElementById(id).getBoundingClientRect().top + scrollY;
       scrollTo({ top: top - hdr / 2, behavior: 'instant' });
     }, id);
+    // Auto-hide hides the header on a downward jump; a small upward nudge reveals
+    // it, which is the state this test is about (the section edge under it).
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy({ top: -12, behavior: 'instant' }));
     await page.waitForTimeout(400);
     const ratios = await page.evaluate(() => {
       const parse = (s) => s.match(/[\d.]+/g).map(Number);
@@ -116,6 +120,42 @@ test('header text keeps contrast while a section edge crosses it', async ({ page
     expect(ratios.length).toBe(4);
     for (const r of ratios) expect(r, `header text over #${id} edge`).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+test('header hides while scrolling down and returns on scroll up', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('.hdr').classList.contains('is-hidden'), null, { timeout: 2000 });
+  await page.waitForTimeout(450);
+  expect(await page.evaluate(() => document.querySelector('.hdr').classList.contains('is-hidden')), 'stays hidden while scrolling down').toBe(true);
+  await page.evaluate(() => scrollBy({ top: -80, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.querySelector('.hdr').classList.contains('is-hidden')), 'returns on scroll up').toBe(false);
+});
+
+test('nav indicator follows the active section and disappears over the hero', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.getElementById('alem').scrollIntoView({ behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  const active = await page.evaluate(() => {
+    const nav = document.querySelector('.hdr nav');
+    return {
+      has: nav.classList.contains('has-current'),
+      width: parseFloat(getComputedStyle(nav).getPropertyValue('--nav-w')),
+      current: document.querySelector('.nav a[aria-current="true"]')?.getAttribute('href'),
+    };
+  });
+  expect(active.has).toBe(true);
+  expect(active.width).toBeGreaterThan(0);
+  expect(active.current).toBe('#alem');
+
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.querySelector('.hdr nav').classList.contains('has-current'))).toBe(false);
 });
 
 test('in-page navigation jumps instantly past the pinned hero', async ({ page }) => {
@@ -174,6 +214,15 @@ test.describe('reduced motion', () => {
     expect(state.copyVisibility).toBe('visible');
     expect(state.hasProgress).toBe(false);
     expect(state.posterLoaded).toBe(true);
+    const revealed = await page.evaluate(() => ({
+      row: getComputedStyle(document.querySelector('.row p')).opacity,
+      headerHidden: document.querySelector('.hdr').classList.contains('is-hidden'),
+    }));
+    expect(revealed.row, 'reduced motion shows reveal content').toBe('1');
+    expect(revealed.headerHidden, 'reduced motion never auto-hides').toBe(false);
+    await page.evaluate(() => scrollTo({ top: 700, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.querySelector('.hdr').classList.contains('is-hidden'))).toBe(false);
     expect(errors).toEqual([]);
   });
 });

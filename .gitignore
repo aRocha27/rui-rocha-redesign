@@ -11,3 +11,6 @@ rui-rocha-hero/
 
 # deliverable archive (generated, kept locally)
 exports/*.zip
+
+# skills-library session context (local, not part of the site)
+.skills-session.md

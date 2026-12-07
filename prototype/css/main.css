@@ -1,6 +1,11 @@
 /* Self-hosted, Latin subset (covers pt-PT diacritics). OFL 1.1: see assets/fonts. */
 @font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-var.woff2") format("woff2");font-weight:300 500;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url("../assets/fonts/instrument-sans-latin-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* One cross-document transition for the only real route change (404 <-> home). */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--m-base);animation-timing-function:var(--e-state)}
+::view-transition-group(site-header){animation-duration:var(--m-base);animation-timing-function:var(--e-state)}
 *{box-sizing:border-box;margin:0}
 html{background:var(--midnight)}
 body{font-family:var(--f-body);font-size:var(--t-body);line-height:1.6;color:var(--ice);background:var(--midnight);-webkit-font-smoothing:antialiased}
@@ -9,34 +14,46 @@ body{font-family:var(--f-body);font-size:var(--t-body);line-height:1.6;color:var
 img{display:block;max-width:100%}
 picture{display:contents}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px;animation:ring-in var(--m-fast) var(--e-out)}
+@keyframes ring-in{from{outline-offset:1px}to{outline-offset:3px}}
 .skip{position:absolute;left:-999px;top:0;background:var(--ice);color:var(--midnight);padding:.75rem 1rem;z-index:100}
 .skip:focus{left:var(--gutter)}
 
 /* ===== HEADER ===== */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:calc(env(safe-area-inset-top,0px) + 1rem) var(--gutter) 1rem;color:var(--ice);background:transparent}
+  padding:calc(env(safe-area-inset-top,0px) + 1rem) var(--gutter) 1rem;color:var(--ice);background:transparent;
+  transition:transform var(--m-base) var(--e-state),box-shadow var(--m-base) var(--e-state);
+  animation:fade-in var(--m-base) var(--e-out) both;view-transition-name:site-header}
+.hdr.is-hidden{transform:translateY(-100%)}
+.hdr:focus-within{transform:none}
+.hdr.is-scrolled{box-shadow:0 1px 0 rgba(4,16,33,.10),0 10px 24px rgba(4,16,33,.08)}
+.hdr[data-theme="media"].is-scrolled{box-shadow:none}
 .hdr>*{position:relative;z-index:1}
 /* Functional scrim, only while the transparent header sits over the hero photo:
    keeps the navigation legible (WCAG 1.4.3). No blur, no frosted backdrop. */
 .hdr::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 3rem);z-index:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(4,16,33,.66),rgba(4,16,33,0));opacity:0;transition:opacity var(--dur) var(--ease)}
+  background:linear-gradient(180deg,rgba(4,16,33,.66),rgba(4,16,33,0));opacity:0;transition:opacity var(--m-base) var(--e-state)}
 .hdr[data-theme="media"]::before{opacity:1}
 .hdr[data-theme="light"]{color:var(--atlantic)}
 /* Without JavaScript the header cannot switch per section: use a solid bar so
    the text keeps its contrast over both dark and light sections. */
 html:not(.js) .hdr{background:var(--midnight)}
-.mark{font-family:var(--f-display);font-weight:500;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none}
+.mark{font-family:var(--f-display);font-weight:500;font-size:1.5rem;letter-spacing:-.02em;text-decoration:none;transition:transform var(--m-press) var(--e-press)}
+.mark:active{transform:scale(.985)}
+.hdr nav{position:relative}
+.hdr nav::after{content:"";position:absolute;left:0;bottom:0;width:var(--nav-w,0px);height:1px;background:currentColor;opacity:0;transform:translateX(var(--nav-x,0px));transition:transform var(--m-base) var(--e-state),width var(--m-base) var(--e-state),opacity var(--m-base) var(--e-state)}
+.hdr nav.has-current::after{opacity:.55}
 .nav{display:flex;gap:clamp(1rem,3vw,2.25rem);list-style:none;padding:0}
-.nav a{display:inline-block;text-decoration:none;font-size:.95rem;padding:.75rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .15s var(--ease)}
-.nav a:hover,.nav a[aria-current="true"]{background-size:100% 1px}
+.nav a{display:inline-block;text-decoration:none;font-size:.95rem;padding:.75rem 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--m-fast) var(--e-out),opacity var(--m-press) var(--e-out)}
+.nav a:hover{background-size:100% 1px}
+.nav a:active{opacity:.7}
 
 /* ===== HERO (pinned, scroll-driven) ===== */
 .hero{position:relative;height:100vh;height:100svh}
 .js .hero{height:calc(100vh + var(--hero-scroll,260vh));height:calc(100svh + var(--hero-scroll,260vh))} /* duração do scroll: configurável via --hero-scroll */
 .stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--atlantic)}
 .js .stage{position:sticky;top:0}
-.media{position:absolute;inset:0;will-change:transform}
+.media{position:absolute;inset:0;will-change:transform;animation:media-in var(--m-hero) var(--e-out) both}
 .media img,.media video,.media canvas{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
 .media canvas,.media video{position:absolute;inset:0}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -49,12 +66,13 @@ html:not(.js) .hdr{background:var(--midnight)}
 .hero h1{font-family:var(--f-display);font-weight:300;font-size:var(--t-mega);line-height:.86;letter-spacing:-.045em;margin-left:-.04em}
 .hero__lede{max-width:38ch;margin-top:var(--s-3);font-size:var(--t-lead);color:var(--ice-70)}
 .cta{display:inline-block;margin-top:var(--s-3);padding:.9rem 1.6rem;border:1px solid var(--ice);text-decoration:none;
-  transition:background .15s var(--ease),color .15s var(--ease)}
+  transition:background var(--m-fast) var(--e-out),color var(--m-fast) var(--e-out),transform var(--m-press) var(--e-press)}
+.cta:active{transform:scale(.985)}
 .cta:hover{background:var(--ice);color:var(--midnight)}
 .js .hero__copy{opacity:calc(1 - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-6vh))}
 .js .hero__copy[inert]{visibility:hidden}
 .js .hero__out{position:absolute;left:var(--gutter);top:50%;z-index:2;max-width:22ch;font-family:var(--f-display);font-weight:300;
-  font-size:var(--t-h2);line-height:1.05;opacity:clamp(0,calc((var(--p,0) - .45)*7),1)}
+  font-size:var(--t-h2);line-height:1.05;--out:clamp(0,calc((var(--p,0) - .45)*7),1);opacity:var(--out);transform:translateY(calc((1 - var(--out)) * 12px))}
 .hero__out{display:none}.js .hero__out{display:block}
 .js .bar{position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:3}
 
@@ -69,12 +87,15 @@ h2,.notfound h1{font-family:var(--f-display);font-weight:300;font-size:var(--t-h
 .about h2 + p{margin-top:var(--s-3);font-size:var(--t-lead);color:var(--ice-70);max-width:28ch}
 .about .txt p{max-width:var(--measure);margin-bottom:var(--s-3);text-wrap:pretty}
 .about .txt strong{font-weight:500;color:#fff}
-.about .txt em{display:block;margin-top:var(--s-4);padding-left:var(--s-3);border-left:2px solid var(--accent);font-family:var(--f-display);font-style:normal;font-weight:300;font-size:var(--t-h3);line-height:1.25;max-width:34ch;text-wrap:balance}
+.about .txt em{display:block;position:relative;margin-top:var(--s-4);padding-left:var(--s-3);border-left:2px solid var(--accent);font-family:var(--f-display);font-style:normal;font-weight:300;font-size:var(--t-h3);line-height:1.25;max-width:34ch;text-wrap:balance}
+.js .about .txt em{border-left-color:transparent}
+.js .about .txt em::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform var(--m-slow) var(--e-out)}
+.js .about .txt em.in::before{transform:scaleY(1)}
 
 .beyond{background:var(--ice);color:var(--atlantic)}
 .beyond__head{max-width:1400px;margin:0 auto var(--s-5)}
 .beyond__head p{margin-top:var(--s-2);color:var(--ocean);font-size:var(--t-lead)}
-.row{display:grid;gap:var(--s-3) var(--s-5);align-items:center;max-width:1400px;margin:0 auto;padding:var(--s-4) 0;border-top:1px solid var(--line-light)}
+.row{position:relative;display:grid;gap:var(--s-3) var(--s-5);align-items:center;max-width:1400px;margin:0 auto;padding:var(--s-4) 0;border-top:1px solid var(--line-light)}
 .row figure{overflow:hidden;background:var(--ocean);aspect-ratio:3/2}
 .row img{width:100%;height:100%;object-fit:cover}
 .row small{font-size:.95rem;color:var(--ocean)}
@@ -87,13 +108,36 @@ h2,.notfound h1{font-family:var(--f-display);font-weight:300;font-size:var(--t-h
 .contact .in{max-width:1400px;margin:0 auto;width:100%}
 .contact h2{font-size:clamp(3rem,10vw,9rem);line-height:.95}
 .contact ul{list-style:none;padding:0;margin-top:var(--s-4);display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}
-.contact a{display:inline-block;font-size:var(--t-lead);padding:.6rem 0;border-bottom:1px solid var(--accent);text-decoration:none}
+.contact a{position:relative;display:inline-block;font-size:var(--t-lead);padding:.6rem 0;border-bottom:1px solid var(--accent);text-decoration:none;transition:opacity var(--m-press) var(--e-out),color var(--m-fast) var(--e-out)}
+.contact a:active{opacity:.7}
 .contact a:hover{color:var(--accent)}
-footer{background:var(--midnight);border-top:1px solid var(--line-dark);padding:var(--s-4) var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2);font-size:.95rem;color:var(--ice-70)}
+.js .contact h2{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity var(--m-slow) var(--e-out),transform var(--m-slow) var(--e-out)}
+.js .contact.in h2{opacity:1;visibility:visible;transform:none}
+.js .contact a{border-bottom-color:transparent}
+.js .contact a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--m-slow) var(--e-out) var(--m-stagger)}
+.js .contact.in a::after{transform:scaleX(1)}
+footer{position:relative;background:var(--midnight);border-top:1px solid var(--line-dark);padding:var(--s-4) var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2);font-size:.95rem;color:var(--ice-70)}
+.js footer{border-top-color:transparent}
+.js footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line-dark);transform:scaleX(0);transform-origin:left;transition:transform var(--m-slow) var(--e-out)}
+.js footer.in::before{transform:scaleX(1)}
+.js footer p{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity var(--m-slow) var(--e-out),transform var(--m-slow) var(--e-out)}
+.js footer.in p{opacity:1;visibility:visible;transform:none}
+.js footer p + p{transition-delay:var(--m-stagger)}
 
-/* ===== REVEAL (uma única ação: imagens, apenas com JS) ===== */
-.js .row figure{clip-path:inset(0 0 14% 0);transition:clip-path 1s var(--ease)}
+/* ===== MOTION: one reveal language, once per element (JS only) ===== */
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes media-in{from{opacity:.65}to{opacity:1}}
+.js .row{border-top-color:transparent}
+.js .row::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line-light);transform:scaleX(0);transform-origin:left center;transition:transform var(--m-slow) var(--e-out)}
+.js .row.in::before{transform:scaleX(1)}
+.js .row figure{clip-path:inset(0 0 14% 0);transition:clip-path var(--m-slow) var(--e-out)}
 .js .row.in figure{clip-path:inset(0)}
+.js .row img{transform:scale(1.03);transition:transform var(--m-slow) var(--e-out)}
+.js .row.in img{transform:scale(1)}
+.js .row > div > *{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity var(--m-slow) var(--e-out),transform var(--m-slow) var(--e-out)}
+.js .row.in > div > *{opacity:1;visibility:visible;transform:none}
+.js .row > div > *:nth-child(2){transition-delay:var(--m-stagger)}
+.js .row > div > *:nth-child(3){transition-delay:calc(var(--m-stagger) * 2)}
 
 @media(max-width:600px){
   /* Two-row header: every section stays reachable, nothing is truncated. */
@@ -112,5 +156,18 @@ footer{background:var(--midnight);border-top:1px solid var(--line-dark);padding:
   html{scroll-behavior:auto}
   .js .hero{height:100svh}.js .stage{position:relative}
   .js .hero__copy{opacity:1;transform:none}.hero__out,.js .hero__out,.bar{display:none!important}
+  .hdr,.hdr::before,.media,.hero__pre,.hero h1,.hero__lede,.js .row::before,.js .row figure,.js .row img,
+  .js .row > div > *, .js .about .txt em::before,.js .contact h2,.js .contact a::after,.js footer::before,.js footer p{animation:none;transition:none}
+  .hdr.is-hidden{transform:none}
+  .js .row,.js footer{border-top-color:var(--line-light)}
+  .js footer{border-top-color:var(--line-dark)}
+  .js .row::before,.js footer::before,.js .about .txt em::before,.js .contact a::after{transform:none}
   .js .row figure{clip-path:none}
+  .js .row img{transform:none}
+  .js .row > div > *,.js .contact h2,.js footer p{opacity:1;visibility:visible;transform:none}
+  .js .contact a::after,.js footer::before{transform:scaleX(1)}
+  .js .about .txt em::before{transform:scaleY(1)}
+  .hdr nav::after{transition:none}
+  :focus-visible{animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }

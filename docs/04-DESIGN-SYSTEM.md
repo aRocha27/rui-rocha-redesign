@@ -41,13 +41,16 @@ foram medidos; não são «washes» de decoração.
 - **Header** fixo; transparente com scrim funcional apenas sobre a fotografia e, sobre as
   secções, com um fundo plano igual ao da secção que está sob ele (`data-theme` =
   `media|dark|light`). Esse fundo é o que garante contraste quando um limite de secção atravessa
-  o header; não há blur nem fundo frost. Com JS desligado, barra sólida midnight.
+  o header; não há blur nem fundo frost. Ao rolar para baixo o header recolhe (translateY
+  -100%, 240 ms), volta ao rolar para cima ou com foco dentro; ganha uma sombra suave depois
+  de 24 px de scroll. Com JS desligado, barra sólida midnight.
 - **Hero** 100svh sticky dentro de um track de 260svh (config `--hero-scroll` = 160vh); copy e
-  citação, sem CTA; barra de progresso de 2 px.
+  citação, sem CTA; barra de progresso de 2 px. A fotografia assenta de opacidade .65 para 1 em
+  900 ms; a citação sobe 12 px e faz fade-in a partir de 45% do scrub.
 - **CTA** retangular, 1 px de borda, hover inverte; sem border-radius. No site principal só o
   404 usa CTA («Voltar ao início»).
-- **Linhas de interesse**: figura 3:2 com `clip-path` de revelação, texto à direita/esquerda,
-  régua superior de 1 px.
+- **Linhas de interesse**: figura 3:2 com `clip-path` + escala de revelação, texto à direita/
+  esquerda em três passos de 60 ms, régua superior desenhada com `scaleX`. Uma vez por linha.
 - **Contacto**: título gigante, lista de links com sublinhado azul.
 - **Foco**: `:focus-visible` com contorno de 3 px `--accent`, offset 3 px (também no alvo do skip
   link). Alvos ≥ 44 px medidos em nav, CTA e link de contacto a 390 px.
@@ -55,9 +58,9 @@ foram medidos; não são «washes» de decoração.
 
 ## Estados
 
-- Hover em links: sublinhado em 150 ms (`background-size`); hover no CTA: inversão em 150 ms.
-  Não há hover em elementos não interativos (a antiga escala da figura foi removida: o guarda-
-  corpo só admite scrub do hero, uma revelação de imagem e hover em links).
+- Hover em links: sublinhado em 160 ms (`background-size`); hover no CTA: inversão em 160 ms.
+  Pressão: escala .985 em block links ou opacidade .7 em links inline, 90 ms. Foco: anel de 3 px
+  com `outline-offset` animado em 160 ms. Não há hover em elementos não interativos.
 - `aria-current="true"` na navegação; sem estado «active» inventado.
 - 404: mesma linguagem, secção `.notfound`, CTA «Voltar ao início».
 
@@ -65,8 +68,9 @@ foram medidos; não são «washes» de decoração.
 
 - Contraste medido no browser: **42/42** pares a 1440×900 e **41/41** a 390×844 (ver `14`).
 - Header: mínimo **5,22:1** (1440) / **7,30:1** (390), incluindo o limite entre secções.
-- Texto do hero sobre fotografia: h1 3,67:1 (limiar 3:1 para texto grande), restantes ≥ 4,9:1.
-- Reduced motion: sem pinning, sem scrub, sem revelações; hero estático e copy sempre visível.
+- Texto do hero sobre fotografia: h1 **5,22:1** / **7,30:1**, citação 4,94 / 8,13 (ver `14`).
+- Reduced motion: sem pinning, sem scrub, sem revelações, sem auto-hide, sem view transition;
+  hero estático, copy e conteúdo visíveis (uma única media query).
 - Sem JS: conteúdo e âncoras funcionam; header com barra sólida; hero não fixo.
 
 ## Verificado vs. inferido
@@ -75,8 +79,32 @@ Verificado nesta execução: contrastes, alvos de 44 px, tema/fundo do header po
 reduced motion, sem JS, 404. Inferência de design (não medição): a leitura editorial da paleta e
 da escala tipográfica; a preferência Fraunces/Instrument Sans é uma decisão de direção de arte.
 
+## Motion
+
+Sistema único, em `tokens.css`:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--m-press` | 90 ms | pressão |
+| `--m-fast` | 160 ms | hover, foco, sublinhados |
+| `--m-base` | 240 ms | header, indicador, tema |
+| `--m-slow` | 480 ms | revelações, réguas, contacto, rodapé |
+| `--m-hero` | 900 ms | entrada da fotografia |
+| `--m-stagger` | 60 ms | atraso entre irmãos |
+| `--e-out` | `cubic-bezier(.22,1,.36,1)` | entradas |
+| `--e-state` | `cubic-bezier(.4,0,.2,1)` | estados |
+| `--e-press` | `cubic-bezier(.34,1.56,.64,1)` | pressão |
+
+- Padrões: image settle no hero, quote rise ligado ao scrub, revelação uma-vez (imagem + texto),
+  régua desenhada, indicador de nav deslizante, header auto-hide, view transition 404↔home.
+- Só transform/opacity/clip-path; zero animação de propriedades de layout. O único loop contínuo
+  é o scrub do hero, já limitado ao viewport.
+- A entrada tipográfica do hero (h1/pre/lede) foi **removida**: fazia o LCP subir de 0,90 s para
+  ~1,05 s. Ficou a entrada da fotografia + header.
+
 ## Orçamentos de design
 
-- Sem ícones decorativos; sem sombras; sem blur; sem border-radius > 2 px (foco).
-- Uma ação memorável por página: o hero.
-- Profundidade vem de escala, não de cartões.
+- Sem ícones decorativos; sem blur; sem border-radius > 2 px (foco). Uma única sombra suave no
+  header depois do scroll, funcional (separação do conteúdo).
+- Uma ação memorável por página: o hero (entrada + scrub).
+- Profundidade vem de escala e movimento, não de cartões.

@@ -8,6 +8,8 @@
   --t-lead:clamp(1.1rem,1.6vw,1.4rem); --t-body:1.0625rem;
   --s-1:.5rem; --s-2:1rem; --s-3:1.5rem; --s-4:2.5rem; --s-5:4rem; --s-6:clamp(5rem,12vw,10rem);
   --gutter:clamp(1.25rem,4vw,4rem); --measure:62ch;
-  --ease:cubic-bezier(.2,.7,.2,1); --dur:.5s;
+  /* Motion system: five durations, three curves, one 60 ms stagger. */
+  --m-press:90ms; --m-fast:160ms; --m-base:240ms; --m-slow:480ms; --m-hero:900ms; --m-stagger:60ms;
+  --e-out:cubic-bezier(.22,1,.36,1); --e-state:cubic-bezier(.4,0,.2,1); --e-press:cubic-bezier(.34,1.56,.64,1);
 }
 

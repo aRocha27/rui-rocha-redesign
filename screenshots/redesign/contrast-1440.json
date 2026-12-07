@@ -4,7 +4,7 @@
     1440,
     900
   ],
-  "measuredAt": "2026-12-07T08:53:54.389Z",
+  "measuredAt": "2026-12-07T09:50:56.058Z",
   "results": [
     {
       "section": "header",
@@ -125,13 +125,13 @@
       "size": 67.2,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 4.94,
+      "worstRatio": 5.17,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 93,
-        "g": 109,
-        "b": 127
+        "r": 90,
+        "g": 106,
+        "b": 123
       }
     },
     {
@@ -141,13 +141,13 @@
       "size": 24,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.71,
+      "worstRatio": 17.32,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 6,
+        "g": 19,
+        "b": 38
       }
     },
     {
@@ -157,13 +157,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.71,
+      "worstRatio": 14.42,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 17,
+        "g": 37,
+        "b": 61
       }
     },
     {
@@ -173,13 +173,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.71,
+      "worstRatio": 14.38,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 18,
+        "g": 37,
+        "b": 62
       }
     },
     {
@@ -189,13 +189,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.71,
+      "worstRatio": 14.42,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 17,
+        "g": 37,
+        "b": 61
       }
     },
     {
@@ -284,14 +284,14 @@
       "text": "RR",
       "size": 24,
       "large": true,
-      "color": "rgb(10, 35, 65)",
+      "color": "rgb(244, 247, 252)",
       "worstRatio": 14.71,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 244,
-        "g": 247,
-        "b": 252
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -300,14 +300,14 @@
       "text": "Sobre mim",
       "size": 15.2,
       "large": false,
-      "color": "rgb(10, 35, 65)",
+      "color": "rgb(244, 247, 252)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 244,
-        "g": 247,
-        "b": 252
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -316,14 +316,14 @@
       "text": "Para além do trabalho",
       "size": 15.2,
       "large": false,
-      "color": "rgb(10, 35, 65)",
+      "color": "rgb(244, 247, 252)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 244,
-        "g": 247,
-        "b": 252
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -332,14 +332,14 @@
       "text": "Contacto",
       "size": 15.2,
       "large": false,
-      "color": "rgb(10, 35, 65)",
+      "color": "rgb(244, 247, 252)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 244,
-        "g": 247,
-        "b": 252
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {

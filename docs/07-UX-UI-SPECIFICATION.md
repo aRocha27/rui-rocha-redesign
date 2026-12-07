@@ -2,8 +2,9 @@
 
 ## Jornada
 
-1. **Chegada.** Hero full-bleed com fotografia, nome monumental e uma frase. O header é
-   discreto; não há ação no hero (a navegação do header continua disponível).
+1. **Chegada.** Hero full-bleed com fotografia, nome monumental e uma frase. A fotografia assenta
+   de .65 para 1 em 900 ms e o header faz fade-in; o nome aparece estável (a entrada tipográfica
+   foi cortada por causa do LCP). Não há ação no hero; a navegação do header continua disponível.
 2. **Scroll no hero.** O palco fica fixo; a fotografia faz um push-in lento e deriva; a copy
    fica `inert` a partir de 35% e a citação aparece a partir de **45%**, legível por volta dos
    59%. A barra azul no fundo mostra o progresso.
@@ -40,7 +41,8 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 - Ordem de tabulação: skip → RR → links de navegação → CTA → links de conteúdo.
 - Foco visível de 3 px azul em todos os elementos interativos.
 - `aria-current="true"` no link da secção sob a linha de leitura (40% do viewport); nenhum no
-  hero.
+  hero. Um único indicador (pseudo-elemento de `nav`) desliza entre os links em 240 ms em vez de
+  sublinhar cada um.
 - Âncoras: salto instantâneo, com `scroll-margin-top` (5rem; 7,5rem em mobile).
 
 ## Header adaptativo
@@ -52,7 +54,10 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
   fica sempre sobre uma cor conhecida. Sem blur, sem fundo frost. Com JS desligado: barra sólida
   midnight.
 - O header é testado com o limite de secção a meio dele, a 390 px (`tests/hero.spec.mjs`), e o
-  contraste é medido no browser (ver `14`).
+  contraste é medido no browser (ver `14`). Ao rolar para baixo (mais de 4 px, depois de 120 px)
+  recolhe com `translateY(-100%)` em 240 ms; volta ao rolar para cima, no topo ou se o foco entrar
+  nele. Não volta sozinho após parar — é o comportamento aprovado. Depois de 24 px ganha uma
+  sombra suave. Sob `prefers-reduced-motion` nunca recolhe.
 
 ## Erros e vazios
 
@@ -70,7 +75,8 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 
 ## Responsive e input
 
-- Alvos de toque ≥ 44 px em links de navegação e link de contacto (medido a 390 px); o CTA do 404 tem 58 px.
+- Alvos de toque ≥ 44 px em links de navegação e link de contacto (medido a 390 px); o CTA do 404
+  tem 58 px. Pressão: escala .985/opacidade .7 em 90 ms; foco com anel animado em 160 ms.
 - Sem dependência de hover; sem `position:fixed` bloqueante para o scroll.
 - Zoom do browser a 200%: **não testado** com ferramenta dedicada; a 320 px não há overflow nem
   clipping de texto medido. Fica registado como limitação em `14`.

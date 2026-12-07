@@ -4,7 +4,7 @@
     390,
     844
   ],
-  "measuredAt": "2026-12-07T08:53:40.550Z",
+  "measuredAt": "2026-12-07T09:51:09.712Z",
   "results": [
     {
       "section": "header",
@@ -125,13 +125,13 @@
       "size": 32,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 8.13,
+      "worstRatio": 7.81,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 77,
-        "g": 73,
-        "b": 87
+        "r": 81,
+        "g": 76,
+        "b": 82
       }
     },
     {

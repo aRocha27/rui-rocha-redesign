@@ -1,5 +1,18 @@
 # 08 — Motion and hero
 
+## Sistema de motion
+
+Durações: 90 ms (pressão), 160 ms (hover/foco), 240 ms (estado), 480 ms (revelação),
+900 ms (entrada da fotografia); atraso de 60 ms entre irmãos. Curvas: `--e-out`
+`cubic-bezier(.22,1,.36,1)`, `--e-state` `cubic-bezier(.4,0,.2,1)`, `--e-press`
+`cubic-bezier(.34,1.56,.64,1)`. Tudo em `tokens.css`; só transform/opacity/clip-path.
+
+Entradas: a fotografia do hero assenta de opacidade .65 para 1 (900 ms) e o header faz fade-in
+(240 ms); as secções revelam uma vez (imagem + texto em três passos de 60 ms), as réguas
+desenham-se, o contacto e o rodapé entram; o indicador da nav desliza; o 404↔home usa View
+Transitions com fallback instantâneo. A entrada tipográfica do hero foi cortada: fazia o LCP
+subir de 0,90 s para ~1,05 s. O scrub usa o lerp existente (0,12), não uma curva CSS.
+
 ## Princípio
 
 Uma única ação orquestrada: o hero controlado por scroll. Tudo o resto é estático ou uma
@@ -34,8 +47,9 @@ window.HERO_CONFIG = {
   estado antigo. Em modo vídeo só há seek quando o tempo muda mais de 1/60 s.
 - O progresso divide pelo afastamento real do palco (`hero.offsetHeight - stage.offsetHeight`),
   não por `innerHeight`, que no iOS muda com a barra de URL.
-- A citação final começa a 45% do progresso (legível a ~59%), para não haver um terço de scroll
-  sem conteúdo. O hero não tem CTA: o primeiro estado é tipografia e o segundo é a citação.
+- A citação final começa a 45% do progresso (legível a ~59%), sobe 12 px e faz fade-in; não há
+  um terço de scroll sem conteúdo. O hero não tem CTA: o primeiro estado é tipografia e o segundo
+  é a citação.
 
 ## Manifesto previsto (contrato)
 
@@ -137,5 +151,5 @@ sequência começa numa fotografia em vez de a remar, a identidade não foi cond
 
 A dívida anterior (loop `rAF` sempre ativo, seek do vídeo em todos os frames, progresso por
 `innerHeight`) foi fechada nesta execução: ver «Interface do módulo». Continua por medir o jank a
-60 fps num perfil móvel mid-range com frame timing real; o INP laboratorial é 32 ms, mas não
+60 fps num perfil móvel mid-range com frame timing real; o INP laboratorial é 24 ms, mas não
 substitui essa medição (registado em `14` como não medido).

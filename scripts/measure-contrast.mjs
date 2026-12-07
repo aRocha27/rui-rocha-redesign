@@ -58,6 +58,12 @@ for (const t of targets) {
       scrollTo({ top: Math.max(0, top - offset), behavior: 'instant' });
     }
   }, { sel: t.scroll, p: t.p, edge: t.edge });
+  // The header auto-hides on scroll-down; nudge up so header targets are visible.
+  // The down-scroll event must be processed first or both coalesce into one hide.
+  if (t.name.indexOf('header-') === 0) {
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy({ top: -12, behavior: 'instant' }));
+  }
   await page.waitForTimeout(t.p !== undefined ? 1700 : 700);
 
   // Capture colours and boxes first: hiding the glyphs also changes computed colours.

@@ -77,7 +77,8 @@ total). Gerados por script, etiquetados «SYNTHETIC»; nunca são apresentados c
   1440/390), 3 secções, 10 capturas v0 de referência, `contrast-1440.json`, `contrast-390.json`,
   `preview-check.json`, `lighthouse-summary.json`, `inp.json` e 3 `axe-inventory-*.json`.
 - As capturas full-page colapsam o track do hero (uma viewport) durante a captura, para não
-  mostrarem ~260vh de vazio; as `redesign-hero-p*` são o estado interativo real.
+  mostrarem ~260vh de vazio; as `redesign-hero-p*` são o estado interativo real. Do p025 em diante
+  o header aparece recolhido porque o auto-hide o esconde ao descer — é o comportamento real.
 - As capturas v0 (`v0-*`) ficam em `redesign/` como base visual do split; não são comparáveis com
   as atuais (copy/header/citação mudaram de propósito).
 

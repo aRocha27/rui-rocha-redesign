@@ -33,11 +33,15 @@ harness, mas **não integrado nem publicado**.
    vídeo e fallback nos 3 motores.
 7. Hero sem CTA (a pedido do dono): o primeiro estado é só tipografia; o segundo é a citação com
    fade-in a partir de 45%, num scrub curto (260vh totais).
-8. QA: **96 execuções Playwright** (32 testes × Chromium/Firefox/WebKit); axe **0 violações de
+8. QA: **102 execuções Playwright** (34 testes × Chromium/Firefox/WebKit); axe **0 violações de
    qualquer impacto** (6 viewports + 404 × 3 motores); contraste **42/42** (1440) e **41/41** (390);
-   Lighthouse mobile 3× mediana **LCP 0,902 s, CLS 0,000, TBT 0 ms**, scores 1,00; INP lab
-   (proxy) **32 ms**; preview verde, 404 aninhado, 0 terceiros.
-9. SEO completo, CSP e headers em `_headers`, CI com CSP real, exit codes que falham, evidência
+   Lighthouse mobile 3× mediana **LCP 0,905 s, CLS 0,000, TBT 0 ms**, scores 1,00; INP lab
+   (proxy) **24 ms**; preview verde, 404 aninhado, 0 terceiros.
+9. Camada de motion aprovada pelo dono: header auto-hide com sombra, indicador de nav deslizante,
+   entrada da fotografia do hero, quote rise, revelações únicas, réguas desenhadas, pressão/foco e
+   View Transition 404↔home. O estado em repouso ficou igual (MAE 0,010/0,027). A entrada
+   tipográfica do hero foi cortada por regressão de LCP.
+10. SEO completo, CSP e headers em `_headers`, CI com CSP real, exit codes que falham, evidência
    commitada, deploy de staging com guarda e rollback ensaiado.
 
 ## Riscos e pendências do dono

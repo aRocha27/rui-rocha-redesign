@@ -74,12 +74,14 @@ docs/               00–14 + brief reconstruído
 
 ## QA (resumo; detalhe em `docs/14-QA-REPORT.md`)
 
-- 32 testes Playwright × 3 motores = **96 execuções verdes** (com CSP real).
+- 34 testes Playwright × 3 motores = **102 execuções verdes** (com CSP real).
 - axe: **0** violações de qualquer impacto (6 viewports + 404, 3 motores).
 - Contraste **42/42** (1440) e **41/41** (390), incluindo limites de secção.
-- Lighthouse mobile ×3: LCP **0,902 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
-- INP lab (proxy): **32 ms**. Sem dados de campo.
+- Lighthouse mobile ×3: LCP **0,905 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
+- INP lab (proxy): **24 ms**. Sem dados de campo.
 - Preview: 0 overflow, 0 erros, 0 terceiros, 404 simples e aninhado; rollback ensaiado.
+- Motion: header auto-hide, indicador de nav, entrada da foto, revelações e transições; estado em
+  repouso igual ao anterior (MAE 0,010/0,027); entrada tipográfica do hero cortada por LCP.
 
 ## Deploy
 

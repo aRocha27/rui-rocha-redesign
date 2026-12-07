@@ -110,7 +110,7 @@
     // Photo mode: slow push-in and drift, so the still reads as movement without
     // pretending to be the final animation.
     if (cfg.mode === 'photo' && media) {
-      media.style.transform = 'translate3d(' + (cur * -4) + '%,0,0) scale(' + (1.04 + cur * 0.22) + ')';
+      media.style.transform = 'translate3d(' + (cur * -4) + '%,' + (cur * 1.5) + '%,0) scale(' + (1.04 + cur * 0.22) + ')';
     }
     if (driver) driver(cur);
   }

@@ -4,7 +4,7 @@
 
 **HTML + CSS + JavaScript estático, sem framework, com um script de build em Node (ESM).**
 Isto satisfaz o conteúdo (uma página, quatro secções, sem dados dinâmicos) com a menor
-superfície possível; o desempenho medido está em `14` (LCP 0,902 s, CLS 0, TBT 0).
+superfície possível; o desempenho medido está em `14` (LCP 0,905 s, CLS 0, TBT 0).
 
 ## Comparação de opções
 
@@ -59,9 +59,9 @@ docs/                 00–14 + brief
 6. `SITE_ENV=preview` → troca a meta robots para `noindex,nofollow` e `robots.txt` para `Disallow: /`.
 7. Injeta um comentário `<!-- build <sha> <data> -->` (verificação/rollback de deploy).
 8. Gera `exports/standalone.html`: CSS, JS e fontes inline (data URIs), imagens do hero/interesses
-   em JPEG 1200 como data URIs, sem pedidos externos. 769,4 KB.
+   em JPEG 1200 como data URIs, sem pedidos externos. 775,8 KB.
 
-Sem minificação: o orçamento de HTML+CSS+JS comprimido é **10,7 KB** (limite 60 KB), pelo que não
+Sem minificação: o orçamento de HTML+CSS+JS comprimido é **12,2 KB** (limite 60 KB), pelo que não
 há necessidade medida. Sem sourcemaps em produção (JS pequeno e legível).
 
 ## CSS/JS

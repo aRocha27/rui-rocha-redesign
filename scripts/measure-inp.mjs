@@ -22,8 +22,15 @@ for (let run = 0; run < 3; run++) {
   await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'load', timeout: 20_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
+  // The header auto-hides on scroll-down; a small upward scroll reveals it before
+  // each nav click, exactly as a pointer user would.
+  const reveal = async () => {
+    await page.evaluate(() => scrollBy({ top: -80, behavior: 'instant' }));
+    await page.waitForTimeout(320);
+  };
   await page.click('.nav a[href="#alem"]', { timeout: 5_000 });
   await page.waitForTimeout(600);
+  await reveal();
   await page.click('.nav a[href="#contacto"]', { timeout: 5_000 });
   await page.waitForTimeout(600);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));

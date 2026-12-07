@@ -3,23 +3,23 @@
     {
       "run": 1,
       "events": 9,
-      "max": 32,
-      "p98": 32
+      "max": 16,
+      "p98": 16
     },
     {
       "run": 2,
       "events": 9,
-      "max": 32,
-      "p98": 32
+      "max": 24,
+      "p98": 24
     },
     {
       "run": 3,
       "events": 9,
-      "max": 32,
-      "p98": 32
+      "max": 24,
+      "p98": 24
     }
   ],
-  "medianMax": 32,
-  "measuredAt": "2026-12-07T08:54:27.611Z",
+  "medianMax": 24,
+  "measuredAt": "2026-12-07T09:59:28.324Z",
   "note": "Lab Event Timing proxy on synthetic interactions; not field INP."
 }

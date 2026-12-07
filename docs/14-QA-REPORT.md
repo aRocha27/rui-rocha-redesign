@@ -20,11 +20,11 @@ ficou persistido como artefacto. Números de laboratório não são dados de cam
 
 | Comando | Resultado |
 |---|---|
-| `npm run build` | `dist/` 4,8 MB; `exports/standalone.html` **769,4 KB**; HTML+CSS+JS **10,7 KB gzip** (10 977 B) |
-| `npx playwright test` (3 motores) | **96 passed, 0 failed** — 32 testes × 3 motores, 2,9 min |
+| `npm run build` | `dist/` 4,8 MB; `exports/standalone.html` **775,8 KB**; HTML+CSS+JS **12,2 KB gzip** (12 525 B) |
+| `npx playwright test` (3 motores) | **102 passed, 0 failed** — 34 testes × 3 motores, 3,3 min |
 | `node scripts/measure-contrast.mjs` | **42/42** pares conformes a 1440×900; **41/41** a 390×844 |
-| `npm run lighthouse` | LCP **0,902 s** (mediana de 3), CLS **0,000**, TBT **0 ms**, scores 1,00 |
-| `npm run measure:inp` | proxy laboratorial INP: **32 ms** (mediana dos máximos; runs 32/32/32) |
+| `npm run lighthouse` | LCP **0,905 s** (mediana de 3), CLS **0,000**, TBT **0 ms**, scores 1,00 |
+| `npm run measure:inp` | proxy laboratorial INP: **24 ms** (mediana dos máximos; runs 16/24/24) |
 | `npm run validate:hero` | **PENDING** (sem ativos finais), exit **0** |
 | `npm run validate:hero:preview` | **PASS**, exit **0** (pacote recebido; lacunas listadas) |
 | `npm run check:links` | 13 links, 2 externos, 4 âncoras; `ruirocha.net` 200; LinkedIn 999 (não verificável por bots) |
@@ -41,18 +41,19 @@ limpa final é a que conta. A falha de alvos de toque em Firefox foi real e est�
 - `dist/index.html` não tem `<style>` nem `<script>` inline; o único bloco inline é o JSON-LD.
 - Todas as imagens e as duas fontes são locais; **0 pedidos a terceiros** no laboratório e no preview.
 - `dist` pesa 4,8 MB (inclui as 5 fotografias em AVIF/WebP/JPEG a várias larguras e o poster).
-- Orçamento HTML+CSS+JS: **10,7 KB gzip** contra 60 KB.
-- `exports/standalone.html` (769,4 KB) é gerado: CSS, JS, fontes e imagens inline.
+- Orçamento HTML+CSS+JS: **12,2 KB gzip** contra 60 KB.
+- `exports/standalone.html` (775,8 KB) é gerado: CSS, JS, fontes e imagens inline.
 - O build copia o hero final quando existir, mas exclui `preview/`, `master*` e `4k*`; hoje
   `dist/assets/hero/` está vazio, como deve estar em modo `photo`.
 - O build falha se uma referência de `index.html` ou `404.html` apontar para um ficheiro ausente.
 
 ## Suite Playwright
 
-32 testes × 3 motores = **96 execuções verdes**. A suite corre contra `dist` servido com os headers
+34 testes × 3 motores = **102 execuções verdes**. A suite corre contra `dist` servido com os headers
 de produção (`--headers`), por isso o CSP real é exercitado.
 
-Cobertura: overflow do documento e das caixas de texto em 1920/1440/1024/768/390/320; pedidos
+Cobertura adicional: auto-hide do header (recolhe a descer, volta a subir e com foco), indicador
+de nav deslizante, revelações e reduzir-movimento. Cobertura base: overflow do documento e das caixas de texto em 1920/1440/1024/768/390/320; pedidos
 falhados, erros/warnings de consola e terceiros; imagens descodificadas; âncoras internas; 404
 simples e aninhado (estilo e links dentro do site); skip link; scrub do hero 0→1→0 e repetição no
 mesmo offset; `inert` da copy; tema e contraste do header no limite entre secções; âncora
@@ -117,6 +118,21 @@ medido nesta execução.
     e esconde o header só durante a captura de secção; o estado interativo continua nas capturas
     `hero-p*`.
 
+## Camada de motion (pedido do dono, aprovado «all»)
+
+- Sistema único em `tokens.css`: 90/160/240/480/900 ms, atraso 60 ms; `--e-out`, `--e-state`,
+  `--e-press`. Só transform/opacity/clip-path; zero animação de layout.
+- Implementado: header auto-hide com sombra suave, indicador de nav deslizante, entrada da
+  fotografia do hero, quote rise + parallax, revelação única das linhas (imagem + três passos de
+  texto), réguas desenhadas, contacto/rodapé, pressão/foco e View Transition 404↔home.
+- **Entrada tipográfica do hero cortada:** a animação do h1/pre/lede fazia o LCP subir para
+  ~1,05 s. Ficou a entrada da fotografia (900 ms) + header; o h1 fica estável.
+- Estado em repouso comparado com o build anterior: **MAE 0,010** (1440×5274) e **0,027**
+  (390×4746), mesmas dimensões; 2 205 e 1 400 pixels acima da tolerância 8 (0,03–0,08%).
+- Testes novos: auto-hide (recolhe a descer, volta a subir, não recolhe com reduced motion),
+  indicador de nav, conteúdo visível com reduced motion. Firefox exigiu `visibility:hidden` no
+  texto ainda não revelado, senão o axe sinalizava contraste 1,03 no texto invisível.
+
 ## Acessibilidade
 
 - **axe-core** (WCAG 2.0/2.1/2.2 A+AA), 6 viewports + 404, nos 3 motores: **0 violações de qualquer
@@ -138,16 +154,16 @@ Lighthouse mobile, 3 runs, mediana — build de produção local:
 
 | Métrica | Runs | Mediana | Alvo |
 |---|---|---:|---:|
-| LCP | 0,902 / 0,902 / 0,903 s | **0,902 s** | < 2,5 s |
+| LCP | 1,072 / 0,902 / 0,905 s | **0,905 s** | < 2,5 s |
 | CLS | 0 / 0 / 0 | **0,000** | < 0,1 |
 | TBT | 0 / 0 / 0 ms | **0 ms** | < 200 ms (proxy de INP) |
-| FCP | 0,902 / 0,902 / 0,903 s | **0,902 s** | — |
-| SI | 0,902 / 0,902 / 0,903 s | **0,902 s** | — |
+| FCP | 1,072 / 0,902 / 0,905 s | **0,905 s** | — |
+| SI | 1,072 / 0,902 / 0,905 s | **0,905 s** | — |
 | Scores | perf/a11y/BP/SEO 1,00 | **1,00 / 1,00 / 1,00 / 1,00** | — |
 
 - Peso total da visita no Lighthouse: **263 975 B (258 KiB)**; CSS não usado: 0.
-- INP laboratorial (Event Timing, interações sintéticas, 3 runs): máximos **32 / 32 / 32 ms**,
-  mediana dos máximos **32 ms**. Não é INP de campo.
+- INP laboratorial (Event Timing, interações sintéticas, 3 runs): máximos **16 / 24 / 24 ms**,
+  mediana dos máximos **24 ms**. Não é INP de campo.
 - Evidência: `screenshots/redesign/lighthouse-summary.json`, `screenshots/redesign/inp.json`.
 - Original (1 run, mobile, 2026-12-07): performance **0,91**, acessibilidade 0,94, best-practices
   0,81, SEO 0,92; LCP **2,818 s**, CLS 0, TBT **226 ms**. Evidência em
@@ -223,9 +239,10 @@ o origin WordPress — procedimento em `12`.
 
 ## Screenshots e evidência
 
-- `screenshots/redesign/`: 37 ficheiros — 6 full-page (1920…320), 10 hero (5 progressos × 1440/390),
-  3 secções, 10 capturas v0 de referência, 2 JSON de contraste, `preview-check.json`,
-  `lighthouse-summary.json`, `inp.json` e 3 `axe-inventory-*.json`.
+- `screenshots/redesign/`: 37 ficheiros — 6 full-page (1920…320), 10 hero (5 progressos × 1440/390;
+  do p025 em diante o header está recolhido pelo auto-hide, como no browser), 3 secções, 10 capturas
+  v0 de referência, 2 JSON de contraste, `preview-check.json`, `lighthouse-summary.json`, `inp.json`
+  e 3 `axe-inventory-*.json`.
 - `screenshots/original/`: 2 capturas (1440, 390) + `lighthouse-original.json`.
 - As capturas full-page usam o track do hero colapsado (uma viewport) para não mostrar ~260vh de
   vazio; as capturas `redesign-hero-p*` mostram o estado interativo real.
@@ -235,7 +252,7 @@ o origin WordPress — procedimento em `12`.
 ## Não medido / limitações
 
 - **60 fps / jank num perfil móvel mid-range:** não medido com frame timing real; o loop do hero
-  pára quando estável/fora do ecrã e o INP lab ficou em 32 ms, mas isso não substitui uma medição
+  pára quando estável/fora do ecrã e o INP lab ficou em 24 ms, mas isso não substitui uma medição
   de frames.
 - Sem leitor de ecrã real (VoiceOver/NVDA); teclado + semântica + axe não o substituem.
 - Sem dispositivo iOS/macOS físico; WebKit do Playwright é um proxy.

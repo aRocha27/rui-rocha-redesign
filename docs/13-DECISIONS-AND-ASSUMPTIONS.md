@@ -100,7 +100,7 @@ conforme a regra 10 do AGENTS.md.
     fundo plano copiado da secção sob o header (transparente + scrim só sobre a foto), scrim móvel
     mais forte e sem transição de cor. Medido: 43/42 pares, mínimos 5,22:1 e 7,30:1, limites
     14,71–17,76:1.
-36. **Hero com scroll morto:** a citação passou a começar mais cedo (55%, depois 45% na decisão 50; antes 72%). O parágrafo original
+36. **Hero com scroll morto:** a citação passou a começar mais cedo (55%, depois 45% na decisão 51; antes 72%). O parágrafo original
     do hero foi distribuído por lede (frase 2), citação (frase 3) e rodapé (frase 1), sem texto
     inventado; é proposta sujeita a aprovação (06).
 37. **Hover de escala na imagem removido.** O guarda-corpo 1.8 só admite scrub, uma revelação e
@@ -136,7 +136,15 @@ conforme a regra 10 do AGENTS.md.
     para 44 px medidos (antes 40/41 px, apesar da promessa em 04).
 49. **404 acessível:** `h1`, skip link e `axe` no 404; o teste Playwright antigo procurava `h2` e
     foi atualizado.
-50. **Hero sem CTA e scrub curto (pedido do dono, 2026-12-07).** O botão «Saber mais» saiu do
+50. **Camada de motion (pedido do dono, 2026-12-07; aprovada «all»).** Header auto-hide (recolhe
+    ao descer, volta ao subir/foco), sombra suave após 24 px, indicador de nav deslizante, entrada
+    da fotografia do hero (900 ms), quote rise, revelação única das linhas com texto em três
+    passos, réguas desenhadas, contacto/rodapé, pressão/foco e View Transition 404↔home. Tudo com
+    os tokens de `tokens.css`; sem glass/blur, sem cursor, sem skeleton, sem smooth scroll de
+    âncoras. A entrada tipográfica do hero (h1/pre/lede) foi cortada porque o LCP subiu de 0,90 s
+    para ~1,05 s; ficou a entrada da fotografia. Estado em repouso comparado com o anterior:
+    MAE 0,010 (1440) / 0,027 (390), mesmas dimensões — o layout não mudou.
+51. **Hero sem CTA e scrub curto (pedido do dono, 2026-12-07).** O botão «Saber mais» saiu do
     hero: o primeiro estado é tipografia, o segundo é a citação com fade-in, e o percurso é um
     scrub curto (`scrollLength` 160; track total 260vh, antes 360svh). A navegação do header
     continua a dar acesso às secções; o 404 mantém um CTA «Voltar ao início». A citação aparece a

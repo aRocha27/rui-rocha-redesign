@@ -47,13 +47,13 @@ iOS/macOS físico.
 
 | Item | Orçamento | Medido |
 |---|---|---|
-| HTML+CSS+JS gzip | < 60 KB | **10,7 KB** (10 977 B) |
+| HTML+CSS+JS gzip | < 60 KB | **12,2 KB** (12 525 B) |
 | Poster do hero (mobile) | < 200 KB | **27 KB** AVIF / 44 KB WebP / 49 KB JPEG |
 | Pedidos de terceiros que bloqueiam render | 0 | **0** |
 | Peso total da visita (Lighthouse) | — | **263 975 B (258 KiB)** |
-| LCP (mobile, lab) | < 2,5 s | **0,902 s** (mediana de 3) |
+| LCP (mobile, lab) | < 2,5 s | **0,905 s** (mediana de 3) |
 | CLS | < 0,1 | **0,000** |
-| INP (lab proxy) | < 200 ms | **32 ms** (mediana dos máximos de 3 runs) |
+| INP (lab proxy) | < 200 ms | **24 ms** (mediana dos máximos de 3 runs) |
 
 ### Lighthouse (mobile, simulado, 3 runs, mediana)
 
@@ -61,18 +61,21 @@ Comando: `npm run lighthouse` (build de produção, servidor local com `_headers
 
 | Métrica | Run 1 | Run 2 | Run 3 | Mediana |
 |---|---:|---:|---:|---:|
-| LCP | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
+| LCP | 1,072 s | 0,902 s | 0,905 s | **0,905 s** |
 | CLS | 0 | 0 | 0 | **0,000** |
 | TBT | 0 ms | 0 ms | 0 ms | **0 ms** |
-| FCP | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
-| SI | 0,902 s | 0,902 s | 0,903 s | **0,902 s** |
+| FCP | 1,072 s | 0,902 s | 0,905 s | **0,905 s** |
+| SI | 1,072 s | 0,902 s | 0,905 s | **0,905 s** |
 | Performance | 1,00 | 1,00 | 1,00 | **1,00** |
 | Acessibilidade | 1,00 | 1,00 | 1,00 | **1,00** |
 | Best practices | 1,00 | 1,00 | 1,00 | **1,00** |
 | SEO | 1,00 | 1,00 | 1,00 | **1,00** |
 
+A camada de motion não alterou o CLS (0,000) e manteve o LCP mediano em 0,905 s; a entrada
+tipográfica do hero foi cortada por fazer o LCP subir para ~1,05 s.
+
 > **Laboratório, não campo.** Não há dados CrUX/RUM deste site. O TBT é um proxy de laboratório
-> para INP; o INP foi medido separadamente com Event Timing em interações sintéticas (32 ms).
+> para INP; o INP foi medido separadamente com Event Timing em interações sintéticas (24 ms).
 
 ### Original (contexto)
 
