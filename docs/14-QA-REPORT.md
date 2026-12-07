@@ -147,7 +147,8 @@ Netlify), onde o `_headers` é aplicado. Isto é um limite do host, não do fich
 - canonical `https://www.ruirocha.net/`; JSON-LD `Person`; `lang=pt-PT`.
 - 404 devolve **404** com «Página não encontrada».
 - 0 erros/warnings de consola, 0 pedidos falhados, 0 pedidos a terceiros.
-- Página servida com build stamp `6b24db2` (último deploy do drill).
+- Página servida com o build stamp do HEAD no momento do deploy (`<!-- build <sha> -->`);
+  o deploy final é verificado com `curl` depois de cada publicação.
 
 ## Links
 
