@@ -21,15 +21,32 @@ const checksum = (page) => page.evaluate(() => {
   return s;
 });
 
+// Frames load asynchronously; wait until the canvas has settled on a stable
+// image before reading it, otherwise the first read can race the image decode.
+async function stableChecksum(page, p) {
+  await page.waitForFunction((target) => {
+    const v = Number(getComputedStyle(document.getElementById('hero')).getPropertyValue('--p') || 0);
+    return Math.abs(v - target) < 0.005;
+  }, p, { timeout: 8_000 });
+  let previous = null;
+  for (let i = 0; i < 30; i++) {
+    const current = await checksum(page);
+    if (current !== null && current === previous) return current;
+    previous = current;
+    await page.waitForTimeout(150);
+  }
+  return previous;
+}
+
 test('synthetic sequence mode renders, scrubs both ways and repeats', async ({ page }) => {
   await page.goto(`${HARNESS}?mode=sequence`, { waitUntil: 'load' });
   await page.waitForSelector('#media canvas');
   await scrollToProgress(page, 0.1);
-  const a = await checksum(page);
+  const a = await stableChecksum(page, 0.1);
   await scrollToProgress(page, 0.8);
-  const b = await checksum(page);
+  const b = await stableChecksum(page, 0.8);
   await scrollToProgress(page, 0.1);
-  const c = await checksum(page);
+  const c = await stableChecksum(page, 0.1);
   expect(a).not.toBeNull();
   expect(b).not.toBeNull();
   expect(b).not.toBe(a);
