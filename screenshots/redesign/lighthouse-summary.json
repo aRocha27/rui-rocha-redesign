@@ -1,0 +1,52 @@
+{
+  "url": "http://127.0.0.1:4191/",
+  "formFactor": "mobile",
+  "runs": [
+    {
+      "lcp": 903.9628,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 903.9628,
+      "si": 903.9628,
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 1
+    },
+    {
+      "lcp": 901.8499999999999,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 901.8499999999999,
+      "si": 901.8499999999999,
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 1
+    },
+    {
+      "lcp": 902.9315999999999,
+      "cls": 0,
+      "tbt": 0,
+      "fcp": 902.9315999999999,
+      "si": 902.9315999999999,
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 1
+    }
+  ],
+  "median": {
+    "lcp": 902.9315999999999,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 902.9315999999999,
+    "si": 902.9315999999999,
+    "performance": 1,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1
+  },
+  "measuredAt": "2026-12-07T08:29:52.230Z",
+  "note": "Lab simulation (Lighthouse), not field data."
+}

@@ -1,10 +1,10 @@
 {
-  "base": "http://127.0.0.1:4174/",
+  "base": "http://127.0.0.1:4180/",
   "viewport": [
     1440,
     900
   ],
-  "measuredAt": "2026-12-07T07:14:48.100Z",
+  "measuredAt": "2026-12-07T08:24:13.429Z",
   "results": [
     {
       "section": "header",
@@ -13,13 +13,13 @@
       "size": 24,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 15.76,
+      "worstRatio": 15.62,
       "threshold": 3,
       "pass": true,
       "worstBg": {
         "r": 17,
-        "g": 29,
-        "b": 47
+        "g": 30,
+        "b": 48
       }
     },
     {
@@ -29,13 +29,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 5.14,
+      "worstRatio": 5.22,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 89,
-        "g": 106,
-        "b": 129
+        "r": 88,
+        "g": 105,
+        "b": 128
       }
     },
     {
@@ -45,13 +45,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 5.45,
+      "worstRatio": 5.53,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 85,
-        "g": 102,
-        "b": 126
+        "r": 84,
+        "g": 101,
+        "b": 125
       }
     },
     {
@@ -61,12 +61,12 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 5.73,
+      "worstRatio": 5.8,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
         "r": 81,
-        "g": 99,
+        "g": 98,
         "b": 121
       }
     },
@@ -77,13 +77,13 @@
       "size": 22.4,
       "large": false,
       "color": "rgba(244, 247, 252, 0.72)",
-      "worstRatio": 7.72,
+      "worstRatio": 8.5,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 28,
-        "g": 42,
-        "b": 61
+        "r": 18,
+        "g": 32,
+        "b": 48
       }
     },
     {
@@ -93,29 +93,29 @@
       "size": 240,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 3.67,
+      "worstRatio": 5.33,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 111,
-        "g": 130,
-        "b": 153
+        "r": 88,
+        "g": 104,
+        "b": 120
       }
     },
     {
       "section": "hero",
       "sel": ".hero__lede",
-      "text": "Amante do desporto de natureza. Apaixona",
+      "text": "Apaixonado por tecnologia, ciência e des",
       "size": 22.4,
       "large": false,
       "color": "rgba(244, 247, 252, 0.72)",
-      "worstRatio": 8.17,
+      "worstRatio": 7.8,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 19,
-        "g": 36,
-        "b": 58
+        "r": 23,
+        "g": 41,
+        "b": 63
       }
     },
     {
@@ -157,13 +157,13 @@
       "size": 24,
       "large": true,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 17.32,
+      "worstRatio": 14.71,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 6,
-        "g": 19,
-        "b": 38
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -173,13 +173,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.25,
+      "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 19,
-        "g": 38,
-        "b": 61
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -189,13 +189,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.58,
+      "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 17,
-        "g": 36,
-        "b": 60
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -205,13 +205,13 @@
       "size": 15.2,
       "large": false,
       "color": "rgb(244, 247, 252)",
-      "worstRatio": 14.58,
+      "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 17,
-        "g": 36,
-        "b": 60
+        "r": 10,
+        "g": 35,
+        "b": 65
       }
     },
     {
@@ -300,14 +300,14 @@
       "text": "RR",
       "size": 24,
       "large": true,
-      "color": "rgb(244, 247, 252)",
+      "color": "rgb(10, 35, 65)",
       "worstRatio": 14.71,
       "threshold": 3,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 244,
+        "g": 247,
+        "b": 252
       }
     },
     {
@@ -316,14 +316,14 @@
       "text": "Sobre mim",
       "size": 15.2,
       "large": false,
-      "color": "rgb(244, 247, 252)",
+      "color": "rgb(10, 35, 65)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 244,
+        "g": 247,
+        "b": 252
       }
     },
     {
@@ -332,14 +332,14 @@
       "text": "Para além do trabalho",
       "size": 15.2,
       "large": false,
-      "color": "rgb(244, 247, 252)",
+      "color": "rgb(10, 35, 65)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 244,
+        "g": 247,
+        "b": 252
       }
     },
     {
@@ -348,14 +348,78 @@
       "text": "Contacto",
       "size": 15.2,
       "large": false,
-      "color": "rgb(244, 247, 252)",
+      "color": "rgb(10, 35, 65)",
       "worstRatio": 14.71,
       "threshold": 4.5,
       "pass": true,
       "worstBg": {
-        "r": 10,
-        "g": 35,
-        "b": 65
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-beyond-edge",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-beyond-edge",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-beyond-edge",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-beyond-edge",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
       }
     },
     {
@@ -503,6 +567,70 @@
       }
     },
     {
+      "section": "header-contact-edge",
+      "sel": ".hdr .mark",
+      "text": "RR",
+      "size": 24,
+      "large": true,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 3,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact-edge",
+      "sel": ".nav a",
+      "text": "Sobre mim",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact-edge",
+      "sel": ".nav a",
+      "text": "Para além do trabalho",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
+      "section": "header-contact-edge",
+      "sel": ".nav a",
+      "text": "Contacto",
+      "size": 15.2,
+      "large": false,
+      "color": "rgb(10, 35, 65)",
+      "worstRatio": 14.71,
+      "threshold": 4.5,
+      "pass": true,
+      "worstBg": {
+        "r": 244,
+        "g": 247,
+        "b": 252
+      }
+    },
+    {
       "section": "contact",
       "sel": ".contact h2",
       "text": "Vamos falar.",
@@ -537,7 +665,7 @@
     {
       "section": "footer",
       "sel": "footer p",
-      "text": "Curioso por natureza. Apaixonado por tec",
+      "text": "Curioso por natureza.",
       "size": 15.2,
       "large": false,
       "color": "rgba(244, 247, 252, 0.72)",

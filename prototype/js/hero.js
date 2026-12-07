@@ -27,18 +27,31 @@
   var cfg = merge(defaults, window.HERO_CONFIG || {});
   window.HERO_CONFIG = cfg;
 
-  var hero = null, media = null, poster = null, copy = null;
+  var hero = null, media = null, poster = null, copy = null, stage = null;
   var target = 0, cur = 0, driver = null, mounted = false, copyHidden = false;
+  var raf = 0, active = false, manifestBase = '';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Paths inside a manifest are relative to the manifest itself; page-level
+  // defaults (assets/hero/… or absolute URLs) are already resolved.
+  function asset(path) {
+    return /^(?:[a-z]+:|\/|\.{1,2}\/|assets\/)/i.test(path) ? path : manifestBase + path;
+  }
 
   function mountVideo() {
     var v = document.createElement('video');
     v.muted = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', '');
-    v.src = matchMedia('(max-width:600px)').matches ? cfg.video.mobile : cfg.video.desktop;
+    v.src = asset(matchMedia('(max-width:600px)').matches ? cfg.video.mobile : cfg.video.desktop);
     v.addEventListener('loadedmetadata', function () {
+      var last = -1;
       media.appendChild(v);
-      driver = function (p) { v.currentTime = p * v.duration; };
+      driver = function (p) {
+        var t = p * v.duration;
+        // Repeated seeks on the same frame stall mobile decoders.
+        if (Math.abs(t - last) > 1 / 60) { last = t; v.currentTime = t; }
+      };
+      driver(cur);
     });
     v.addEventListener('error', function () { /* asset absent: keep the poster */ });
   }
@@ -47,9 +60,9 @@
     var c = document.createElement('canvas');
     var ctx = c.getContext('2d');
     var n = cfg.sequence.frames ? cfg.sequence.frames.length : cfg.sequence.count;
-    var imgs = [], first = new Image();
+    var imgs = [], first = new Image(), lastIndex = -1;
     function src(i) {
-      return cfg.sequence.frames ? cfg.sequence.frames[i] : cfg.sequence.pattern.replace('%04d', String(i).padStart(4, '0'));
+      return asset(cfg.sequence.frames ? cfg.sequence.frames[i] : cfg.sequence.pattern.replace('%04d', String(i).padStart(4, '0')));
     }
     first.onload = function () {
       c.width = first.naturalWidth; c.height = first.naturalHeight;
@@ -57,17 +70,28 @@
       ctx.drawImage(first, 0, 0);
       imgs[0] = first;
       driver = function (p) {
-        var i = Math.min(n - 1, Math.round(p * (n - 1))), im = imgs[i];
-        if (!im) { im = imgs[i] = new Image(); im.src = src(i); }
+        var i = Math.min(n - 1, Math.round(p * (n - 1)));
+        if (i === lastIndex) return;
+        lastIndex = i;
+        var im = imgs[i];
+        if (!im) {
+          im = imgs[i] = new Image();
+          im.onload = function () { if (i === lastIndex && im.complete) ctx.drawImage(im, 0, 0); };
+          im.src = src(i);
+        }
         if (im.complete) ctx.drawImage(im, 0, 0);
       };
+      driver(cur);
     };
     first.onerror = function () { /* no frames: keep the poster */ };
     first.src = src(0);
   }
 
   function measure() {
-    var r = hero.getBoundingClientRect(), max = hero.offsetHeight - innerHeight;
+    var r = hero.getBoundingClientRect();
+    // The stage is pinned at 100svh while the track is sized in vh; on iOS the
+    // URL bar makes innerHeight differ from both. The unpin distance is exact.
+    var max = hero.offsetHeight - (stage ? stage.offsetHeight : innerHeight);
     target = max > 0 ? Math.min(1, Math.max(0, -r.top / max)) : 0;
   }
 
@@ -80,9 +104,7 @@
     else { copy.removeAttribute('inert'); copy.style.visibility = ''; }
   }
 
-  function frame() {
-    cur += (target - cur) * cfg.smoothing;
-    if (Math.abs(target - cur) < 0.0005) cur = target;
+  function render() {
     hero.style.setProperty('--p', cur.toFixed(4));
     setCopyHidden(cur > 0.35);
     // Photo mode: slow push-in and drift, so the still reads as movement without
@@ -91,21 +113,47 @@
       media.style.transform = 'translate3d(' + (cur * -4) + '%,0,0) scale(' + (1.04 + cur * 0.22) + ')';
     }
     if (driver) driver(cur);
-    requestAnimationFrame(frame);
+  }
+
+  function frame() {
+    raf = 0;
+    cur += (target - cur) * cfg.smoothing;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    render();
+    if (active && cur !== target) raf = requestAnimationFrame(frame);
+  }
+
+  function kick() {
+    if (active && !raf) raf = requestAnimationFrame(frame);
+  }
+
+  function sync() {
+    measure();
+    kick();
   }
 
   function mount() {
     if (mounted) return;
     mounted = true;
     if (cfg.scrollLength) hero.style.setProperty('--hero-scroll', cfg.scrollLength + 'vh');
-    if (!reduce) {
-      if (cfg.mode === 'video') mountVideo();
-      if (cfg.mode === 'sequence') mountSequence();
-      addEventListener('scroll', measure, { passive: true });
-      addEventListener('resize', measure);
-      measure();
-      requestAnimationFrame(frame);
+    stage = document.querySelector('.stage');
+    if (reduce) return;
+    if (cfg.mode === 'video') mountVideo();
+    if (cfg.mode === 'sequence') mountSequence();
+    addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    measure(); cur = target; render();
+    active = true;
+    if ('IntersectionObserver' in window) {
+      // No frames are drawn while the hero is off-screen; re-entering snaps to
+      // the correct state instead of easing from a stale one.
+      new IntersectionObserver(function (entries) {
+        active = entries[0].isIntersecting;
+        if (active) { measure(); cur = target; render(); kick(); }
+        else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }, { rootMargin: '100px 0px' }).observe(hero);
     }
+    kick();
   }
 
   function init() {
@@ -120,6 +168,7 @@
       poster.addEventListener('error', function () { poster.style.visibility = 'hidden'; });
     }
     if (cfg.manifest && !reduce) {
+      manifestBase = cfg.manifest.slice(0, cfg.manifest.lastIndexOf('/') + 1);
       fetch(cfg.manifest, { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
         .then(function (json) { if (json && typeof json === 'object' && !Array.isArray(json)) merge(cfg, json); })

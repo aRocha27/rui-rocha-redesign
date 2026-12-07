@@ -95,6 +95,31 @@ test('header colour changes with the section under it', async ({ page }) => {
   }
 });
 
+test('header text keeps contrast while a section edge crosses it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  for (const id of ['alem', 'contacto']) {
+    await page.evaluate((id) => {
+      const hdr = document.querySelector('.hdr').getBoundingClientRect().height;
+      const top = document.getElementById(id).getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top - hdr / 2, behavior: 'instant' });
+    }, id);
+    await page.waitForTimeout(400);
+    const ratios = await page.evaluate(() => {
+      const parse = (s) => s.match(/[\d.]+/g).map(Number);
+      const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+      const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const bg = parse(getComputedStyle(document.querySelector('.hdr')).backgroundColor).slice(0, 3);
+      const els = [document.querySelector('.mark'), ...document.querySelectorAll('.nav a')];
+      return els.map((el) => Number(ratio(lum(parse(getComputedStyle(el).color).slice(0, 3)), lum(bg)).toFixed(2)));
+    });
+    expect(ratios.length).toBe(4);
+    for (const r of ratios) expect(r, `header text over #${id} edge`).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test('in-page navigation jumps instantly past the pinned hero', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'load' });

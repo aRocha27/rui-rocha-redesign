@@ -8,3 +8,6 @@ playwright-report/
 
 # Received AI hero package (218 MB source material, tracked outside git)
 rui-rocha-hero/
+
+# deliverable archive (generated, kept locally)
+exports/*.zip

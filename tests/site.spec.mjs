@@ -50,6 +50,18 @@ for (const [width, height] of VIEWPORTS) {
 
     expect(state.overflow, 'document horizontal overflow').toBeLessThanOrEqual(0);
     expect(state.bodyOverflow, 'body horizontal overflow').toBeLessThanOrEqual(0);
+
+    // overflow-x:clip hides clipped overflow from scrollWidth, so check the boxes
+    // that hold text and figures directly.
+    const escapes = await page.evaluate(() => {
+      const els = [...document.querySelectorAll('h1,h2,h3,p,a,small,em,figure,img')];
+      return els.filter((el) => {
+        if (el.closest('.stage') || el.classList.contains('skip')) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1);
+      }).map((el) => `${el.tagName}.${el.className || ''}`);
+    });
+    expect(escapes, 'elements outside the viewport').toEqual([]);
     expect(state.missingAnchors, 'internal anchors without target').toEqual([]);
     expect(state.missingImages, 'images that failed to decode').toEqual([]);
     expect(state.h1, 'exactly one h1').toBe(1);
@@ -64,9 +76,26 @@ for (const [width, height] of VIEWPORTS) {
 test('404 page is served in pt-PT with the site shell', async ({ page }) => {
   const res = await page.goto('/pagina-inexistente', { waitUntil: 'load' });
   expect(res.status()).toBe(404);
-  await expect(page.locator('h2')).toContainText('Página não encontrada');
+  await expect(page.locator('h1')).toContainText('Página não encontrada');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT');
   await expect(page.locator('.mark')).toBeVisible();
+});
+
+test('404 stays styled and on-site at a nested path', async ({ page }) => {
+  const res = await page.goto('/a/b/c', { waitUntil: 'load' });
+  expect(res.status()).toBe(404);
+  await expect(page.locator('h1')).toContainText('Página não encontrada');
+  const state = await page.evaluate(() => ({
+    body: getComputedStyle(document.body).backgroundColor,
+    links: [...document.querySelectorAll('.hdr a, .cta')].map((a) => a.getAttribute('href')),
+    h1: document.querySelectorAll('h1').length,
+  }));
+  expect(state.body, '404 stylesheet loaded').toBe('rgb(4, 16, 33)');
+  expect(state.h1, '404 has exactly one h1').toBe(1);
+  for (const href of state.links) {
+    expect(href.startsWith('/'), `${href} stays on this origin`).toBe(true);
+    expect(href.startsWith('//'), `${href} is not protocol-relative`).toBe(false);
+  }
 });
 
 test('skip link is the first tab stop and moves focus to the content', async ({ page }) => {

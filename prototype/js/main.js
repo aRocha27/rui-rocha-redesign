@@ -25,12 +25,20 @@
   function sync() {
     if (header && themed.length) {
       var edge = header.getBoundingClientRect().height;
-      var theme = 'dark';
+      var current = null;
       themed.forEach(function (section) {
         var r = section.getBoundingClientRect();
-        if (r.top <= edge && r.bottom > edge) theme = section.getAttribute('data-header-theme');
+        if (r.top <= edge && r.bottom > edge) current = section;
       });
+      var theme = current ? current.getAttribute('data-header-theme') : 'dark';
       if (header.getAttribute('data-theme') !== theme) header.setAttribute('data-theme', theme);
+      // The header can straddle two backgrounds while a section edge crosses it, and
+      // no single text colour reads on both. A flat background copied from the
+      // section under the header keeps the text on one known colour; over the photo
+      // the scrim already does that job, so there the header stays transparent.
+      header.style.backgroundColor = theme === 'media'
+        ? 'transparent'
+        : (current ? getComputedStyle(current).backgroundColor : 'var(--midnight)');
     }
     var line = innerHeight * 0.4, active = null;
     sections.forEach(function (section) {

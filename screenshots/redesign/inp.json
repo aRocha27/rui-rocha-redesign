@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "events": 9,
+      "max": 32,
+      "p98": 32
+    },
+    {
+      "run": 2,
+      "events": 9,
+      "max": 48,
+      "p98": 48
+    },
+    {
+      "run": 3,
+      "events": 9,
+      "max": 88,
+      "p98": 88
+    }
+  ],
+  "medianMax": 48,
+  "measuredAt": "2026-12-07T08:30:21.129Z",
+  "note": "Lab Event Timing proxy on synthetic interactions; not field INP."
+}
