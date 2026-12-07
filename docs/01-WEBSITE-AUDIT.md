@@ -9,7 +9,7 @@ Site: https://www.ruirocha.net/ (leitura).
 |---|---|---|
 | CMS | WordPress 7.1.5 (`meta generator`) | HTML da homepage |
 | Tema | `water-sports-rental` (tema de blocos) | HTML |
-| Servidor | Cloudflare + PHP 8.3.37 | headers HTTP |
+| Servidor | Cloudflare + PHP 8.3.37 (`cf-ray`, `x-powered-by`) | headers HTTP (2026-12-07) |
 | Páginas | 1 (`wp/v2/pages/8`, slug `rui-rocha`) | REST público |
 | Artigos | 0 | `/wp-json/wp/v2/posts` |
 | Navegação | Início, Sobre mim, Contacto (âncoras) | HTML |
@@ -56,9 +56,12 @@ Site: https://www.ruirocha.net/ (leitura).
 
 ## Métricas do original (medidas, não estimadas)
 
-- Lighthouse mobile, 1 run, 2026-12-07, `npx lighthouse https://www.ruirocha.net/`:
-  performance **0.99**, acessibilidade **0.94**, SEO **0.92**, best-practices **0.81**;
-  LCP 1.7 s, CLS 0, TBT 30 ms. Não é mediana de 3 nem dados de campo.
+- Lighthouse mobile, **1 run**, 2026-12-07, `https://www.ruirocha.net/`:
+  performance **0,91**, acessibilidade **0,94**, best-practices **0,81**, SEO **0,92**;
+  LCP **2,818 s**, CLS 0, TBT **226 ms**. Não é mediana de 3 nem dados de campo; runs isolados de
+  um site externo variam. Evidência: `screenshots/original/lighthouse-original.json`.
+- Headers verificados por `curl -I`: HSTS `max-age=15552000; includeSubDomains; preload`,
+  `x-content-type-options: nosniff`, **sem CSP**. `robots.txt`/sitemap WordPress por omissão.
 - Capturas: `screenshots/original/original-1440x900-full.png`,
   `screenshots/original/original-390x844-full.png`.
 

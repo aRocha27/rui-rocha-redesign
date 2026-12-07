@@ -38,32 +38,41 @@ foram medidos; não são «washes» de decoração.
 
 ## Componentes
 
-- **Header** fixo, transparente; cor por secção (`data-theme` = `media|dark|light`), scrim só
-  sobre a fotografia; sem blur nem fundo frost. Com JS desligado, barra sólida midnight.
+- **Header** fixo; transparente com scrim funcional apenas sobre a fotografia e, sobre as
+  secções, com um fundo plano igual ao da secção que está sob ele (`data-theme` =
+  `media|dark|light`). Esse fundo é o que garante contraste quando um limite de secção atravessa
+  o header; não há blur nem fundo frost. Com JS desligado, barra sólida midnight.
 - **Hero** 100svh sticky dentro de um track de 360svh (config `--hero-scroll`); copy, CTA e
   citação; barra de progresso de 2 px.
 - **CTA** retangular, 1 px de borda, hover inverte; sem border-radius.
 - **Linhas de interesse**: figura 3:2 com `clip-path` de revelação, texto à direita/esquerda,
   régua superior de 1 px.
 - **Contacto**: título gigante, lista de links com sublinhado azul.
-- **Foco**: `:focus-visible` com contorno de 3 px `--accent`, offset 3 px. Alvos ≥ 44 px nos
-  links de navegação/CTA.
+- **Foco**: `:focus-visible` com contorno de 3 px `--accent`, offset 3 px (também no alvo do skip
+  link). Alvos ≥ 44 px medidos em nav, CTA e link de contacto a 390 px.
 - **Skip link** visível ao foco, primeiro no tab order, move o foco para `#sobre`.
 
 ## Estados
 
-- Hover em links: sublinhado (`background-size`); hover no CTA: inversão; hover em figura:
-  `scale(1.035)` (desativado em reduced motion).
+- Hover em links: sublinhado em 150 ms (`background-size`); hover no CTA: inversão em 150 ms.
+  Não há hover em elementos não interativos (a antiga escala da figura foi removida: o guarda-
+  corpo só admite scrub do hero, uma revelação de imagem e hover em links).
 - `aria-current="true"` na navegação; sem estado «active» inventado.
 - 404: mesma linguagem, secção `.notfound`, CTA «Voltar ao início».
 
 ## Acessibilidade do sistema
 
-- Contraste medido no browser: 35/35 pares a 1440, 34/34 a 390 (ver `14-QA-REPORT.md`).
-- Header: mínimo 5,14:1 (1440) / 5,17:1 (390) em todos os pontos medidos.
+- Contraste medido no browser: **43/43** pares a 1440×900 e **42/42** a 390×844 (ver `14`).
+- Header: mínimo **5,22:1** (1440) / **7,30:1** (390), incluindo o limite entre secções.
 - Texto do hero sobre fotografia: h1 3,67:1 (limiar 3:1 para texto grande), restantes ≥ 4,9:1.
 - Reduced motion: sem pinning, sem scrub, sem revelações; hero estático e copy sempre visível.
 - Sem JS: conteúdo e âncoras funcionam; header com barra sólida; hero não fixo.
+
+## Verificado vs. inferido
+
+Verificado nesta execução: contrastes, alvos de 44 px, tema/fundo do header por secção,
+reduced motion, sem JS, 404. Inferência de design (não medição): a leitura editorial da paleta e
+da escala tipográfica; a preferência Fraunces/Instrument Sans é uma decisão de direção de arte.
 
 ## Orçamentos de design
 

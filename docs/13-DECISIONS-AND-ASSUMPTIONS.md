@@ -17,8 +17,10 @@ conforme a regra 10 do AGENTS.md.
    desorientador (medido: em Chromium ainda estava em 9 px aos 60 ms, destino 3240 px).
 3. **Header por secção** (`data-theme`) com scrim funcional apenas sobre a fotografia. O scrim é
    um controlo de contraste (WCAG 1.4.3), não um «gradient wash» decorativo; foi medido.
-4. **`overflow-x:clip`** substitui `overflow-x:hidden`. O defeito 4 não se reproduziu em
-   Chromium/Firefox/WebKit (sticky manteve-se); a mudança é preventiva e documentada como tal.
+4. **`overflow-x:hidden` foi removido do `body`** e substituído por `overflow-x:clip` onde o
+   browser suporta. O defeito 4 não se reproduziu em Chromium/Firefox/WebKit (sticky manteve-se);
+   a mudança é preventiva e documentada como tal. A suite passou a verificar as caixas de texto e
+   figuras, porque `clip` esconde overflow do `scrollWidth`.
 5. **Mobile: duas linhas de navegação** em vez de esconder «Sobre mim». Todos os links ficam
    acessíveis a 320 px; sem overflow.
 6. **Nota `.temp` removida** do markup e do CSS. Em `mode:'photo'` o site é produção; a
@@ -89,6 +91,51 @@ conforme a regra 10 do AGENTS.md.
 34. **Compatibilidade de QA local**: o WebKit do Playwright precisou de `libicu74` e
     `libxml2.so.2` extraídos para o bundle nesta máquina (EndeavourOS). Isto é ambiente de teste,
     não uma dependência do site; o CI usa `playwright install --with-deps`.
+
+## Segunda passagem (2026-12-07) — correções e endurecimento
+
+35. **Contraste do header: regressão medida e corrigida.** Com o header de duas linhas a 390 px
+    (99 px), o tema mudava quando a secção clara tocava o fundo do header, mas o texto ainda
+    estava sobre a secção anterior: 8 pares a **1,00:1** e nav sobre a foto a 3,79–3,98:1. Decisão:
+    fundo plano copiado da secção sob o header (transparente + scrim só sobre a foto), scrim móvel
+    mais forte e sem transição de cor. Medido: 43/42 pares, mínimos 5,22:1 e 7,30:1, limites
+    14,71–17,76:1.
+36. **Hero com scroll morto:** a citação passa a começar a 55% (antes 72%). O parágrafo original
+    do hero foi distribuído por lede (frase 2), citação (frase 3) e rodapé (frase 1), sem texto
+    inventado; é proposta sujeita a aprovação (06).
+37. **Hover de escala na imagem removido.** O guarda-corpo 1.8 só admite scrub, uma revelação e
+    hover em links; a escala também era um tell de UI genérica. Fica a revelação por `clip-path`.
+38. **Loop do hero:** pára quando o progresso estabiliza e quando o hero sai do ecrã; ao voltar,
+    salta para o estado correto. O vídeo só faz seek acima de 1/60 s. O progresso usa a altura do
+    palco, não `innerHeight`.
+39. **Manifesto do hero:** caminhos resolvidos a partir do diretório do manifesto; o build copia
+    o media final e exclui `preview/`, `master*`, `4k*`; o validador aplica orçamentos de poster e
+    MP4 mobile.
+40. **404 com base do site:** `{{BASE}}` injetado no build (`/` em produção,
+    `/rui-rocha-redesign/` no preview), `h1`, skip link e testes de 404 aninhado. Sem isto, um
+    caminho com vários segmentos servia o 404 sem estilo e os links saíam do staging.
+41. **Cache:** fontes e hero não têm hash; deixaram de ser `immutable` por 1 ano e passaram a
+    7 dias. CSS/JS/imagens com hash continuam `immutable`.
+42. **Deploy de staging:** guarda que recusa origens que não sejam o repositório de staging e
+    autenticação do push em CI com `GITHUB_TOKEN` (o token do checkout não vive no repositório
+    temporário).
+43. **Gates que falham:** `measure-contrast` e `measure-inp` saem 1 acima do limiar; a suite
+    Playwright corre com `--headers` (CSP real); o JSON de contraste é artefacto de CI.
+44. **Evidência commitada:** Lighthouse, INP, axe (todos os impactos) e preview check passam a
+    gravar JSON em `screenshots/`; `.lighthouseci/` continua gitignored.
+45. **Screenshots:** full-page com o track do hero colapsado (uma viewport) e secções sem o header
+    fixo. É um artefacto de captura, não uma alteração ao site; o estado interativo está nas
+    capturas `hero-p*`.
+46. **Copy do ano da Bruker:** «Estou ligado à Bruker Portugal desde 2012. Assumi a direção da
+    empresa…» — o ano fica ligado à entrada, não à direção; o dono confirma a data da direção.
+47. **Paridade do split:** os números de MAE das capturas antigas deixaram de ser reproduzíveis
+    porque as capturas foram substituídas pelo estado atual. A paridade foi validada na altura;
+    hoje a evidência é a suite de comportamento, não a comparação de pixéis. Registado como
+    limitação em 14.
+48. **Alvos de toque:** links de nav e contacto passaram a `inline-block` com padding suficiente
+    para 44 px medidos (antes 40/41 px, apesar da promessa em 04).
+49. **404 acessível:** `h1`, skip link e `axe` no 404; o teste Playwright antigo procurava `h2` e
+    foi atualizado.
 
 ## Perguntas da secção 9 — estado
 

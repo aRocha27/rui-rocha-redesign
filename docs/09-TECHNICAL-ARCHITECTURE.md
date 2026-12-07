@@ -4,7 +4,7 @@
 
 **HTML + CSS + JavaScript estático, sem framework, com um script de build em Node (ESM).**
 Isto satisfaz o conteúdo (uma página, quatro secções, sem dados dinâmicos) com a menor
-superfície possível e o melhor desempenho medido.
+superfície possível; o desempenho medido está em `14` (LCP 0,903 s, CLS 0, TBT 0).
 
 ## Comparação de opções
 
@@ -50,15 +50,19 @@ docs/                 00–14 + brief
 
 1. Limpa `dist/`.
 2. Copia e **fingerprinta** CSS/JS e todas as variantes de imagem (`sha256[0:10]` no nome).
-3. Reescreve `index.html`/`404.html` para os nomes com hash; valida que cada referência existe.
-4. Copia fontes, favicons, OG, `robots.txt`, `sitemap.xml`, `_headers`, `_redirects`.
-5. `SITE_ENV=preview` → troca a meta robots para `noindex,nofollow` e `robots.txt` para `Disallow: /`.
-6. Injeta um comentário `<!-- build <sha> <data> -->` (verificação/rollback de deploy).
-7. Gera `exports/standalone.html`: CSS, JS e fontes inline (data URIs), imagens do hero/interesses
-   em JPEG 1200 como data URIs, sem pedidos externos. 766,8 KB.
+3. Reescreve `index.html`/`404.html` para os nomes com hash; valida que cada referência existe
+   (nas duas páginas).
+4. Copia fontes, favicons, OG, `robots.txt`, `sitemap.xml`, `_headers`, `_redirects` e o hero final
+   (`assets/hero/`, excluindo `preview/`, `master*` e `4k*`).
+5. Substitui `{{BASE}}` pela base do site: `/` em produção, `/rui-rocha-redesign/` no preview
+   (para o 404 e os seus links funcionarem em qualquer profundidade).
+6. `SITE_ENV=preview` → troca a meta robots para `noindex,nofollow` e `robots.txt` para `Disallow: /`.
+7. Injeta um comentário `<!-- build <sha> <data> -->` (verificação/rollback de deploy).
+8. Gera `exports/standalone.html`: CSS, JS e fontes inline (data URIs), imagens do hero/interesses
+   em JPEG 1200 como data URIs, sem pedidos externos. 769,4 KB.
 
-Sem minificação: o orçamento de HTML+CSS+JS comprimido é 10,0 KB (limite 60 KB), pelo que não há
-necessidade medida. Sem sourcemaps em produção (JS pequeno e legível).
+Sem minificação: o orçamento de HTML+CSS+JS comprimido é **10,7 KB** (limite 60 KB), pelo que não
+há necessidade medida. Sem sourcemaps em produção (JS pequeno e legível).
 
 ## CSS/JS
 
@@ -85,8 +89,8 @@ necessidade medida. Sem sourcemaps em produção (JS pequeno e legível).
 | Recurso | Política |
 |---|---|
 | `/css/*`, `/js/*` (com hash) | `public, max-age=31536000, immutable` |
-| `/assets/fonts/*` | idem |
-| `/assets/hero/*` | idem (nomes versionados quando o vídeo final chegar) |
+| `/assets/fonts/*` (sem hash) | `public, max-age=604800` — não `immutable`, para uma correção de fonte chegar aos visitantes |
+| `/assets/hero/*` (sem hash) | `public, max-age=604800` até os nomes serem versionados com o vídeo final |
 | `/assets/images/*` | `public, max-age=604800` (nomes com hash para derivados; favicons estáveis) |
 | `index.html`, `404.html` | `no-cache` |
 
@@ -97,7 +101,10 @@ os headers do original; inferência). Suporta `_headers`, previews por branch/PR
 deploy atómico. Alternativas equivalentes: Netlify, Vercel, GitHub Pages.
 
 **Staging efetivo desta entrega: GitHub Pages** (`gh-pages`), porque foi o único host com
-credenciais disponíveis na sessão (conta `gh` autenticada). Limitações aceites e documentadas:
+credenciais disponíveis na sessão (conta `gh` autenticada). O deploy de preview tem uma guarda que
+recusa origens que não sejam o repositório de staging; em CI autentica o push com `GITHUB_TOKEN`
+(o `actions/checkout` guarda o token no repositório de trabalho, não no repositório temporário).
+Limitações aceites e documentadas:
 - ignora `_headers` (sem CSP/permisões na URL de preview; verificados localmente);
 - sem previews por PR (o staging é atualizado a partir de `main`);
 - cache de HTML ~10 min.
@@ -108,10 +115,12 @@ Custos: GitHub Pages 0 € (repo público, 1 GB); Cloudflare Pages 0 € no plan
 ## CI
 
 `.github/workflows/ci.yml`: em PR e push para `main` — `npm ci`, build, links, validador do
-hero (pending + preview), Playwright nos 3 motores, Lighthouse mobile 3×, contraste, artefactos.
-Job `deploy-preview` em `main` publica `gh-pages` com `SITE_ENV=preview` (noindex). Produção
-fica fora do CI até haver conta de hosting e aprovação; a política prevista é deploy manual a
-partir de tag protegida.
+hero (pending + preview), Playwright nos 3 motores **com os headers CSP reais**, Lighthouse mobile
+3×, contraste (falha se houver pares abaixo do limiar e publica o JSON), artefactos (incluindo
+`contrast-ci.json`, `.lighthouseci/`). O script de INP também falha acima de 200 ms. Job
+`deploy-preview` em `main` publica `gh-pages` com `SITE_ENV=preview` (noindex). Produção fica fora
+do CI até haver conta de hosting e aprovação; a política prevista é deploy manual a partir de tag
+protegida.
 
 ## Rollback
 
@@ -120,3 +129,8 @@ partir de tag protegida.
   Testado: ver `12-DEVELOPMENT-ROADMAP.md` e `14-QA-REPORT.md`.
 - Produção (Cloudflare Pages): *promote previous deployment* no dashboard, ou rollback da branch
   de produção. DNS: reverter para o origin WordPress (registos guardados antes do cutover).
+
+## Verificado vs. inferido
+
+Build, headers locais, cache, CSP, CI e preview foram executados/verificados; a inferência sobre
+a conta Cloudflare do dono está marcada no texto e em `13`.

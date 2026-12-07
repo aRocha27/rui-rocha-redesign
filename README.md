@@ -5,7 +5,7 @@ fonte dividida (`prototype/`), um build reproduzível e QA automatizado.
 
 - **Preview/staging:** https://arocha27.github.io/rui-rocha-redesign/ (`noindex`)
 - **Produção:** https://www.ruirocha.net/ — **não alterada**; o WordPress original continua intacto.
-- **Estado:** pronto para lançamento **sem vídeo**; hero em `mode:'photo'`.
+- **Estado:** pronto para lançamento **sem vídeo**; hero em `mode:'photo'`. QA medido em 2026-12-07.
 - **Hero:** `pending` — o vídeo final é produzido externamente. Ver `docs/08-MOTION-AND-HERO.md`.
 
 ## Começar
@@ -67,22 +67,26 @@ docs/               00–14 + brief reconstruído
   `PREVIEW`, mostrado no harness e **não integrado** no site.
 - `prototype/hero-test.html` (não ligado ao site, fora do build) prova os modos vídeo/sequência
   com quadros sintéticos e o fallback sem ativos.
+- No manifesto, os caminhos são relativos ao próprio manifesto; o build copia o media final e
+  exclui `preview/`, `master*` e `4k*` (o preview recebido não é publicado).
 - Para integrar o vídeo final: copiar para `prototype/assets/hero/`, criar `manifest.json`,
   `npm run validate:hero`, mudar `mode`, repetir o QA. Não baixar orçamentos.
 
 ## QA (resumo; detalhe em `docs/14-QA-REPORT.md`)
 
-- 28 testes Playwright × 3 motores = **84 execuções verdes**.
-- axe: **0** violações em 6 viewports; contraste **35/35** (1440) e **34/34** (390).
-- Lighthouse mobile ×3: LCP **1,052 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
-- INP lab (proxy): **16 ms**. Sem dados de campo.
-- Preview: 0 overflow, 0 erros, 0 terceiros; 404 pt-PT; rollback ensaiado.
+- 32 testes Playwright × 3 motores = **96 execuções verdes** (com CSP real).
+- axe: **0** violações de qualquer impacto (6 viewports + 404, 3 motores).
+- Contraste **43/43** (1440) e **42/42** (390), incluindo limites de secção.
+- Lighthouse mobile ×3: LCP **0,903 s**, CLS **0,000**, TBT **0 ms**, scores 1,00.
+- INP lab (proxy): **48 ms**. Sem dados de campo.
+- Preview: 0 overflow, 0 erros, 0 terceiros, 404 simples e aninhado; rollback ensaiado.
 
 ## Deploy
 
 - **Staging:** `npm run deploy:preview` publica `gh-pages` no repositório
   `aRocha27/rui-rocha-redesign`; GitHub Pages serve a URL acima. Custom headers não são
-  aplicáveis no GitHub Pages.
+  aplicáveis no GitHub Pages. O build de preview usa a base `/rui-rocha-redesign/` (o 404 e os
+  seus links funcionam em caminhos aninhados) e `noindex`; o deploy tem guarda de origem.
 - **Produção recomendada:** Cloudflare Pages (ou Netlify), com `_headers` aplicado, deploy a
   partir de tag protegida e aprovação manual. Runbook e rollback em
   `docs/12-DEVELOPMENT-ROADMAP.md`.

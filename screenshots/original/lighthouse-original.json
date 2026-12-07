@@ -1,0 +1,14 @@
+{
+  "url": "https://www.ruirocha.net/",
+  "measuredAt": "2026-12-07T08:36:35.024Z",
+  "lcp": 2817.93,
+  "cls": 0,
+  "tbt": 226,
+  "scores": {
+    "performance": 0.91,
+    "accessibility": 0.94,
+    "bestPractices": 0.81,
+    "seo": 0.92
+  },
+  "note": "One lab run, mobile, not field data."
+}

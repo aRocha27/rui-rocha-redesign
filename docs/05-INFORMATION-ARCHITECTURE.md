@@ -56,3 +56,8 @@ Sem saltos de nível; um único `h1`; secções com `aria-labelledby`.
 - Página de ciência/instrumentação (direção B) — só se o dono pedir.
 - Versão EN em `/en/` — decisão pendente; exigiria `hreflang` e navegação própria.
 - CMS headless/Markdown — decisão pendente (ver `09-TECHNICAL-ARCHITECTURE.md`).
+
+## Verificado vs. inferido
+
+Estrutura, âncoras, títulos e 404 foram verificados no browser (ver `14`); a ordem das secções é
+uma decisão editorial, não um facto do site original.

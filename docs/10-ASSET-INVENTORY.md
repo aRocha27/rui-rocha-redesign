@@ -28,7 +28,7 @@ larguras limitadas à largura da fonte (sem upscale).
 | surf-desporto | 480, 800, 1200, 1600, 2400 | 45 KB / 78 KB / 98 KB |
 | redes-linux | 480, 800, 1024 | 25 KB / 44 KB / 60 KB (800) |
 | bricolage | 480, 800, 1200, 1600 | 79 KB / 159 KB / 172 KB |
-| quimica-instrumentacao | 480 | 15 KB / 25 KB / 23 KB |
+| quimica-instrumentacao | 480 | 15 KB / 25 KB / 23 KB — **só existe a fonte 480×270**; no desktop a figura é ampliada e fica mais mole (limitação do original, ver «O que falta») |
 
 Poster do hero no mobile escolhe ~721 px efetivos → variante 800 AVIF **27 KB** (WebP 44 KB,
 JPEG 49 KB), dentro do orçamento de 200 KB.
@@ -63,18 +63,23 @@ Subset latino do Google Fonts (inclui U+0000–00FF, «», —, acentos pt-PT). 
 | ~450 frames WebP | ausentes |
 | Poster final | ausente; usa-se o banner até chegar |
 | `assets/hero/manifest.json` | ausente de propósito (validador reporta `PENDING`) |
-| Pacote recebido (preview) | `prototype/assets/hero/preview/` — 3,042 s, 832×480, 73 frames, 7,7 MB no total; **não final**, não publicado no site |
+| Pacote recebido (preview) | `prototype/assets/hero/preview/` — 3,042 s, 832×480, 73 frames; vídeo 2 960 308 B, frames 4 857 206 B, pacote 7 885 218 B (7,89 MB); **não final**, não publicado no site (o build exclui `preview/`) |
 
 ## Test harness
 
 `prototype/assets/hero-test/` — 48 frames sintéticos 640×360, poster e MP4 de 2 s (456 KB no
 total). Gerados por script, etiquetados «SYNTHETIC»; nunca são apresentados como a animação real.
 
-## Screenshots
+## Screenshots e evidência
 
-- `screenshots/original/` — original em 1440×900 e 390×844.
-- `screenshots/redesign/` — 6 viewports full-page, hero em 5 progressos × 2 viewports,
-  3 secções, JSONs de contraste e do preview.
+- `screenshots/original/` — original em 1440×900 e 390×844 + `lighthouse-original.json`.
+- `screenshots/redesign/` — 37 ficheiros: 6 full-page (1920…320), 10 hero (5 progressos ×
+  1440/390), 3 secções, 10 capturas v0 de referência, `contrast-1440.json`, `contrast-390.json`,
+  `preview-check.json`, `lighthouse-summary.json`, `inp.json` e 3 `axe-inventory-*.json`.
+- As capturas full-page colapsam o track do hero (uma viewport) durante a captura, para não
+  mostrarem ~260vh de vazio; as `redesign-hero-p*` são o estado interativo real.
+- As capturas v0 (`v0-*`) ficam em `redesign/` como base visual do split; não são comparáveis com
+  as atuais (copy/header/citação mudaram de propósito).
 
 ## O que falta e quem decide
 
@@ -82,3 +87,8 @@ total). Gerados por script, etiquetados «SYNTHETIC»; nunca são apresentados c
 - Fotografias melhores para «Para além do trabalho» — dono.
 - Retrato autorizado para OG/JSON-LD — não usado (sem autorização explícita).
 - Vídeo final e respetivos derivados — produtor externo; contrato em `08-MOTION-AND-HERO.md`.
+
+## Verificado vs. inferido
+
+Bytes, dimensões e formatos foram lidos dos ficheiros; os direitos das imagens são desconhecidos
+(não é uma inferência de licença) e o aspeto «genérico» das fotografias é uma avaliação.

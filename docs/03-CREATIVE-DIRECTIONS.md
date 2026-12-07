@@ -47,7 +47,7 @@ foi **«Atlântico editorial»** — a mesma do v0 — mas com justificação ex
 |---|---|---|---|
 | Fidelidade ao conteúdo | alta | média | média |
 | Hero de vídeo | encaixa | forçado | compete |
-| Legibilidade | alta (medida) | alta | média |
+| Legibilidade | alta (contraste medido) | alta | média |
 | Executável sem dependências | sim | sim | sim |
 | Risco de cliché/slop | baixo | médio | médio-alto |
 | Custo de manutenção | baixo | médio | médio |
@@ -58,10 +58,14 @@ foi **«Atlântico editorial»** — a mesma do v0 — mas com justificação ex
   decoração, honestidade de conteúdo. Aplicadas como filtro, não como template.
 - `scroll-scrubbed-visual-sequence`: contrato de progresso normalizado, poster até ao primeiro
   frame, reduced-motion sem pinning, verificação forward/reverse.
-- `optimize-web-animations`: parar trabalho fora do ecrã; o loop do hero só corre com movimento
-  ativo? — ver limitação em `13-DECISIONS-AND-ASSUMPTIONS.md` (o loop rAF atual corre sempre;
-  é barato, mas fica registado como dívida).
+- `optimize-web-animations`: parar trabalho fora do ecrã; aplicado nesta execução — o loop do
+  hero pára quando estável/fora do viewport e os seeks do vídeo são limitados (ver `08`).
 - Não aplicadas por não corresponderem ao brief: `motion-frames` (hero em loop CSS, não scrub),
   `design-brief` (já existe sistema), `web-prototype-taste-brutalist` (conflito com «Atlântico
   editorial»), `globe-particles`, `add-mouse-driven-orbit`, `algorithmic-art`,
   `image-to-3d-character` (3D/arte generativa sem lugar neste site).
+
+## Verificado vs. interpretado
+
+As três direções e a escolha são interpretação de design; os contrastes e o desempenho que as
+sustentam estão medidos em `14`. Não há medição de «legibilidade» subjetiva.

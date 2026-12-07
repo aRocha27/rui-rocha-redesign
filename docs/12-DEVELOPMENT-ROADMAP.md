@@ -6,8 +6,8 @@
 |---|---|---|
 | 0 | Estrutura, split do v0, paridade | concluído |
 | 1 | Ativos locais, AVIF/WebP/JPEG, fontes, favicons, OG | concluído |
-| 2 | QA, correções, medições | concluído (sem leitor de ecrã real; ver 14) |
-| 3 | SEO, headers, CI, staging, runbook | concluído para staging |
+| 2 | QA, correções, medições | concluído (sem leitor de ecrã real nem frame timing; ver 14) |
+| 3 | SEO, headers, CI, staging, runbook | concluído para staging, **exceto headers personalizados** (GitHub Pages ignora `_headers`; verificados localmente) |
 | Hero | Módulo, validador, harness, contrato | concluído; **media final pendente** |
 | Docs | 00–14 + brief | concluído |
 | Produção | DNS/cutover | **não iniciado** — exige aprovação do dono |
@@ -35,7 +35,8 @@ Pré-condições: preview verde, aprovações escritas, acesso ao registo/DNS e 
 5. **Criar o projeto de produção** no host escolhido (Cloudflare Pages recomendado), ligar ao
    repositório/branch de produção, definir as variáveis e o domínio. Confirmar que `_headers` é
    aplicado (o GitHub Pages ignora-o).
-6. **Deploy de produção** a partir de tag protegida:
+6. **Deploy de produção** a partir de tag protegida (o deploy de staging tem uma guarda de origem
+e usa `GITHUB_TOKEN` em CI):
    `git tag -s v1.0.0 && git push origin v1.0.0` → deploy manual aprovado no host.
 7. **Verificar no domínio final**, por esta ordem:
    - HTTPS válido e HSTS (só ativar depois de confirmado);
@@ -65,7 +66,7 @@ git checkout main
 Alternativa: `git push --force origin <sha-anterior>:gh-pages`.
 
 O drill `scripts/rollback-drill.sh` faz A → B → A → B e verifica o comentário
-`<!-- build <sha> -->` servido pelo Pages. Resultado: ver `14-QA-REPORT.md`.
+`<!-- build <sha> -->` servido pelo Pages. Resultado desta execução: **PASS** (ver `14-QA-REPORT.md`).
 
 ### Produção
 
@@ -92,3 +93,8 @@ O drill `scripts/rollback-drill.sh` faz A → B → A → B e verifica o coment�
   build`, PR. Sem atualizações de CMS/plugins.
 - Dependências: renovar Playwright/Lighthouse/sharp por PR; CI apanha regressões.
 - Revisão anual: links, direitos, contacto, Core Web Vitals de campo (se analytics).
+
+## Verificado vs. inferido
+
+O estado das fases, o preview, os gates e o rollback foram executados; os prazos indicativos são
+estimativas e dependem das aprovações do dono.

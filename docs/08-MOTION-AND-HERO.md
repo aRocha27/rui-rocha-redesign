@@ -21,12 +21,21 @@ window.HERO_CONFIG = {
 - `photo`: poster + push-in/deriva lentos. **Modo atual em produção.**
 - `video`: `<video muted playsinline preload=auto>`; `currentTime = progresso × duração` num
   único `requestAnimationFrame`.
-- `sequence`: `<canvas>` + frames WebP carregados à medida; `sequence.frames` (array) permite
-  fontes geradas/sintéticas no harness.
+- `sequence`: `<canvas>` + frames WebP carregados à medida (só volta a desenhar quando o índice
+  muda); `sequence.frames` (array) permite fontes geradas/sintéticas no harness.
 - `manifest`: se definido, é carregado antes de montar; ausência/invalidez → fallback silencioso
-  para o poster, sem erro de consola.
+  para o poster, sem erro de consola. Os caminhos dentro do manifesto são **relativos ao próprio
+  manifesto** (ex.: `hero-desktop.mp4` → `assets/hero/hero-desktop.mp4`); caminhos já resolvidos
+  (`assets/…`, `/…`, URL absoluto) ficam como estão.
 - Reduced motion: não monta vídeo/sequência, não fixa, não faz scrub; o poster fica estático.
 - O track do hero é `100svh + var(--hero-scroll)`; o palco é `position:sticky` (só com JS).
+- O loop de animação pára quando o progresso estabiliza e quando o hero sai do viewport
+  (`IntersectionObserver`); ao voltar, salta para o estado correto em vez de animar a partir de um
+  estado antigo. Em modo vídeo só há seek quando o tempo muda mais de 1/60 s.
+- O progresso divide pelo afastamento real do palco (`hero.offsetHeight - stage.offsetHeight`),
+  não por `innerHeight`, que no iOS muda com a barra de URL.
+- A citação final começa a 55% do progresso (legível a ~69%), para não haver um terço de scroll
+  sem conteúdo.
 
 ## Manifesto previsto (contrato)
 
@@ -67,12 +76,12 @@ expõe o progresso; a ligação das `beats` à copy fica para a integração fin
 | Poster | primeiro fotograma exato, ≤ 300 KB; versão mobile ≤ 200 KB |
 | Keyframes | 11 stills do brief |
 | Imagem final | oceano sem surfista, compatível com o fundo `.about` |
-| `manifest.json` | esquema acima, com `beats` |
+| `manifest.json` | esquema acima, com `beats`; caminhos relativos ao manifesto |
 
 ## Recomendação de entrega (hipótese a validar)
 
-- **Mobile:** MP4 com scrub. 450 frames WebP são demasiado pesados; o preview de 73 frames já
-  custa 4,7 MB.
+- **Mobile:** MP4 com scrub. 450 frames WebP são demasiado pesados; os 73 frames do preview já
+  custam 4,86 MB.
 - **Desktop:** MP4 **ou** sequência, decidido após medir decode/seek. Se sequência, carregar
   progressivamente à volta da janela de progresso.
 - Scrub reverso fluido exige GOP curto/keyframes frequentes; confirmar com o produtor.
@@ -84,9 +93,10 @@ expõe o progresso; a ligação das `beats` à copy fica para a integração fin
 Encontrámos o pacote `rui-rocha-hero/` (218 MB, fonte fora do git) e copiámos apenas uma
 amostra para `prototype/assets/hero/preview/`:
 
-- `video/hero-preview-3s.mp4` — 3,042 s, 832×480, 24 fps, 73 frames, H.264, 2,9 MB, sem áudio.
+- `video/hero-preview-3s.mp4` — 3,042 s, 832×480, 24 fps, 73 frames, H.264, 2 960 308 B, sem áudio.
 - `images/poster.webp` — 832×480, igual ao frame 0000 (MAE 0,00).
-- `frames/frame-0000…0072.webp` — 73 frames, 4,7 MB.
+- `frames/frame-0000…0072.webp` — 73 frames, 4 857 206 B (4,86 MB).
+- Pacote total copiado: 7 885 218 B (7,89 MB).
 - `received-manifest.json` — o manifesto original.
 
 O próprio pacote declara: **não é o hero final**; o surfista nunca sai do enquadramento, a
@@ -101,7 +111,8 @@ sequência começa numa fotografia em vez de a remar, a identidade não foi cond
 - `npm run validate:hero:preview` → valida o pacote recebido; sai 0 se internamente consistente
   e lista as lacunas face ao contrato final.
 - Verifica: esquema, existência de ficheiros, duração ≈ 15 s, contagem de frames, dimensões por
-  breakpoint, orçamentos, poster vs. primeiro frame (MAE ≤ 6), numeração contígua.
+  breakpoint, orçamentos (desktop ≤12 MB, **mobile ≤6 MB**, **poster ≤300 KB**), poster vs.
+  primeiro frame (MAE ≤ 6), numeração contígua.
 - Falha com exit 1 e relatório legível se os ativos finais existirem mas violarem o contrato.
 
 ## Harness (`prototype/hero-test.html`, fora do build)
@@ -115,16 +126,16 @@ sequência começa numa fotografia em vez de a remar, a identidade não foi cond
 
 ## Integração final (quando os ativos chegarem)
 
-1. Copiar ativos para `prototype/assets/hero/`, com `manifest.json`.
+1. Copiar ativos para `prototype/assets/hero/`, com `manifest.json`. O build copia-os para `dist/`
+   e exclui `preview/`, `master*` e `4k*`; o 4K nunca é publicado.
 2. `npm run validate:hero` (tem de passar; não baixar orçamentos).
 3. Pôr `manifest: 'assets/hero/manifest.json'` e `mode:'video'` (ou `sequence`) em `hero.js`.
 4. Repetir o QA completo, incluindo scroll forward/reverse e reduced motion, em desktop e mobile.
 5. Atualizar `14-QA-REPORT.md`; abrir PR e preview.
 
-## Dívida de motion registada
+## Dívida de motion
 
-- O loop `requestAnimationFrame` do hero corre continuamente enquanto a página está aberta, mesmo
-  fora do ecrã. É barato (uma leitura de layout + uma escrita por frame), mas não está otimizado
-  para parar quando o hero sai do viewport ou o documento está oculto. `shortcut: loop sempre
-  ativo; parar com IntersectionObserver/visibilitychange quando houver medição de CPU que o
-  justifique.` (A skill `optimize-web-animations` recomenda essa paragem.)
+A dívida anterior (loop `rAF` sempre ativo, seek do vídeo em todos os frames, progresso por
+`innerHeight`) foi fechada nesta execução: ver «Interface do módulo». Continua por medir o jank a
+60 fps num perfil móvel mid-range com frame timing real; o INP laboratorial é 48 ms, mas não
+substitui essa medição (registado em `14` como não medido).

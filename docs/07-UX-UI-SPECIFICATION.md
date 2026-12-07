@@ -5,8 +5,8 @@
 1. **Chegada.** Hero full-bleed com fotografia, nome monumental e uma frase. O header é
    discreto; a única ação é «Saber mais».
 2. **Scroll no hero.** O palco fica fixo; a fotografia faz um push-in lento e deriva; a copy
-   desaparece até 35% e a citação aparece a partir de ~72%. A barra azul no fundo mostra o
-   progresso.
+   fica `inert` a partir de 35% e a citação aparece a partir de **55%**, legível por volta dos
+   69%. A barra azul no fundo mostra o progresso.
 3. **Sobre mim.** Fundo atlantic, grelha 5/7, texto longo com medida de 62ch e citação com
    barra azul.
 4. **Para além do trabalho.** Fundo ice, quatro linhas alternadas; imagens com revelação única.
@@ -31,7 +31,7 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 |---:|---|---|---|
 | 0–0,35 | visível, fade + subida | oculta | CTA focável |
 | > 0,35 | `inert` + `visibility:hidden` | oculta | CTA não focável/clicável |
-| ~0,72–1 | oculta | fade-in | nenhuma |
+| ~0,55–1 | oculta | fade-in (legível a partir de ~0,69) | nenhuma |
 | reduced motion | sempre visível | oculta | CTA normal; sem pinning |
 
 ## Navegação e foco
@@ -45,16 +45,19 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 
 ## Header adaptativo
 
-- `data-theme="media"` sobre o hero → texto ice + scrim funcional.
-- `data-theme="dark"` sobre atlantic/midnight → texto ice.
-- `data-theme="light"` sobre ice → texto atlantic.
-- Sem blur, sem fundo frost. Com JS desligado: barra sólida midnight.
-- O header nunca chega a sobrepor a secção de contacto com o scroll máximo desta página; o
-  cálculo por layout é testado (ver `tests/hero.spec.mjs`).
+- `data-theme="media"` sobre o hero → texto ice + scrim funcional, header transparente.
+- `data-theme="dark"` sobre atlantic/midnight → texto ice, fundo plano igual ao da secção.
+- `data-theme="light"` sobre ice → texto atlantic, fundo plano igual ao da secção.
+- O fundo plano é o que resolve o caso em que um limite de secção atravessa o header: o texto
+  fica sempre sobre uma cor conhecida. Sem blur, sem fundo frost. Com JS desligado: barra sólida
+  midnight.
+- O header é testado com o limite de secção a meio dele, a 390 px (`tests/hero.spec.mjs`), e o
+  contraste é medido no browser (ver `14`).
 
 ## Erros e vazios
 
-- 404: «Página não encontrada», explicação e CTA «Voltar ao início»; mesmo header/rodapé.
+- 404: «Página não encontrada» como `h1`, skip link, explicação e CTA «Voltar ao início»; mesmo
+  header/rodapé e URLs com a base do site (também em caminhos aninhados).
 - Poster em falta: o palco mantém o fundo atlantic em vez de ícone quebrado.
 - Manifesto do hero em falta/ inválido: mantém o poster, sem erro de consola.
 - Sem formulário: não há estados de submissão nem validação de input.
@@ -62,17 +65,22 @@ Verificado: 1920, 1440, 1024, 768, 390, 320 sem overflow horizontal.
 ## Conteúdo e imagens
 
 - Imagem = conteúdo, não decoração; alt descritivo (do original).
-- Sem hover em elementos não interativos (exceto a imagem, com escala lenta).
+- Sem hover em elementos não interativos (a antiga escala da imagem foi removida).
 - Uma revelação por imagem, `clip-path`; sem repetição ao rolar para cima.
 
 ## Responsive e input
 
-- Alvos de toque ≥ 44 px em CTA/links de navegação.
+- Alvos de toque ≥ 44 px em CTA/links de navegação/link de contacto (medido a 390 px).
 - Sem dependência de hover; sem `position:fixed` bloqueante para o scroll.
-- Zoom do browser a 200%: layout em coluna; sem clipping de texto (verificado por ausência de
-  overflow; não foi feito teste de leitor de ecrã com zoom dedicado).
+- Zoom do browser a 200%: **não testado** com ferramenta dedicada; a 320 px não há overflow nem
+  clipping de texto medido. Fica registado como limitação em `14`.
 
 ## Limitações conhecidas
 
 - Sem teste com dispositivo iOS físico; WebKit do Playwright é um proxy do motor, não o Safari iOS.
 - Sem dados de campo (CrUX/RUM); as métricas são de laboratório.
+
+## Verificado vs. inferido
+
+Estados do hero, header, alvos de toque, âncoras e 404 foram medidos/testados; os tempos de
+leitura e a hierarquia editorial são interpretação.

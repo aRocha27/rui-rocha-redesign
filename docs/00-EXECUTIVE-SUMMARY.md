@@ -2,46 +2,50 @@
 
 ## Estado
 
-**Launch-ready sem vídeo: sim** (critérios da secção 11 do AGENTS.md, com as ressalvas abaixo).
-**Hero: `pending`** — produção parada externamente. Encontrámos um pacote de pré-visualização
-(3,04 s, 832×480, 73 fotogramas) que o próprio produtor classifica como **não final**; foi
-inventariado, validado e mostrado no harness, mas **não integrado** no site.
+**Launch-ready sem vídeo: sim**, com as aprovações do dono ainda pendentes (secção final).
+**Hero: `pending`** — produção externa. O pacote de pré-visualização recebido (3,04 s, 832×480,
+73 fotogramas) é declarado não final pelo produtor; foi inventariado, validado e mostrado no
+harness, mas **não integrado nem publicado**.
 
 - Preview/staging: **https://arocha27.github.io/rui-rocha-redesign/**
 - Fonte: `prototype/`; artefacto de deploy: `dist/` (gerado); offline: `exports/standalone.html`.
 - Repositório: https://github.com/aRocha27/rui-rocha-redesign (staging público, `noindex`).
+- Produção/DNS: **não tocados**.
 
 ## O que foi feito
 
-1. v0 dividido em `css/tokens.css`, `css/main.css`, `js/hero.js`, `js/main.js` com paridade
-   medida (diferença máxima de 2 px numa captura de 1440×7614; hero idêntico pixel a pixel).
+1. v0 dividido em `css/tokens.css`, `css/main.css`, `js/hero.js`, `js/main.js`; comportamento
+   validado pela suite, não por comparação de pixels (as capturas históricas foram substituídas
+   pelas do estado atual — ver 14).
 2. Imagens locais (5 originais), AVIF/WebP/JPEG a várias larguras, dimensões reais, `srcset`,
-   lazy loading, poster com prioridade alta. Fontes Fraunces + Instrument Sans self-hosted
-   (WOFF2, subset latino, OFL 1.1 verificada). Zero pedidos a terceiros em runtime.
-3. Defeitos 1–10 da secção 3 verificados em browser e corrigidos (ver `14-QA-REPORT.md`).
-   Nota: o defeito 4 (sticky + `overflow-x`) não se reproduziu em Chromium/Firefox/WebKit;
-   mudámos para `overflow-x:clip` como medida correta na mesma.
-4. Módulo de hero com `mode`, `video`, `sequence`, `smoothing`, `scrollLength`, leitura opcional
-   de `manifest.json` e fallback silencioso para o poster.
-5. `scripts/validate-hero.mjs` com estados `PENDING` (exit 0), `PREVIEW` (contrato próprio) e
-   `FINAL` (contrato completo + orçamentos; exit 1 em falha).
-6. Harness `prototype/hero-test.html` (não ligado ao site) com quadros sintéticos que provam
-   sequência e vídeo, scrub nos dois sentidos e fallback sem ativos.
-7. QA: 28 testes Playwright × 3 motores (Chromium, Firefox, WebKit) = 84 execuções verdes;
-   axe sem violações serious/critical em 6 viewports; 35/35 pares de contraste conformes a
-   1440 e 34/34 a 390; Lighthouse mobile 3× mediana LCP 0,90 s, CLS 0,000, TBT 0 ms;
-   INP lab (proxy Event Timing) 16 ms em 3 runs.
-8. SEO completo (título/descrição pt-PT, canonical, OG/Twitter, `Person` JSON-LD, robots,
-   sitemap, favicons, 404 pt-PT), CSP e headers em `_headers`, CI e deploy de staging.
+   lazy loading, poster com prioridade alta. Fraunces + Instrument Sans self-hosted (WOFF2,
+   subset latino, OFL 1.1). Zero pedidos a terceiros em runtime.
+3. Defeitos 1–10 da secção 3 corrigidos. Nesta execução foi encontrada e corrigida uma
+   **regressão de contraste do header** no limite entre secções a 390 px (1,00:1): o header passou
+   a usar um fundo plano igual ao da secção sob ele, com scrim só sobre a fotografia. Mínimo final:
+   **5,22:1** (1440) e **7,30:1** (390); limites de secção 14,71–17,76:1.
+4. Módulo de hero com `mode`, `video`, `sequence`, `smoothing`, `scrollLength`, manifesto opcional
+   (paths relativos ao manifesto) e fallback silencioso para o poster. O loop pára quando estável
+   ou fora do ecrã; o vídeo só faz seek quando o tempo muda.
+5. `scripts/validate-hero.mjs` com estados `PENDING` (exit 0), `PREVIEW` e `FINAL`; aplica
+   orçamentos de poster e do MP4 mobile, não só do desktop.
+6. Harness `prototype/hero-test.html` (fora do build) com quadros sintéticos; prova sequência,
+   vídeo e fallback nos 3 motores.
+7. QA: **96 execuções Playwright** (32 testes × Chromium/Firefox/WebKit); axe **0 violações de
+   qualquer impacto** (6 viewports + 404 × 3 motores); contraste **43/43** (1440) e **42/42** (390);
+   Lighthouse mobile 3× mediana **LCP 0,903 s, CLS 0,000, TBT 0 ms**, scores 1,00; INP lab
+   (proxy) **48 ms**; preview verde, 404 aninhado, 0 terceiros.
+8. SEO completo, CSP e headers em `_headers`, CI com CSP real, exit codes que falham, evidência
+   commitada, deploy de staging com guarda e rollback ensaiado.
 
 ## Riscos e pendências do dono
 
-- Direitos das cinco fotografias e do vídeo gerado; o pacote de vídeo declara identidade não
-  condicionada e não deve ser descrito como a pessoa real sem aprovação.
-- Email: não publicado (regra 3); o REST do site original expõe `postmaster@ruirocha.net`, mas
-  não o usámos.
-- Ano da direção na Bruker: 2011/2012 contraditório na fonte.
-- Copy reescrita: precisa de aprovação (ver `06-CONTENT-STRATEGY.md`).
-- Produção/DNS/analytics/versão EN: por decidir com o dono (ver `13-DECISIONS-AND-ASSUMPTIONS.md`).
-- Headers personalizados não são aplicáveis no GitHub Pages; foram verificados localmente contra
-  `_headers`. Cloudflare Pages continua a ser a recomendação para produção.
+- Direitos das cinco fotografias; o pacote de vídeo declara identidade não condicionada.
+- Email não publicado (regra 1.3); só LinkedIn.
+- Ano da direção na Bruker: a copy atual separa «ligado desde 2012» de «assumi a direção», sem
+  inventar o ano.
+- Copy reescrita e redistribuição do parágrafo original: precisa de aprovação (ver `06`).
+- Produção/DNS/analytics/versão EN: por decidir (ver `13`).
+- Headers personalizados não são aplicáveis no GitHub Pages; a recomendação de produção continua a
+  ser Cloudflare Pages.
+- Hero final: data e contrato de entrega (ver `08`); nada foi simulado como hero definitivo.
